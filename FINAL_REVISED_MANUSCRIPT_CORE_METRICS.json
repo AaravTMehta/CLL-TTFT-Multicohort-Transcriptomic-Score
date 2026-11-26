@@ -1,0 +1,181 @@
+{
+  "version": "2026-09-24_core_revision",
+  "datasets": {
+    "development": {
+      "accession": "GSE39671",
+      "n": 130,
+      "events": 67,
+      "censored": 63,
+      "median_ttft_years": 3.124657534
+    },
+    "external_validation": {
+      "accession": "GSE22762",
+      "n": 70,
+      "events": 35,
+      "censored": 35,
+      "median_ttft_years": 1.0677618069815193
+    }
+  },
+  "signature": {
+    "n_genes": 30,
+    "genes": [
+      "SGCE",
+      "PPBP",
+      "CYP1B1",
+      "LOC100509457",
+      "IL1B",
+      "CXCL8",
+      "HLA-DQB1",
+      "PLAUR",
+      "G0S2",
+      "SERPINB2",
+      "CSTA",
+      "TOX2",
+      "MAFB",
+      "CD14",
+      "S100A12",
+      "ATP1B1",
+      "HBB",
+      "LPL",
+      "HBA2",
+      "JCHAIN",
+      "NRIP1",
+      "ZNF804A",
+      "EIF1AY",
+      "TUBB6",
+      "KDM5D",
+      "LILRA4",
+      "CRY1",
+      "GABRB2",
+      "LDOC1",
+      "METRNL"
+    ],
+    "positive_coefficient_genes": [
+      "SGCE",
+      "ATP1B1",
+      "LOC100509457",
+      "HLA-DQB1",
+      "TUBB6",
+      "ZNF804A",
+      "HBB",
+      "TOX2",
+      "CRY1",
+      "LPL",
+      "HBA2",
+      "LDOC1"
+    ],
+    "negative_coefficient_genes": [
+      "PPBP",
+      "CYP1B1",
+      "LILRA4",
+      "SERPINB2",
+      "JCHAIN",
+      "IL1B",
+      "EIF1AY",
+      "GABRB2",
+      "PLAUR",
+      "CD14",
+      "G0S2",
+      "NRIP1",
+      "CXCL8",
+      "KDM5D",
+      "S100A12",
+      "MAFB",
+      "CSTA",
+      "METRNL"
+    ],
+    "y_linked_genes": [
+      "EIF1AY",
+      "KDM5D"
+    ]
+  },
+  "final_compact_model": {
+    "model_family": "penalized Cox proportional hazards",
+    "final_penalty_interpretation": "Ridge / L2-regularized Cox",
+    "penalizer": 1.0,
+    "l1_ratio": 0.0,
+    "training_apparent_cindex": 0.7362582781456953
+  },
+  "internal_validation": {
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "whole_development_nested_cv": {
+      "cindex_mean": 0.6614675069868089,
+      "cindex_sd": 0.03953936536828998,
+      "interpretation": "whole-development nested CV with fold-specific feature filtering and hyperparameter selection"
+    },
+    "fixed_30_gene_post_selection_cv": {
+      "cindex_mean": 0.6876117532206883,
+      "cindex_sd": 0.06657122954771286,
+      "interpretation": "post-selection internal CV of the fixed 30-gene signature"
+    }
+  },
+  "external_validation": {
+    "cindex": 0.7197909862834748,
+    "cindex_95ci_lower": 0.6197133076407798,
+    "cindex_95ci_upper": 0.8142333113020489,
+    "cindex_bootstrap_n": 5000,
+    "continuous_hr_per_1sd": 2.326389144507423,
+    "continuous_hr_95ci_lower": 1.6199425513961123,
+    "continuous_hr_95ci_upper": 3.340912581756489,
+    "continuous_hr_p": 4.824356436050954e-06,
+    "median_split_hr": 3.949122573958464,
+    "median_split_hr_95ci_lower": 1.6296466796117037,
+    "median_split_hr_95ci_upper": 9.569908188850041,
+    "median_split_logrank_p": 0.0010431502603159679,
+    "continuous_score_ph_p": 0.2984791300911108,
+    "median_group_ph_p": 0.40455270178762304,
+    "missing_model_genes": 0
+  },
+  "y_linked_gene_sensitivity": {
+    "removed_genes": [
+      "EIF1AY",
+      "KDM5D"
+    ],
+    "n_genes": 28,
+    "external_cindex": 0.7276290006531678,
+    "external_cindex_95ci_lower": 0.6263995272226609,
+    "external_cindex_95ci_upper": 0.8215527837608875,
+    "delta_cindex_28_minus_30": 0.007838014369693003,
+    "delta_cindex_95ci_lower": -0.017789747915114857,
+    "delta_cindex_95ci_upper": 0.033676547217717547,
+    "risk_score_correlation": 0.9836171712807313,
+    "median_split_hr": 2.9387051743772528,
+    "median_split_hr_95ci_lower": 1.136266505730871,
+    "median_split_hr_95ci_upper": 7.6003191666349315,
+    "logrank_p": 0.01973865540213936
+  },
+  "feature_stability": {
+    "bootstrap_iterations": 150,
+    "recommended_term": "bootstrap-based feature stability ranking",
+    "classical_sparse_stability_selection": false,
+    "top30_sign_consistency_min": 0.82,
+    "top30_sign_consistency_median": 0.9566666666666667,
+    "top30_sign_consistency_max": 1.0,
+    "selection_frequency_equals_candidate_frequency": true
+  },
+  "biology": {
+    "enrichment_status": "exploratory",
+    "saved_fdr_threshold": "adjusted P < 0.10",
+    "directional_interpretation_required": true,
+    "key_interpretation": "Inflammatory and innate-immune pathways were enriched within the signature, with prominent TNF/NF-kB and inflammatory-response enrichment among genes carrying negative model coefficients. These enrichment results should not be interpreted as evidence of a uniformly adverse directional effect.",
+    "avoid_claim": "Inflammatory pathway activation uniformly increases treatment risk."
+  },
+  "terminology": {
+    "use": [
+      "bootstrap-based feature stability ranking",
+      "Ridge / L2-regularized Cox",
+      "whole-development nested cross-validation",
+      "post-selection internal cross-validation of the fixed 30-gene signature",
+      "locked external validation",
+      "independent external cohort"
+    ],
+    "avoid": [
+      "leakage-free pipeline",
+      "classical stability selection",
+      "fully unbiased 30-gene nested CV",
+      "final Elastic Net model",
+      "inflammation drives progression"
+    ]
+  }
+}
