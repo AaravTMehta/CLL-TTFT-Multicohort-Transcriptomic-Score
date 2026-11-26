@@ -1,0 +1,8 @@
+# Phase 4 execution environment (Python 3.13.5)
+# Recorded core versions; openpyxl needed for workbook audit, exact historical version not recorded.
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+scikit-learn==1.8.0
+statsmodels==0.14.6
+openpyxl

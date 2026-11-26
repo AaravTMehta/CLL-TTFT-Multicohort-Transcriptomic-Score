@@ -1,0 +1,63 @@
+# Phase 4 E01 | CLL-map feasibility gate
+
+November 26, 2026 | Conditional candidate, not yet approved for modeling
+
+Decision: Proceed to data acquisition and eligibility inspection. Publication-level feasibility is supported; row-level feasibility is unresolved because the public raw file downloads were not readable in the current environment. No new model has been fitted and no eligible sample count has been established.
+
+## 1. Published cohort evidence
+
+[Knisbacher et al., Nature Genetics (2022), Table 1 and Clinical outcome analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC10084830/): 1,148 individuals overall, 640 untreated nontrial patients in the clinical analysis, 603 treatment-naïve expression-clustering patients. These sets overlap but are not interchangeable. In the expression cohort, UCSD 20, DFCI 105, GCLLSG 206, NHLBI 11, ICGC 261, MDACC 0. All 206 GCLLSG expression-cohort records are outside the published nontrial site category. Excluding GCLLSG and UCSD yields 377 as a ceiling among the 603 published expression-cluster records, not an eligible count; further CLL, outcome, duplicate, clinical and assay restrictions will reduce it.
+
+The broader FFS endpoint includes treatment, trial progression or death. The paper separately analyzes sample-to-first-treatment among previously untreated patients outside therapeutic trials. Use the latter as primary, not composite FFS. Prespecify handling of pre-treatment deaths (cause-specific censoring with competing-risk sensitivity when event type is available). No substitution of overall survival or diagnosis-to-treatment without explicit protocol revision.
+
+## 2. Required input files
+
+[Raw TPM matrix (715 profiles; GENCODE19, RNA-SeQC 2.3.6). Preserve raw](https://www.cllmap.org/data/downloads/cllmap_rnaseq_tpms_full.tsv.gz) file and hash; do not overwrite.
+
+[Supplementary workbook (Supplementary Table 1 for sample eligibility,](https://pmc.ncbi.nlm.nih.gov/articles/instance/10084830/bin/NIHMS1882834-supplement-Knisbacher_SuppTable.xlsx)sites and analysis membership; other tables for clinical metadata if available).
+
+[Clinical Data portal](https://www.cllmap.org/viz/swimmer-plot/): export the full cohort tables using Download > Data; retain participant, sample, treatment and follow-up fields if provided. Check data-use terms and use only published deidentified records.
+
+[iCoMut data TSV](https://www.cllmap.org/data/comut_tables/icomut_data.20220413.tsv): auxiliary molecular and clinical annotation; inspect schema before use.
+
+[Batch-corrected expression (603)](https://www.cllmap.org/data/downloads/cllmap_rnaseq_tpms_603samps_deseqLog10_batchcorr.tsv.gz): optional secondary reference, not primary untouched preprocessing because cohort-wide transformation may use information across sites.
+
+[Data portal documents six repeated RNA-seq sample IDs to remove from full TPM/count matrices](https://www.cllmap.org/downloads.html): CRC-0007, CRC-0011, CRC-0028, CRC-0033, DFCI-5053, JB-0010. GCLL-0136 suspected mantle cell lymphoma; exclude from CLL target population. Verify participant-level uniqueness beyond this list.
+
+## 3. Eligibility and independence gate
+
+Require CLL, not MBL or suspected other disease; untreated at index sample; not sampled for therapeutic-trial enrollment; interpretable time to first treatment or last untreated follow-up; known event status and units; one sample per individual by prespecified rule; match expression and clinical IDs. Exclude UCSD conservatively because of original GSE39671 provenance; investigate Munich/German and other possible overlaps using documented cohort provenance, never attempting to reidentify individuals. Restrict sites and record all sequential exclusions, unknown fields, event counts and follow-up support. Do not infer sample-to-treatment from FFS when event type is ambiguous.
+
+## 4. Clinical and platform gate
+
+Table 1 reports age, sex, Rai stage at diagnosis, IGHV status and copy-number alterations. The 603 expression cohort has 12 unknown IGHV and 165 unknown Rai stage. IPS-E requires IGHV, absolute lymphocyte count and palpable nodes; full IPS-E and CLL-IPI feasibility are not established. Verify sample-time covariates; do not impute undocumented lymph node/ALC values or label a partial clinical model IPS-E. If only IGHV/age/stage are available, use a clearly labeled clinical-factor model.
+
+Map the locked 30 genes to GENCODE19 using authoritative one-to-one identifiers and documented aliases. Explicitly investigate LOC100509457, Y-linked genes and zero/constant features. Check all 30 gene coverage and no duplicate mapping; no silent substitution or outcome-driven feature removal. Microarray training scaler is not directly compatible with RNA-seq TPM. Freeze a technically justified bridge using independent paired-assay data if obtainable; otherwise distinguish target-cohort normalization/adaptation, fixed coefficient exploratory transfer, and independently tested RNA-seq refit. No claim of untouched locked-model validation if scaling or coefficients are adapted on target data. Split by site and participant before any trainable preprocessing or tuning; retain untouched held-out site(s) if feasible.
+
+## 5. Required evidence before E01 closes
+
+Input inventory with hashes and data dictionary; sample-to-patient mapping; sequential flow with event counts; per-site counts and overlap rationale; original outcome field coding and censoring validation; 30-gene coverage and ambiguity table; clinical completeness and follow-up distribution; written disposition for exact locked transfer vs separate adaptation. Stop if endpoint, uniqueness, or assay comparability cannot be supported. Original September baseline remains untouched.
+
+Current blocker: browser returned unsupported compressed/TSV/spreadsheet content types and local network retrieval failed. No individual-level CLL-map file inspected. Obtain the raw TPM, supplementary workbook, full Clinical Data export and iCoMut TSV from the source portal and place them in Drive; then complete row-level checks before E03 protocol lock. E02 can assess original cohort clinical metadata in parallel. No sample-level or performance claims until verified.
+
+## 6. Data acquisition and preliminary row-level gate | November 26, 2026
+
+All eight required file types retrieved from CLL Map - Phase 4 Data; clinical export session 5m5qqp used consistently. Preserve duplicate exports without assuming byte identity. Participants 1,009 × 45; treatments 1,002 × 3; biospecimens 2,018 × 4; samples 3,665 × 5; ICGC mapping 506 × 2; iCoMut 1,049 × 236; TPM 57,242 gene rows × 715 unique expression IDs. Supplementary Table 1 inspected.
+
+Provisional flow using direct expression-column-to-participant-ID join: 715 expression IDs → 608 matched participants → 606 after excluding listed duplicate/suspect IDs → 566 untreated → 366 after excluding UCSD and GCLLSG; all 366 marked included in clinical expression-cluster analysis, all found in Supplementary Table 1, none flagged in its patient blacklist, unique participant IDs. Sites ICGC 257, DFCI 99, NHLBI 10. This is a conservative candidate pool, not the finalized nontrial TTFT cohort. The other 107 expression IDs lack direct participant matches; reconcile via source metadata before any expansion.
+
+Gene coverage: 27 direct symbol matches; CXCL8 maps to IL8 (ENSG00000169429.6), JCHAIN to IGJ (ENSG00000132465.6), giving 29/30. LOC100509457 has no direct symbol match and NCBI Gene 100509457 is withdrawn (https://www.ncbi.nlm.nih.gov/gene/100509457). No validated equivalent identified. Do not substitute a related HLA gene. Original 30-gene model cannot currently be transferred unchanged; separate reduced-panel or RNA-seq adaptation requires a locked protocol and independent evaluation.
+
+Clinical feasibility: among 366 candidates, age at reference sample and gender complete; IGHV available in 364; Rai at sampling available in 33, at diagnosis in 21. Full IPS-E/CLL-IPI not established; age+IGHV clinical baseline is promising. Outcomes: all 366 have FFS time/status, 210 composite events and 156 censored. Treatment table has 209 participants with nonnegative treatment-date records, 206 with a named treatment; 196 have a first-treatment-after-sample label. 27 composite events without a treatment-date record match death timing. 26 FFS-censored participants have nonnegative treatment records, and 62 treatment-date records (participant-level earliest dates) precede recorded FFS times. Three FFS durations equal zero. No negative treatment-date records among the 366. Do not treat composite FFS as TTFT or automatically interpret all treatment records as qualifying events. The source paper uses a nontrial TTFT subset (https://pmc.ncbi.nlm.nih.gov/articles/PMC10084830/); reconcile actual treatment timing and follow-up, trial status and source data definitions before locking the endpoint.
+
+Disposition: acquisition complete, provisional feasibility promising but final eligibility/endpoint and cross-platform transfer not approved. No model fitting or outcome-based feature selection performed. Next resolve clinical event semantics and trial status, then choose a prespecified adaptation or alternative independent cohort; preserve September baseline.
+
+## 7. E01 refinement and E02 clinical-covariate audit | November 26, 2026
+
+Published nontrial membership recovered: union of Participants flags set_clinical_genomic_treatment_naive_mcll and set_clinical_genomic_treatment_naive_ucll gives exactly 640 people, matching Table 1 site counts (ICGC 433, DFCI 138, NHLBI 46, UCSD 21, MDACC 2). Intersect with prior 366 candidate expression IDs: 364 (ICGC 255, DFCI 99, NHLBI 10). All 364 have age at reference sample, gender and binary IGHV mutation status (231 mutated, 133 unmutated); Rai at sampling 33/364, Rai at diagnosis 21/364. Original GSE39671/GSE22762 GPL570 raw series matrices were inspected: neither has row-level age, sex, IGHV, Rai, ALC, beta-2 microglobulin or TP53 in Sample_characteristics fields. This is a negative finding for the available GEO metadata, not proof that no supplementary or separately accessible clinical data exist. Use age+IGHV as a measured clinical-factor comparator, not IPS-E or CLL-IPI. E02 initial feasibility complete.
+
+Endpoint cross-check within the 364: source FFS 208 events and 156 censored; three zero-day censored records. Positive-duration FFS population 361 (208 composite events, 153 censored). Compare the earliest nonnegative treatment-table date with FFS duration: 138 event/date exact matches; 127 positive-duration FFS-censored without nonnegative treatment date; 27 event/death-date matches without nonnegative treatment date; 69 discordant positive-duration records; three zero-duration censored. These categories partition all 364. Strict consistency subset 292 (138 observed treatment candidates, 127 censor candidates, 27 death/competing-event candidates), not a validated TTFT endpoint. Exclusion would remove 32/231 mutated and 40/133 unmutated IGHV cases, including every NHLBI candidate (10/10), creating a substantial selection concern. Do not simply declare the 292 the primary analysis. The source's treatment-only outcome definition is documented at https://pmc.ncbi.nlm.nih.gov/articles/PMC10084830/ (Clinical outcome modeling); its raw TTFT event dictionary/derived endpoint table has not been identified. Public source repo tree did not reveal an obvious clinical endpoint reconstruction script.
+
+Decision proposed before fitting: retain September locked 30-gene TTT results as primary baseline. Unless treatment-specific dates and last untreated follow-up can be reconciled, run a distinct RNA-seq extension using published FFS (explicit composite endpoint; exclude zero-duration observations with sensitivity analysis), not call this third TTT validation. Investigate 29 mapped genes as a prespecified assay-adapted panel; fit all preprocessing and regression in development site(s), hold out an entire site, compare age+IGHV vs panel vs combined on identical patients. Consider ICGC development and DFCI holdout, with NHLBI as small descriptive sensitivity only; confirm eligibility, specimen/reference timing, feature variability and overlap before lock. No model fitted in this audit. Strict treatment-consistent subset can be considered only an explicitly exploratory sensitivity with selection caveat, or obtain clarification/data from source authors before claiming TTFT. E03 protocol lock is next; E01 conditional go for FFS extension, no-go for unchanged locked 30-gene TTT transfer at present.
+
+Source: https://docs.google.com/document/d/100iAh1wFK9HOtUpZe3nfGxcAQea6puO39n6nnMvKlzI/edit

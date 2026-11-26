@@ -1,5 +1,24 @@
 # CLL Transcriptomic Survival Model
 
+## November 26, 2026 — HOSA research extension (Phase 4–5)
+
+The September model remains frozen. The new work evaluates the compact feature-discovery procedure using fully nested resampling and investigates the incremental prognostic value of an independently refitted 29-gene RNA-seq panel alongside age and IGHV mutation status. CLL is the case study for a disease-adaptable prognostic workflow; the fitted genes and coefficients are disease-specific and no cross-disease predictive validity has been established.
+
+| Analysis | Result |
+| --- | --- |
+| Fully nested compact discovery, GSE39671 | C-index 0.6718 ± 0.0575 (5 outer folds; 3,000 successful bootstrap fits) |
+| Original 30-gene microarray TTT model, GSE22762 | External C-index 0.7198 (95% CI 0.6197–0.8142), unchanged |
+| RNA-seq FFS, held-out Dana-Farber (98 samples) | Clinical 0.7059; molecular 0.7236; combined 0.7332 |
+| Combined minus clinical C-index | +0.0273 (paired 95% CI −0.0276 to +0.0872) |
+| Combined 3-year IPCW AUC / Brier score | 0.8121 / 0.1743 |
+| Combined 3-year mean predicted / observed FFS event risk | 43.0% / 30.1% |
+
+Study B uses a different composite outcome (failure-free survival), not TTT, and refits the 29 mapped genes on ICGC (253 samples); NHLBI (10 samples) is descriptive only. The primary incremental gain is statistically inconclusive. Absolute risk is overestimated, and no clinical utility or patient benefit has been established. The clinical comparator is age + IGHV, not the full IPS-E or CLL-IPI. These studies must not be pooled as one validation or claimed to represent unique patients across all sources.
+
+**New materials:** [locked protocol](phase4/PROTOCOL.md), [feasibility audit](phase4/FEASIBILITY.md), [scientific freeze and numerical results](phase4/SCIENTIFIC_FREEZE.md), [clinical impact and transferability](phase4/CLINICAL_IMPACT.md), [reproduction instructions](phase4/README.txt), [input manifest](phase4/input_manifest.json), [analysis code](phase4/run.py), [verification code](phase4/verify.py), [calibration uncertainty code](phase4/calibration_uncertainty.py), [verification results](phase4/verification.json), and [pinned scientific dependencies](phase4/requirements.txt). The original Phase 4 scripts and repository-safe outputs are archived byte-for-byte; patient-level inputs and predictions stay outside Git. Reproduction regenerates the private prediction file locally. Historical pathway enrichment, exact original Colab replay, treatment-only CLL-map endpoint and direct unchanged cross-platform transfer remain unresolved/deferred. See the scientific freeze for scope and limitations.
+
+The sections below document the historical September baseline.
+
 Development and external validation of a 30-gene transcriptomic Cox model for time to treatment in chronic lymphocytic leukemia (CLL).
 
 ## September 24, 2026 scientific revision

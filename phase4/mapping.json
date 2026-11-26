@@ -1,0 +1,147 @@
+[
+  {
+    "gene": "SGCE",
+    "ensembl": "ENSG00000127990.11",
+    "symbol": "SGCE"
+  },
+  {
+    "gene": "PPBP",
+    "ensembl": "ENSG00000163736.3",
+    "symbol": "PPBP"
+  },
+  {
+    "gene": "CYP1B1",
+    "ensembl": "ENSG00000138061.7",
+    "symbol": "CYP1B1"
+  },
+  {
+    "gene": "IL1B",
+    "ensembl": "ENSG00000125538.7",
+    "symbol": "IL1B"
+  },
+  {
+    "gene": "CXCL8",
+    "ensembl": "ENSG00000169429.6",
+    "symbol": "IL8"
+  },
+  {
+    "gene": "HLA-DQB1",
+    "ensembl": "ENSG00000179344.12",
+    "symbol": "HLA-DQB1"
+  },
+  {
+    "gene": "PLAUR",
+    "ensembl": "ENSG00000011422.7",
+    "symbol": "PLAUR"
+  },
+  {
+    "gene": "G0S2",
+    "ensembl": "ENSG00000123689.5",
+    "symbol": "G0S2"
+  },
+  {
+    "gene": "SERPINB2",
+    "ensembl": "ENSG00000197632.4",
+    "symbol": "SERPINB2"
+  },
+  {
+    "gene": "CSTA",
+    "ensembl": "ENSG00000121552.3",
+    "symbol": "CSTA"
+  },
+  {
+    "gene": "TOX2",
+    "ensembl": "ENSG00000124191.13",
+    "symbol": "TOX2"
+  },
+  {
+    "gene": "MAFB",
+    "ensembl": "ENSG00000204103.2",
+    "symbol": "MAFB"
+  },
+  {
+    "gene": "CD14",
+    "ensembl": "ENSG00000170458.9",
+    "symbol": "CD14"
+  },
+  {
+    "gene": "S100A12",
+    "ensembl": "ENSG00000163221.7",
+    "symbol": "S100A12"
+  },
+  {
+    "gene": "ATP1B1",
+    "ensembl": "ENSG00000143153.8",
+    "symbol": "ATP1B1"
+  },
+  {
+    "gene": "HBB",
+    "ensembl": "ENSG00000244734.2",
+    "symbol": "HBB"
+  },
+  {
+    "gene": "LPL",
+    "ensembl": "ENSG00000175445.10",
+    "symbol": "LPL"
+  },
+  {
+    "gene": "HBA2",
+    "ensembl": "ENSG00000188536.8",
+    "symbol": "HBA2"
+  },
+  {
+    "gene": "JCHAIN",
+    "ensembl": "ENSG00000132465.6",
+    "symbol": "IGJ"
+  },
+  {
+    "gene": "NRIP1",
+    "ensembl": "ENSG00000180530.5",
+    "symbol": "NRIP1"
+  },
+  {
+    "gene": "ZNF804A",
+    "ensembl": "ENSG00000170396.6",
+    "symbol": "ZNF804A"
+  },
+  {
+    "gene": "EIF1AY",
+    "ensembl": "ENSG00000198692.5",
+    "symbol": "EIF1AY"
+  },
+  {
+    "gene": "TUBB6",
+    "ensembl": "ENSG00000176014.8",
+    "symbol": "TUBB6"
+  },
+  {
+    "gene": "KDM5D",
+    "ensembl": "ENSG00000012817.11",
+    "symbol": "KDM5D"
+  },
+  {
+    "gene": "LILRA4",
+    "ensembl": "ENSG00000239961.2",
+    "symbol": "LILRA4"
+  },
+  {
+    "gene": "CRY1",
+    "ensembl": "ENSG00000008405.7",
+    "symbol": "CRY1"
+  },
+  {
+    "gene": "GABRB2",
+    "ensembl": "ENSG00000145864.8",
+    "symbol": "GABRB2"
+  },
+  {
+    "gene": "LDOC1",
+    "ensembl": "ENSG00000182195.6",
+    "symbol": "LDOC1"
+  },
+  {
+    "gene": "METRNL",
+    "ensembl": "ENSG00000176845.8",
+    "symbol": "METRNL"
+  }
+]

@@ -216,3 +216,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Research data and patient-level predictions (do not commit)
+/data/
+/phase4/E05_heldout_predictions.csv
+/phase4/E04_partial.json
+/phase4/private/
+/*_survival_aligned.csv
+/*_survival_table.csv
+/*_X_gene_aligned.tsv.gz
+/*_external_predictions_locked.csv
+/*_series_matrix.txt.gz
+/participants.*.tsv
+/treatments.*.tsv
+/biospecimens.*.tsv
+/samples.*.tsv
+/cllmap_rnaseq_tpms_full.tsv.gz
+/icomut_data.*.tsv
+/scll_icgc_to_cllmap_converter_*.tsv
+/NIHMS1882834-supplement-Knisbacher_SuppTable.xlsx
+/CLL_HOSA_Phase4_Results.zip
