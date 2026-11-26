@@ -1,6 +1,6 @@
 # Phase 7 — Publication-quality figure library (HOSA CLL)
 
-Five multi-panel figures, per-panel exports, two HOSA poster sets, captions, provenance and QC. Built from the frozen Phase 4/5 results and the September model **without fitting or optimising any model**.
+Five multi-panel figures (all panels rendered from verified data), per-panel exports, two HOSA poster sets (plus an optional Study B KM poster figure, P6), captions, provenance and QC. Built from the frozen Phase 4/5 results and the September model **without fitting or optimising any model**.
 
 ## Contents
 `MANIFEST.md` (master manifest and source provenance) · `captions/CAPTIONS.md` · `quality_control/QC_REPORT.md`, `qc_report.json` · `scripts/` · `figures/{publication,individual_panels,poster,poster_strict}` · `source_data/aggregate`
@@ -12,9 +12,10 @@ export CLL_PRIVATE=/path/to/private_inputs   # patient-level files listed in MAN
 cd phase7/scripts
 python fig1_design.py && python fig2_signature_validation.py && python fig3_clinical_genomic.py \
   && python fig4_reliability.py && python fig5_framework.py && python poster_figures.py
+python verify_recovered_predictions.py
 python qc.py
 ```
-Each script stops with an assertion error if any value differs from the scientific freeze. Fig. 3c renders automatically once `E05_heldout_predictions.csv` (regenerate with `phase4/run.py e05` from the CLL-map inputs) is placed in `CLL_PRIVATE`. Its C-indices are checked against the freeze before plotting.
+Each script stops with an assertion error if any value differs from the scientific freeze. Fig. 3c uses the archived `E05_heldout_predictions.csv` (private). Run `python verify_recovered_predictions.py` to re-check that file against the freeze before plotting.
 
 ## Data handling
 Patient-level inputs, patient-level display tables (`source_data/private/`) and held-out predictions are excluded from Git (see `.gitignore`) and stay in the authorised Drive archive. Exported figures contain no sample or participant identifiers. The historical September model and all earlier scripts are untouched.

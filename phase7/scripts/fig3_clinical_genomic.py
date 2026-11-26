@@ -13,9 +13,9 @@ R = data.study_b_results()
 coh = data.study_b_cohorts()
 pred = data.dfci_predictions()
 
-fig = plt.figure(figsize=(183 * MM, 82 * MM))
-gs = GridSpec(2, 3, figure=fig, width_ratios=[1, 0.95, 1.25], height_ratios=[1, 0.22],
-              wspace=0.75, hspace=0.55, left=0.155, right=0.985, top=0.86, bottom=0.10)
+fig = plt.figure(figsize=(183 * MM, 96 * MM))
+gs = GridSpec(2, 3, figure=fig, width_ratios=[1, 0.95, 1.55], height_ratios=[1, 0.20],
+              wspace=0.75, hspace=0.42, left=0.155, right=0.985, top=0.875, bottom=0.085)
 
 # ---------------- a: C-index with 95% CIs
 ax_a = fig.add_subplot(gs[:, 0])
@@ -78,6 +78,9 @@ if pred is not None:
     ax_c.text(0.03, 0.04, f"HR {ks['hr']:.2f} (95% CI {ks['hr_ci'][0]:.2f}–{ks['hr_ci'][1]:.2f})\n"
               f"Log-rank {fmt_p(ks['logrank_p'])}\nThreshold: ICGC training median (locked)",
               transform=ax_c.transAxes, fontsize=5.5, va="bottom")
+    pd.DataFrame({"time_years": yrs, "event": ev, "combined_score": pred.combined.values,
+                  "group": np.where(hi, "high", "low")}).sort_values("combined_score").reset_index(drop=True)\
+      .to_csv(ROOT / "source_data/private/Fig3c_DFCI_patient_level.csv", index_label="display_order")
     status = "rendered from archived patient-level predictions"
 else:
     for a in (ax_c,):
@@ -102,9 +105,9 @@ fig.text(0.01, 0.975, "Study B · RNA-seq · endpoint: failure-free survival (FF
          f"held-out DFCI n = {coh['DFCI']['n']} ({coh['DFCI']['events']} events)",
          fontsize=6, ha="left", va="top", color="black")
 
-panel_label(fig, (0.005, 0.885), "a")
-panel_label(fig, (ax_b.get_position().x0 - 0.115, 0.885), "b")
-panel_label(fig, (ax_c.get_position().x0 - 0.075, 0.885), "c")
+panel_label(fig, (0.005, 0.895), "a")
+panel_label(fig, (ax_b.get_position().x0 - 0.115, 0.895), "b")
+panel_label(fig, (ax_c.get_position().x0 - 0.075, 0.895), "c")
 
 export(fig, "Figure3_clinical_genomic_integration", ROOT / "figures/publication")
 pan = ROOT / "figures/individual_panels"

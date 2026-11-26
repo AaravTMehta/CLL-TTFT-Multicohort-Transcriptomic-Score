@@ -1,5 +1,13 @@
 {
  "scripts": {
+  "verify_recovered_predictions.py": {
+   "open_figures_checked": 0,
+   "min_font_pt": null,
+   "max_font_pt": null,
+   "font_files": [],
+   "target_min_pt": null,
+   "pass_min_font": null
+  },
   "fig1_design.py": {
    "open_figures_checked": 1,
    "min_font_pt": 5.0,
@@ -59,7 +67,7 @@
    "pass_min_font": true
   },
   "poster_figures.py": {
-   "open_figures_checked": 7,
+   "open_figures_checked": 8,
    "min_font_pt": 24.0,
    "max_font_pt": 32.0,
    "font_files": [
@@ -228,8 +236,8 @@
   },
   "figures/individual_panels/Fig3a_cindex_models.pdf": {
    "fonts": [
-    "CFEYQZ+LiberationSans-Bold",
-    "JYYQRJ+LiberationSans"
+    "DELUUS+LiberationSans",
+    "EEHLDT+LiberationSans-Bold"
    ],
    "all_embedded": true,
    "truetype": true,
@@ -237,20 +245,20 @@
   },
   "figures/individual_panels/Fig3a_cindex_models.png": {
    "pixels": [
-    1420,
-    1762
+    1388,
+    2081
    ],
    "dpi": 600
   },
   "figures/individual_panels/Fig3a_cindex_models.svg": {
-   "live_text_elements": 45,
+   "live_text_elements": 75,
    "arial_first": true,
    "identifiers_found": []
   },
   "figures/individual_panels/Fig3b_paired_differences.pdf": {
    "fonts": [
-    "CFEYQZ+LiberationSans-Bold",
-    "JYYQRJ+LiberationSans"
+    "DELUUS+LiberationSans",
+    "EEHLDT+LiberationSans-Bold"
    ],
    "all_embedded": true,
    "truetype": true,
@@ -258,20 +266,20 @@
   },
   "figures/individual_panels/Fig3b_paired_differences.png": {
    "pixels": [
-    1453,
-    1762
+    1423,
+    2081
    ],
    "dpi": 600
   },
   "figures/individual_panels/Fig3b_paired_differences.svg": {
-   "live_text_elements": 45,
+   "live_text_elements": 75,
    "arial_first": true,
    "identifiers_found": []
   },
   "figures/individual_panels/Fig3c_KM_combined_DFCI.pdf": {
    "fonts": [
-    "CFEYQZ+LiberationSans-Bold",
-    "JYYQRJ+LiberationSans"
+    "DELUUS+LiberationSans",
+    "EEHLDT+LiberationSans-Bold"
    ],
    "all_embedded": true,
    "truetype": true,
@@ -279,13 +287,13 @@
   },
   "figures/individual_panels/Fig3c_KM_combined_DFCI.png": {
    "pixels": [
-    1005,
-    1610
+    1457,
+    1929
    ],
    "dpi": 600
   },
   "figures/individual_panels/Fig3c_KM_combined_DFCI.svg": {
-   "live_text_elements": 45,
+   "live_text_elements": 75,
    "arial_first": true,
    "identifiers_found": []
   },
@@ -543,6 +551,27 @@
    "arial_first": true,
    "identifiers_found": []
   },
+  "figures/poster/P6_StudyB_combined_KM_optional.pdf": {
+   "fonts": [
+    "GCFCRV+LiberationSans-Bold",
+    "GZDEFO+LiberationSans"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/poster/P6_StudyB_combined_KM_optional.png": {
+   "pixels": [
+    4500,
+    3300
+   ],
+   "dpi": 300
+  },
+  "figures/poster/P6_StudyB_combined_KM_optional.svg": {
+   "live_text_elements": 39,
+   "arial_first": true,
+   "identifiers_found": []
+  },
   "figures/poster_strict/P1_study_design.pdf": {
    "fonts": [
     "EHKSTN+LiberationSans-Bold",
@@ -693,8 +722,8 @@
   },
   "figures/publication/Figure3_clinical_genomic_integration.pdf": {
    "fonts": [
-    "CFEYQZ+LiberationSans-Bold",
-    "JYYQRJ+LiberationSans"
+    "DELUUS+LiberationSans",
+    "EEHLDT+LiberationSans-Bold"
    ],
    "all_embedded": true,
    "truetype": true,
@@ -703,12 +732,12 @@
   "figures/publication/Figure3_clinical_genomic_integration.png": {
    "pixels": [
     4322,
-    1937
+    2267
    ],
    "dpi": 600
   },
   "figures/publication/Figure3_clinical_genomic_integration.svg": {
-   "live_text_elements": 45,
+   "live_text_elements": 75,
    "arial_first": true,
    "identifiers_found": []
   },
@@ -865,7 +894,8 @@
    "no_y": 0.7329073482428115,
    "sex_adj": 0.734185303514377
   },
-  "StudyB_heldout_predictions_available": false
+  "StudyB_heldout_predictions_available": true,
+  "StudyB_recovered_predictions_verification": "PASS"
  },
  "failures": []
 }

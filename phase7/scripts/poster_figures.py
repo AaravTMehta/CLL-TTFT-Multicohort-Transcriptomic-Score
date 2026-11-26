@@ -197,4 +197,21 @@ for i, (n, s, ls) in enumerate(items):
 ax.text(100, 1.5, "New diseases need new data, new gene discovery and new validation; CLL genes are not transferred.",
         ha="center", va="bottom", fontsize=F["small"], style="italic")
 save(fig, "P5_disease_adaptable_framework")
+# ---------------------------------------------------------------- P6 Study B Kaplan-Meier (optional alternative)
+pred = data.dfci_predictions()
+if pred is not None:
+    ks = R["km_stats"]; hiB = pred.combined.values >= ks["threshold"]; assert hiB.sum() == ks["high"]
+    yrs = pred.time.values / 365.25; evB = pred.event.values
+    fig = plt.figure(figsize=(15, 11))
+    axk = fig.add_axes([0.17, 0.33, 0.79, 0.60]); axt = fig.add_axes([0.17, 0.03, 0.79, 0.14])
+    km_panel(axk, axt, [
+        dict(label=f"Low risk (n = {(~hiB).sum()})", short="Low", time=yrs[~hiB], event=evB[~hiB], color=C["low"]),
+        dict(label=f"High risk (n = {hiB.sum()})", short="High", time=yrs[hiB], event=evB[hiB], color=C["high"])],
+        xmax=14, xticks=[0, 2, 4, 6, 8, 10, 12, 14], ylabel="Probability failure-free", xlabel="Years",
+        scale=2.6, censor_ms=5, table_fs=F["small"] + 2, label_fs=F["small"] + 2)
+    axk.legend(loc="upper right", fontsize=F["body"])
+    axk.text(0.03, 0.04, f"HR {ks['hr']:.2f} (95% CI {ks['hr_ci'][0]:.2f}–{ks['hr_ci'][1]:.2f})\nLog-rank {fmt_p(ks['logrank_p'])}",
+             transform=axk.transAxes, fontsize=F["body"], va="bottom", linespacing=1.3)
+    axk.set_title("Study B: combined model, held-out DFCI (n = 98)", loc="left", fontsize=F["title"])
+    export(fig, "P6_StudyB_combined_KM_optional", OUT, dpi=300); plt.close(fig)
 print("Poster figures done")

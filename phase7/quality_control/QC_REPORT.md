@@ -19,6 +19,8 @@ Run `python scripts/qc.py`. It re-runs every figure script, so all `FREEZE` asse
 | Study B molecular/combined C, CIs, Δ | archived E05 JSON | match the freeze to 1e-8 |
 | AUC, Brier, IBS, calibration | archived E06 JSON | match the freeze to 5e-7; group n and observed values identical across E06_results and E06_calibration_uncertainty |
 | Sensitivity C-indices | archived E07 JSON | 0.733227 / 0.733227 / 0.732907 / 0.734185 |
+| Recovered DFCI predictions (S13) | identity vs locked DFCI selection; clinical column recomputed from age + IGHV; three C-indices; 52/46 groups at locked threshold; Cox HR and log-rank; replay of archived `run.py` `evaluate` (IPCW AUC, Brier, IBS, mean predicted risk) and `bootstrap` (seed 20261126) | all match the freeze/archived JSON (HR 4.997232, P 2.4868 × 10⁻⁶; AUC/Brier/IBS to 1e-10; all 5,000-resample CIs and paired Δ identical); SHA-256 identical to the copy inside the recovered zip |
+| Study B risk table (Fig. 3c) | counts with time ≥ t | Low 46/38/34/31/28/19/8/0; High 52/30/21/16/10/4/1/0 at 0–14 y (2-y steps) |
 | Coefficient study | coefficient file vs September core-metrics sign lists | 12 positive / 18 negative; same gene sets; Study B coefficients not used in Fig. 2 |
 
 ## 2. Rendering checks (automated)
@@ -31,10 +33,9 @@ Run `python scripts/qc.py`. It re-runs every figure script, so all `FREEZE` asse
 
 ## 3. Visual inspection (done for each figure after every revision)
 
-Fixed during inspection: label/plot overlaps in Fig. 1b–c, 2b, 2d, 3a–b, 4c–d and 5c; a clipped risk-table header; panel-letter collisions; a missing glyph (◆) replaced with real legend markers; heatmap colour scale dominated by cross-cohort platform offsets (display now uses within-cohort row z-scores, documented); hyphen vs minus signs in numeric labels.
+Fixed during inspection (including the regenerated Fig. 3c and poster P6, both inspected after rendering): label/plot overlaps in Fig. 1b–c, 2b, 2d, 3a–b, 4c–d and 5c; a clipped risk-table header; panel-letter collisions; a missing glyph (◆) replaced with real legend markers; heatmap colour scale dominated by cross-cohort platform offsets (display now uses within-cohort row z-scores, documented); hyphen vs minus signs in numeric labels.
 
-Remaining known issues:
-- **Fig. 3c is not rendered** (see blockers). The panel is a clearly labelled placeholder with the archived HR and P value.
+Remaining known issues (none blocking):
 - AUC and Brier panels (4a–b) show point estimates only, because no intervals were archived. This is stated on the panel.
 - In Fig. 2c the low-risk KM curve drops to 0 at 5.4 years because one patient remained at risk. This is stated in the caption and was not truncated.
 
@@ -54,4 +55,4 @@ The Nature figure-preparation specifications were applied (183 mm width, 5–7 p
 
 ## 6. HOSA poster area budget
 
-At print size the five poster images (P1 20.8×8.2, P2 15×11, P3 18×8.5, P4 19×9.5, P5 20×8 in) total about 830 in², or 48% of a 48×36 in poster. That leaves little room for the required text at 24 pt or larger. Recommendation: use 3–4 images (P2, P3, P4 plus P1 or P5), or redraw P1/P5 as text boxes. Do not shrink any image below 100%, because its smallest text would fall under 24 pt.
+At print size the five main poster images (P1 20.8×8.2, P2 15×11, P3 18×8.5, P4 19×9.5, P5 20×8 in) total about 830 in², or 48% of a 48×36 in poster. That leaves little room for the required text at 24 pt or larger. Recommendation: use 3–4 images (P2, P3, P4 plus P1 or P5), or redraw P1/P5 as text boxes. P6 (Study B KM, 15 × 11 in) is an optional swap for P3 or P4. It is not an extra image. Do not shrink any image below 100%, because its smallest text would fall under 24 pt.

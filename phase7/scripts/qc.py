@@ -24,7 +24,7 @@ HERE = Path(__file__).parent
 QC = ROOT / "quality_control"
 report = {"scripts": {}, "exports": {}, "identifier_scan": {}, "values": {}}
 
-for script, min_pt in [("fig1_design.py", 5.0), ("fig2_signature_validation.py", 5.0),
+for script, min_pt in [("verify_recovered_predictions.py", None), ("fig1_design.py", 5.0), ("fig2_signature_validation.py", 5.0),
                        ("fig3_clinical_genomic.py", 5.0), ("fig4_reliability.py", 5.0),
                        ("fig5_framework.py", 5.0), ("poster_figures.py", 24.0)]:
     plt.close("all")
@@ -45,7 +45,7 @@ for script, min_pt in [("fig1_design.py", 5.0), ("fig2_signature_validation.py",
     report["scripts"][script] = {"open_figures_checked": nfig, "min_font_pt": min(sizes) if sizes else None,
                                  "max_font_pt": max(sizes) if sizes else None, "font_files": sorted(fams),
                                  "target_min_pt": min_pt,
-                                 "pass_min_font": (min(sizes) >= min_pt - 1e-6) if sizes else None}
+                                 "pass_min_font": (min(sizes) >= min_pt - 1e-6) if (sizes and min_pt) else None}
 
 # exports
 for p in sorted((ROOT / "figures").rglob("*")):
@@ -83,8 +83,11 @@ report["values"] = {
     "StudyA_nested_mean_sd": [E4["mean"], E4["sd"]], "StudyA_bootstrap_fits": E4["bootstrap_success"],
     "StudyB_cohorts_recomputed": N, "StudyB_cindex": B["c"], "StudyB_ci": B["ci"], "StudyB_diff": B["diff"],
     "StudyB_KM_archived": B["km_stats"], "StudyB_sensitivity": B["sens"],
-    "StudyB_heldout_predictions_available": data.dfci_predictions() is not None}
+    "StudyB_heldout_predictions_available": data.dfci_predictions() is not None,
+    "StudyB_recovered_predictions_verification": json.loads((QC / "recovered_predictions_verification.json").read_text())["status"]}
 fails = [k for k, v in report["scripts"].items() if v["pass_min_font"] is False]
+if report["values"]["StudyB_recovered_predictions_verification"] != "PASS" or not report["values"]["StudyB_heldout_predictions_available"]:
+    fails.append("recovered predictions verification")
 fails += [k for k, v in report["exports"].items() if v.get("identifiers_found")]
 fails += [k for k, v in report["exports"].items() if k.endswith(".pdf") and not (v["all_embedded"] and v["truetype"])]
 fails += [k for k, v in report["exports"].items() if k.endswith(".svg") and v["live_text_elements"] == 0]
