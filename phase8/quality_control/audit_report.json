@@ -1,0 +1,243 @@
+{
+ "numeric_checks": [
+  {
+   "claim": "Study A development n",
+   "poster_text": "n = 130",
+   "verified_value": "130",
+   "present": true
+  },
+  {
+   "claim": "Study A development events",
+   "poster_text": "67",
+   "verified_value": "67",
+   "present": true
+  },
+  {
+   "claim": "Study A external n",
+   "poster_text": "n = 70",
+   "verified_value": "70",
+   "present": true
+  },
+  {
+   "claim": "Study A external events",
+   "poster_text": "35 events",
+   "verified_value": "35",
+   "present": true
+  },
+  {
+   "claim": "Study A external C-index",
+   "poster_text": "C-index 0.720",
+   "verified_value": "0.720",
+   "present": true
+  },
+  {
+   "claim": "Study A C-index CI",
+   "poster_text": "0.620–0.814",
+   "verified_value": "0.620–0.814",
+   "present": true
+  },
+  {
+   "claim": "Study A HR",
+   "poster_text": "HR 3.95",
+   "verified_value": "3.95",
+   "present": true
+  },
+  {
+   "claim": "Study A HR CI",
+   "poster_text": "1.63–9.57",
+   "verified_value": "1.63–9.57",
+   "present": true
+  },
+  {
+   "claim": "Study A log-rank P (0.00104, 3 dp)",
+   "poster_text": "P = 0.001",
+   "verified_value": "0.001",
+   "present": true
+  },
+  {
+   "claim": "Study A high-risk n",
+   "poster_text": "(n = 42)",
+   "verified_value": "42",
+   "present": true
+  },
+  {
+   "claim": "Study A low-risk n",
+   "poster_text": "(n = 28)",
+   "verified_value": "28",
+   "present": true
+  },
+  {
+   "claim": "nested CV mean ± SD",
+   "poster_text": "0.672 ± 0.058",
+   "verified_value": "0.672 ± 0.058",
+   "present": true
+  },
+  {
+   "claim": "outer folds",
+   "poster_text": "five folds",
+   "verified_value": "5",
+   "present": true
+  },
+  {
+   "claim": "ICGC n",
+   "poster_text": "n = 253",
+   "verified_value": "253",
+   "present": true
+  },
+  {
+   "claim": "DFCI n",
+   "poster_text": "n = 98",
+   "verified_value": "98",
+   "present": true
+  },
+  {
+   "claim": "NHLBI n",
+   "poster_text": "n = 10",
+   "verified_value": "10",
+   "present": true
+  },
+  {
+   "claim": "Study B C-indices",
+   "poster_text": "C-index 0.733 vs 0.706",
+   "verified_value": "0.733 vs 0.706",
+   "present": true
+  },
+  {
+   "claim": "Study B C-indices (results)",
+   "poster_text": "(0.733 vs 0.706)",
+   "verified_value": "0.733 vs 0.706",
+   "present": true
+  },
+  {
+   "claim": "paired ΔC",
+   "poster_text": "+0.027",
+   "verified_value": "+0.027",
+   "present": true
+  },
+  {
+   "claim": "paired ΔC CI",
+   "poster_text": "95% CI −0.028 to +0.087",
+   "verified_value": "95% CI −0.028 to +0.087",
+   "present": true
+  },
+  {
+   "claim": "Study B HR",
+   "poster_text": "HR 5.00",
+   "verified_value": "5.00",
+   "present": true
+  },
+  {
+   "claim": "Study B HR CI",
+   "poster_text": "2.39–10.47",
+   "verified_value": "2.39–10.47",
+   "present": true
+  },
+  {
+   "claim": "Study B log-rank P",
+   "poster_text": "P = 2.5 × 10^{−6}",
+   "verified_value": "2.5e-06",
+   "present": true
+  },
+  {
+   "claim": "3-y mean predicted risk",
+   "poster_text": "43.0%",
+   "verified_value": "43.0%",
+   "present": true
+  },
+  {
+   "claim": "3-y observed risk",
+   "poster_text": "30.1%",
+   "verified_value": "30.1%",
+   "present": true
+  },
+  {
+   "claim": "bootstrap resamples",
+   "poster_text": "5,000",
+   "verified_value": "5,000",
+   "present": true
+  },
+  {
+   "claim": "local burden",
+   "poster_text": "710",
+   "verified_value": "605 + 105 (State Cancer Profiles 2019–2023, all leukemia)",
+   "present": true
+  }
+ ],
+ "fail": [],
+ "numbers_not_in_checklist": [
+  "0.5",
+  "1",
+  "2",
+  "2019",
+  "2023",
+  "2026",
+  "29",
+  "3",
+  "30",
+  "30%",
+  "4",
+  "43%",
+  "46,",
+  "5",
+  "52,",
+  "9"
+ ],
+ "risky_wording_hits": [],
+ "required_qualifiers": {
+  "inconclusive gain stated": true,
+  "zero-crossing stated": true,
+  "overestimation stated": true,
+  "all-leukemia qualifier": true,
+  "not CLL-specific": true,
+  "public data only": true,
+  "method not genes": true,
+  "clinical comparator named": true,
+  "FFS defined": true,
+  "Study A endpoint": true,
+  "AI disclosure": true,
+  "prior-work disclosure": true
+ },
+ "placeholders": [
+  "double brackets",
+  "#00000",
+  "HOSA advisor name"
+ ],
+ "figure_min_font_pt": {
+  "fig_design": {
+   "min_pt": 24.0,
+   "max_pt": 32.0
+  },
+  "fig_km_a": {
+   "min_pt": 24.0,
+   "max_pt": 28.0
+  },
+  "fig_cindex_single": {
+   "min_pt": 24.0,
+   "max_pt": 28.0
+  },
+  "fig_cindex_composite": {
+   "min_pt": 24.0,
+   "max_pt": 28.0
+  },
+  "fig_km_b": {
+   "min_pt": 24.0,
+   "max_pt": 28.0
+  },
+  "fig_calib": {
+   "min_pt": 24.0,
+   "max_pt": 28.0
+  },
+  "fig_calib_composite": {
+   "min_pt": 24.0,
+   "max_pt": 28.0
+  },
+  "fig_framework": {
+   "min_pt": 24.0,
+   "max_pt": 24.0
+  }
+ },
+ "image_count": {
+  "strict": 5,
+  "composite": 5
+ }
+}
