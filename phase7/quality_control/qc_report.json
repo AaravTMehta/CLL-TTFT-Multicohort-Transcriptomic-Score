@@ -1,0 +1,901 @@
+{
+ "scripts": {
+  "verify_recovered_predictions.py": {
+   "open_figures_checked": 0,
+   "min_font_pt": null,
+   "max_font_pt": null,
+   "font_files": [],
+   "target_min_pt": null,
+   "pass_min_font": null
+  },
+  "fig1_design.py": {
+   "open_figures_checked": 1,
+   "min_font_pt": 5.0,
+   "max_font_pt": 8.0,
+   "font_files": [
+    "LiberationSans-Bold",
+    "LiberationSans-Italic",
+    "LiberationSans-Regular"
+   ],
+   "target_min_pt": 5.0,
+   "pass_min_font": true
+  },
+  "fig2_signature_validation.py": {
+   "open_figures_checked": 1,
+   "min_font_pt": 5.2,
+   "max_font_pt": 8.0,
+   "font_files": [
+    "LiberationSans-Bold",
+    "LiberationSans-Italic",
+    "LiberationSans-Regular"
+   ],
+   "target_min_pt": 5.0,
+   "pass_min_font": true
+  },
+  "fig3_clinical_genomic.py": {
+   "open_figures_checked": 1,
+   "min_font_pt": 5.3,
+   "max_font_pt": 8.0,
+   "font_files": [
+    "LiberationSans-Bold",
+    "LiberationSans-Regular"
+   ],
+   "target_min_pt": 5.0,
+   "pass_min_font": true
+  },
+  "fig4_reliability.py": {
+   "open_figures_checked": 1,
+   "min_font_pt": 5.0,
+   "max_font_pt": 8.0,
+   "font_files": [
+    "LiberationSans-Bold",
+    "LiberationSans-Regular"
+   ],
+   "target_min_pt": 5.0,
+   "pass_min_font": true
+  },
+  "fig5_framework.py": {
+   "open_figures_checked": 1,
+   "min_font_pt": 5.0,
+   "max_font_pt": 8.0,
+   "font_files": [
+    "LiberationSans-Bold",
+    "LiberationSans-Italic",
+    "LiberationSans-Regular"
+   ],
+   "target_min_pt": 5.0,
+   "pass_min_font": true
+  },
+  "poster_figures.py": {
+   "open_figures_checked": 8,
+   "min_font_pt": 24.0,
+   "max_font_pt": 32.0,
+   "font_files": [
+    "LiberationSans-Bold",
+    "LiberationSans-Italic",
+    "LiberationSans-Regular"
+   ],
+   "target_min_pt": 24.0,
+   "pass_min_font": true
+  }
+ },
+ "exports": {
+  "figures/individual_panels/Fig1a_framework.pdf": {
+   "fonts": [
+    "BJLXSX+LiberationSans-Bold",
+    "DWRTMA+LiberationSans",
+    "ERMAQM+LiberationSans-Italic"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig1a_framework.png": {
+   "pixels": [
+    4328,
+    1450
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig1a_framework.svg": {
+   "live_text_elements": 94,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig1b_cohorts.pdf": {
+   "fonts": [
+    "BJLXSX+LiberationSans-Bold",
+    "DWRTMA+LiberationSans",
+    "ERMAQM+LiberationSans-Italic"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig1b_cohorts.png": {
+   "pixels": [
+    2166,
+    1771
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig1b_cohorts.svg": {
+   "live_text_elements": 94,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig1c_nested_cv.pdf": {
+   "fonts": [
+    "BJLXSX+LiberationSans-Bold",
+    "DWRTMA+LiberationSans",
+    "ERMAQM+LiberationSans-Italic"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig1c_nested_cv.png": {
+   "pixels": [
+    2156,
+    1675
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig1c_nested_cv.svg": {
+   "live_text_elements": 94,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig2a_heatmap.pdf": {
+   "fonts": [
+    "CSWISX+LiberationSans",
+    "ECWDPZ+LiberationSans-Bold",
+    "FHMPXB+LiberationSans-Italic"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig2a_heatmap.png": {
+   "pixels": [
+    2974,
+    2135
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig2a_heatmap.svg": {
+   "live_text_elements": 121,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig2b_coefficients.pdf": {
+   "fonts": [
+    "CSWISX+LiberationSans",
+    "ECWDPZ+LiberationSans-Bold",
+    "FHMPXB+LiberationSans-Italic"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig2b_coefficients.png": {
+   "pixels": [
+    953,
+    1793
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig2b_coefficients.svg": {
+   "live_text_elements": 121,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig2c_KM_external.pdf": {
+   "fonts": [
+    "CSWISX+LiberationSans",
+    "ECWDPZ+LiberationSans-Bold",
+    "FHMPXB+LiberationSans-Italic"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig2c_KM_external.png": {
+   "pixels": [
+    2352,
+    1706
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig2c_KM_external.svg": {
+   "live_text_elements": 121,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig2d_nested_vs_external.pdf": {
+   "fonts": [
+    "CSWISX+LiberationSans",
+    "ECWDPZ+LiberationSans-Bold",
+    "FHMPXB+LiberationSans-Italic"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig2d_nested_vs_external.png": {
+   "pixels": [
+    1513,
+    1907
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig2d_nested_vs_external.svg": {
+   "live_text_elements": 121,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig3a_cindex_models.pdf": {
+   "fonts": [
+    "DELUUS+LiberationSans",
+    "EEHLDT+LiberationSans-Bold"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig3a_cindex_models.png": {
+   "pixels": [
+    1388,
+    2081
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig3a_cindex_models.svg": {
+   "live_text_elements": 75,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig3b_paired_differences.pdf": {
+   "fonts": [
+    "DELUUS+LiberationSans",
+    "EEHLDT+LiberationSans-Bold"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig3b_paired_differences.png": {
+   "pixels": [
+    1423,
+    2081
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig3b_paired_differences.svg": {
+   "live_text_elements": 75,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig3c_KM_combined_DFCI.pdf": {
+   "fonts": [
+    "DELUUS+LiberationSans",
+    "EEHLDT+LiberationSans-Bold"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig3c_KM_combined_DFCI.png": {
+   "pixels": [
+    1457,
+    1929
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig3c_KM_combined_DFCI.svg": {
+   "live_text_elements": 75,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig4a_IPCW_AUC.pdf": {
+   "fonts": [
+    "BHPUCF+LiberationSans-Bold",
+    "BQSWQG+LiberationSans"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig4a_IPCW_AUC.png": {
+   "pixels": [
+    1760,
+    1274
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig4a_IPCW_AUC.svg": {
+   "live_text_elements": 105,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig4b_Brier.pdf": {
+   "fonts": [
+    "BHPUCF+LiberationSans-Bold",
+    "BQSWQG+LiberationSans"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig4b_Brier.png": {
+   "pixels": [
+    1983,
+    1274
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig4b_Brier.svg": {
+   "live_text_elements": 105,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig4c_calibration_3y.pdf": {
+   "fonts": [
+    "BHPUCF+LiberationSans-Bold",
+    "BQSWQG+LiberationSans"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig4c_calibration_3y.png": {
+   "pixels": [
+    1358,
+    1280
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig4c_calibration_3y.svg": {
+   "live_text_elements": 105,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig4d_sensitivity.pdf": {
+   "fonts": [
+    "BHPUCF+LiberationSans-Bold",
+    "BQSWQG+LiberationSans"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig4d_sensitivity.png": {
+   "pixels": [
+    2552,
+    1280
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig4d_sensitivity.svg": {
+   "live_text_elements": 105,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig5a_trajectories_conceptual.pdf": {
+   "fonts": [
+    "DCXGPG+LiberationSans",
+    "EPOXCC+LiberationSans-Italic",
+    "HMTDLS+LiberationSans-Bold"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig5a_trajectories_conceptual.png": {
+   "pixels": [
+    1095,
+    2074
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig5a_trajectories_conceptual.svg": {
+   "live_text_elements": 84,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig5b_translation_workflow.pdf": {
+   "fonts": [
+    "DCXGPG+LiberationSans",
+    "EPOXCC+LiberationSans-Italic",
+    "HMTDLS+LiberationSans-Bold"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig5b_translation_workflow.png": {
+   "pixels": [
+    1257,
+    2007
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig5b_translation_workflow.svg": {
+   "live_text_elements": 84,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig5c_disease_adaptation.pdf": {
+   "fonts": [
+    "DCXGPG+LiberationSans",
+    "EPOXCC+LiberationSans-Italic",
+    "HMTDLS+LiberationSans-Bold"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/individual_panels/Fig5c_disease_adaptation.png": {
+   "pixels": [
+    1764,
+    2060
+   ],
+   "dpi": 600
+  },
+  "figures/individual_panels/Fig5c_disease_adaptation.svg": {
+   "live_text_elements": 84,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/poster/P1_study_design.pdf": {
+   "fonts": [
+    "EHKSTN+LiberationSans-Bold",
+    "FIXVJF+LiberationSans"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/poster/P1_study_design.png": {
+   "pixels": [
+    6240,
+    2460
+   ],
+   "dpi": 300
+  },
+  "figures/poster/P1_study_design.svg": {
+   "live_text_elements": 38,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/poster/P2_StudyA_external_KM.pdf": {
+   "fonts": [
+    "EQHSCQ+LiberationSans",
+    "GCFCRV+LiberationSans-Bold"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/poster/P2_StudyA_external_KM.png": {
+   "pixels": [
+    4500,
+    3300
+   ],
+   "dpi": 300
+  },
+  "figures/poster/P2_StudyA_external_KM.svg": {
+   "live_text_elements": 34,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/poster/P3_StudyB_model_comparison.pdf": {
+   "fonts": [
+    "BQZBWN+LiberationSans"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/poster/P3_StudyB_model_comparison.png": {
+   "pixels": [
+    5400,
+    2550
+   ],
+   "dpi": 300
+  },
+  "figures/poster/P3_StudyB_model_comparison.svg": {
+   "live_text_elements": 23,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/poster/P4_reliability.pdf": {
+   "fonts": [
+    "FMWSZJ+LiberationSans"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/poster/P4_reliability.png": {
+   "pixels": [
+    5700,
+    2850
+   ],
+   "dpi": 300
+  },
+  "figures/poster/P4_reliability.svg": {
+   "live_text_elements": 40,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/poster/P5_disease_adaptable_framework.pdf": {
+   "fonts": [
+    "BZNWVU+LiberationSans-Italic",
+    "EPVVCI+LiberationSans",
+    "FGTTGA+LiberationSans-Bold"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/poster/P5_disease_adaptable_framework.png": {
+   "pixels": [
+    6000,
+    2400
+   ],
+   "dpi": 300
+  },
+  "figures/poster/P5_disease_adaptable_framework.svg": {
+   "live_text_elements": 12,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/poster/P6_StudyB_combined_KM_optional.pdf": {
+   "fonts": [
+    "GCFCRV+LiberationSans-Bold",
+    "GZDEFO+LiberationSans"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/poster/P6_StudyB_combined_KM_optional.png": {
+   "pixels": [
+    4500,
+    3300
+   ],
+   "dpi": 300
+  },
+  "figures/poster/P6_StudyB_combined_KM_optional.svg": {
+   "live_text_elements": 39,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/poster_strict/P1_study_design.pdf": {
+   "fonts": [
+    "EHKSTN+LiberationSans-Bold",
+    "FIXVJF+LiberationSans"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/poster_strict/P1_study_design.png": {
+   "pixels": [
+    6240,
+    2460
+   ],
+   "dpi": 300
+  },
+  "figures/poster_strict/P1_study_design.svg": {
+   "live_text_elements": 38,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/poster_strict/P2_StudyA_external_KM.pdf": {
+   "fonts": [
+    "EQHSCQ+LiberationSans",
+    "GCFCRV+LiberationSans-Bold"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/poster_strict/P2_StudyA_external_KM.png": {
+   "pixels": [
+    4500,
+    3300
+   ],
+   "dpi": 300
+  },
+  "figures/poster_strict/P2_StudyA_external_KM.svg": {
+   "live_text_elements": 34,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/poster_strict/P3_StudyB_model_comparison_single.pdf": {
+   "fonts": [
+    "GKDBVV+LiberationSans"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/poster_strict/P3_StudyB_model_comparison_single.png": {
+   "pixels": [
+    4500,
+    2550
+   ],
+   "dpi": 300
+  },
+  "figures/poster_strict/P3_StudyB_model_comparison_single.svg": {
+   "live_text_elements": 17,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/poster_strict/P4_calibration_3y.pdf": {
+   "fonts": [
+    "BJUZEY+LiberationSans"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/poster_strict/P4_calibration_3y.png": {
+   "pixels": [
+    3300,
+    3150
+   ],
+   "dpi": 300
+  },
+  "figures/poster_strict/P4_calibration_3y.svg": {
+   "live_text_elements": 21,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/poster_strict/P5_disease_adaptable_framework.pdf": {
+   "fonts": [
+    "BZNWVU+LiberationSans-Italic",
+    "EPVVCI+LiberationSans",
+    "FGTTGA+LiberationSans-Bold"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/poster_strict/P5_disease_adaptable_framework.png": {
+   "pixels": [
+    6000,
+    2400
+   ],
+   "dpi": 300
+  },
+  "figures/poster_strict/P5_disease_adaptable_framework.svg": {
+   "live_text_elements": 12,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/publication/Figure1_study_design.pdf": {
+   "fonts": [
+    "BJLXSX+LiberationSans-Bold",
+    "DWRTMA+LiberationSans",
+    "ERMAQM+LiberationSans-Italic"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/publication/Figure1_study_design.png": {
+   "pixels": [
+    4322,
+    3543
+   ],
+   "dpi": 600
+  },
+  "figures/publication/Figure1_study_design.svg": {
+   "live_text_elements": 94,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/publication/Figure2_signature_external_validation.pdf": {
+   "fonts": [
+    "CSWISX+LiberationSans",
+    "ECWDPZ+LiberationSans-Bold",
+    "FHMPXB+LiberationSans-Italic"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/publication/Figure2_signature_external_validation.png": {
+   "pixels": [
+    4322,
+    4204
+   ],
+   "dpi": 600
+  },
+  "figures/publication/Figure2_signature_external_validation.svg": {
+   "live_text_elements": 121,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/publication/Figure3_clinical_genomic_integration.pdf": {
+   "fonts": [
+    "DELUUS+LiberationSans",
+    "EEHLDT+LiberationSans-Bold"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/publication/Figure3_clinical_genomic_integration.png": {
+   "pixels": [
+    4322,
+    2267
+   ],
+   "dpi": 600
+  },
+  "figures/publication/Figure3_clinical_genomic_integration.svg": {
+   "live_text_elements": 75,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/publication/Figure4_reliability_robustness.pdf": {
+   "fonts": [
+    "BHPUCF+LiberationSans-Bold",
+    "BQSWQG+LiberationSans"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/publication/Figure4_reliability_robustness.png": {
+   "pixels": [
+    4322,
+    3023
+   ],
+   "dpi": 600
+  },
+  "figures/publication/Figure4_reliability_robustness.svg": {
+   "live_text_elements": 105,
+   "arial_first": true,
+   "identifiers_found": []
+  },
+  "figures/publication/Figure5_clinical_impact_framework.pdf": {
+   "fonts": [
+    "DCXGPG+LiberationSans",
+    "EPOXCC+LiberationSans-Italic",
+    "HMTDLS+LiberationSans-Bold"
+   ],
+   "all_embedded": true,
+   "truetype": true,
+   "identifiers_found": []
+  },
+  "figures/publication/Figure5_clinical_impact_framework.png": {
+   "pixels": [
+    4322,
+    2173
+   ],
+   "dpi": 600
+  },
+  "figures/publication/Figure5_clinical_impact_framework.svg": {
+   "live_text_elements": 84,
+   "arial_first": true,
+   "identifiers_found": []
+  }
+ },
+ "identifier_scan": {
+  "source_data/aggregate/Fig1b_cohorts.csv": [],
+  "source_data/aggregate/Fig2b_coefficients.csv": [],
+  "source_data/aggregate/Fig2d_nested_folds.csv": [],
+  "source_data/aggregate/Fig3a_cindex.csv": [],
+  "source_data/aggregate/Fig3b_paired_differences.csv": [],
+  "source_data/aggregate/Fig4ab_auc_brier.csv": [],
+  "source_data/aggregate/Fig4c_calibration_combined_3y.csv": [],
+  "source_data/aggregate/Fig4d_sensitivity.csv": [],
+  "captions/CAPTIONS.md": []
+ },
+ "values": {
+  "StudyA_external_cindex_recomputed_from_expression": 0.7197909862834748,
+  "StudyA_HR_recomputed": 3.949122573958465,
+  "StudyA_HR_CI_recomputed": [
+   1.6296466796117042,
+   9.569908188850045
+  ],
+  "StudyA_logrank_p_recomputed": 0.0010431502603159635,
+  "StudyA_groups_high_low": [
+   42,
+   28
+  ],
+  "StudyA_events_high_low": [
+   28,
+   7
+  ],
+  "StudyA_nested_mean_sd": [
+   0.6717911710565271,
+   0.057549996675687505
+  ],
+  "StudyA_bootstrap_fits": 3000,
+  "StudyB_cohorts_recomputed": {
+   "DFCI": {
+    "n": 98,
+    "events": 44,
+    "censored": 54
+   },
+   "ICGC": {
+    "n": 253,
+    "events": 155,
+    "censored": 98
+   },
+   "NHLBI": {
+    "n": 10,
+    "events": 9,
+    "censored": 1
+   },
+   "eligible_total": 364,
+   "zero_day_excluded": 3
+  },
+  "StudyB_cindex": {
+   "clinical": 0.7059105431309904,
+   "molecular": 0.7236421725239617,
+   "combined": 0.7332268370607029
+  },
+  "StudyB_ci": {
+   "clinical": [
+    0.6269130608718121,
+    0.7807846584949523
+   ],
+   "molecular": [
+    0.6452513224179642,
+    0.7981286837721827
+   ],
+   "combined": [
+    0.6546267097674285,
+    0.8088329448641273
+   ]
+  },
+  "StudyB_diff": {
+   "combined-clinical": [
+    0.027316293929712465,
+    [
+     -0.02758046246159247,
+     0.0872460569261745
+    ]
+   ],
+   "molecular-clinical": [
+    0.017731629392971238,
+    [
+     -0.05469463671327676,
+     0.09259552193183548
+    ]
+   ],
+   "combined-molecular": [
+    0.009584664536741228,
+    [
+     -0.0161866297490235,
+     0.03610328597424411
+    ]
+   ]
+  },
+  "StudyB_KM_archived": {
+   "hr": 4.997232302782123,
+   "hr_ci": [
+    2.38615424823291,
+    10.465513998712625
+   ],
+   "logrank_p": 2.486778912814292e-06,
+   "high": 52,
+   "threshold": -0.0009546337602089616
+  },
+  "StudyB_sensitivity": {
+   "primary": 0.7332268370607029,
+   "zero_day": 0.7332268370607029,
+   "no_y": 0.7329073482428115,
+   "sex_adj": 0.734185303514377
+  },
+  "StudyB_heldout_predictions_available": true,
+  "StudyB_recovered_predictions_verification": "PASS"
+ },
+ "failures": []
+}
