@@ -38,3 +38,9 @@ To edit text, change `content/content.py` and rebuild: the audit re-checks every
 Fonts: the PDF embeds Gelasio (Georgia metrics) and Liberation Sans (Arial metrics). The PPTX specifies Georgia and Arial, so line breaks should match on Windows and macOS.
 
 Data handling: no patient-level data, predictions or identifiers are in this folder. Figures that need private inputs read them from `CLL_PRIVATE` at build time.
+
+## November 26, 2026 — template-first revision
+
+The initial Claude scientific-editorial draft is retained as a historical design and QC baseline, not the current preferred layout. The student requested a centered navy title banner, visible section borders, a consistent grid, teal accents, and five reserved figure/caption spaces. The new blank 48 × 36 inch PowerPoint template is the working design; the students will populate sections individually and re-run scientific, rubric, image-count and print-readability checks. No scientific results or models changed. Phase 8 remains in progress.
+
+Template files are preserved in the private CLL Authoritative Research Archive on Google Drive (PowerPoint, PDF and PNG preview). They are not distributed through this repository. Previous draft files remain intact. Student/advisor verification and disclosure remain required before submission.
