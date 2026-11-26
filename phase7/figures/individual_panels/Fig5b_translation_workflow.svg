@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="150.865972pt" height="240.877294pt" viewBox="0 0 150.865972 240.877294" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-26T16:38:52.641587</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 240.877294 
+L 150.865972 240.877294 
+L 150.865972 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M -130.247051 236.625325 
+L -15.399691 236.625325 
+L -15.399691 12.34816 
+L -130.247051 12.34816 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="text_1">
+     <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="-72.823371" y="243.357503" transform="rotate(-0 -72.823371 243.357503)">Time since diagnosis</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="text_2">
+     <text style="font-size: 6.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="-133.614971" y="124.486743" transform="rotate(-90 -133.614971 124.486743)">Disease burden</text>
+    </g>
+   </g>
+   <g id="line2d_1">
+    <path d="M 0 0 
+" clip-path="url(#p5a053c2c99)" style="fill: none; stroke: #000000; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 0 0 
+" clip-path="url(#p5a053c2c99)" style="fill: none; stroke-dasharray: 5,1.5; stroke-dashoffset: 0; stroke: #000000"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 0 0 
+" clip-path="url(#p5a053c2c99)" style="fill: none; stroke-dasharray: 1.5,1.2; stroke-dashoffset: 0; stroke: #000000"/>
+   </g>
+   <g id="line2d_4">
+    <path clip-path="url(#p5a053c2c99)" style="fill: none; stroke-dasharray: 2.1,1.4; stroke-dashoffset: 0; stroke: #d55e00; stroke-width: 0.7"/>
+   </g>
+   <g id="patch_3">
+    <path style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(-63.80055 97.561565)">Treatment indicated</text>
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(-53.597191 103.547649)">(clinical criteria)</text>
+   </g>
+   <g id="line2d_5">
+    <defs>
+     <path id="me8fc820d85" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #000000"/>
+    </defs>
+    <g clip-path="url(#p5a053c2c99)"/>
+   </g>
+   <g id="patch_5">
+    <path d="M -100.209882 174.47617 
+Q -113.745831 191.515908 -127.281781 208.555645 
+" style="fill: none; stroke: #000000; stroke-width: 0.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(-116.465367 163.356092)">Same diagnosis,</text>
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(-116.465367 169.342176)">similar presentation</text>
+   </g>
+   <g id="text_5">
+    <text style="font-style: italic; font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(-73.335154 224.616222)">Conceptual illustration;</text>
+    <text style="font-style: italic; font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(-55.613122 230.586193)">not patient data</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="-130.247051" y="9.34816" transform="rotate(-0 -130.247051 9.34816)">Variable disease trajectories</text>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_6">
+     <path style="fill: none; stroke: #000000; stroke-linecap: square"/>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="-72.192347" y="19.65231" transform="rotate(-0 -72.192347 19.65231)">Stable for many years</text>
+    </g>
+    <g id="line2d_7">
+     <path style="fill: none; stroke-dasharray: 5,1.5; stroke-dashoffset: 0; stroke: #000000"/>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="-72.192347" y="27.563931" transform="rotate(-0 -72.192347 27.563931)">Slow progression</text>
+    </g>
+    <g id="line2d_8">
+     <path style="fill: none; stroke-dasharray: 1.5,1.2; stroke-dashoffset: 0; stroke: #000000"/>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="-72.192347" y="35.475552" transform="rotate(-0 -72.192347 35.475552)">Early progression</text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_6">
+    <path d="M 6.509652 57.447373 
+L 78.755512 57.447373 
+L 78.755512 26.974932 
+L 6.509652 26.974932 
+z
+" clip-path="url(#p867af8b414)" style="fill: #f2f2f2; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 6.509652 99.133672 
+L 78.755512 99.133672 
+L 78.755512 68.661231 
+L 6.509652 68.661231 
+z
+" clip-path="url(#p867af8b414)" style="fill: #f2f2f2; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 42.632582 57.691152 
+Q 42.632582 63.054302 42.632582 67.746631 
+" clip-path="url(#p867af8b414)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 43.632582 65.746631 
+L 42.632582 67.746631 
+L 41.632582 65.746631 
+z
+" clip-path="url(#p867af8b414)" style="stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 6.509652 140.819971 
+L 78.755512 140.819971 
+L 78.755512 110.34753 
+L 6.509652 110.34753 
+z
+" clip-path="url(#p867af8b414)" style="fill: #f2f2f2; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 42.632582 99.377451 
+Q 42.632582 104.740601 42.632582 109.43293 
+" clip-path="url(#p867af8b414)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 43.632582 107.43293 
+L 42.632582 109.43293 
+L 41.632582 107.43293 
+z
+" clip-path="url(#p867af8b414)" style="stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 6.509652 182.50627 
+L 78.755512 182.50627 
+L 78.755512 152.033829 
+L 6.509652 152.033829 
+z
+" clip-path="url(#p867af8b414)" style="fill: #ffffff; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 42.632582 141.06375 
+Q 42.632582 146.4269 42.632582 151.119229 
+" clip-path="url(#p867af8b414)" style="fill: none; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 43.632582 149.119229 
+L 42.632582 151.119229 
+L 41.632582 149.119229 
+z
+" clip-path="url(#p867af8b414)" style="fill: #9a9a9a; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 6.509652 224.192569 
+L 78.755512 224.192569 
+L 78.755512 193.720128 
+L 6.509652 193.720128 
+z
+" clip-path="url(#p867af8b414)" style="fill: #ffffff; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 42.632582 182.75005 
+Q 42.632582 188.113199 42.632582 192.805528 
+" clip-path="url(#p867af8b414)" style="fill: none; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 43.632582 190.805528 
+L 42.632582 192.805528 
+L 41.632582 190.805528 
+z
+" clip-path="url(#p867af8b414)" style="fill: #9a9a9a; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(12.167629 40.882221)">Standardised molecular</text>
+    <text style="font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(24.904066 47.459614)">measurement</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="83.270878" y="43.581699" transform="rotate(-0 83.270878 43.581699)">Retrospective public data</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(17.00791 82.568521)">Clinical assessment</text>
+    <text style="font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(18.619676 88.799273)">(age, IGHV status)</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="83.270878" y="85.267998" transform="rotate(-0 83.270878 85.267998)">Retrospective public data</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="42.632582" y="127.083594" transform="rotate(-0 42.632582 127.083594)">Integrated risk estimate</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(83.270878 123.969942)">Evaluated retrospectively;</text>
+    <text style="font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(83.270878 129.938653)">calibration not adequate</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="42.632582" y="168.769893" transform="rotate(-0 42.632582 168.769893)">Clinician interpretation</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #4d4d4d" x="83.270878" y="169.164386" transform="rotate(-0 83.270878 169.164386)">Not evaluated</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(21.835504 207.054215)">Counselling and</text>
+    <text style="font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(15.233019 214.431373)">surveillance research</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(83.270878 207.34254)">Future study; no</text>
+    <text style="font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(83.270878 213.83504)">treatment recommendation</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="4.251969" y="9.34816" transform="rotate(-0 4.251969 9.34816)">Proposed translation workflow</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_15">
+    <path d="M 162.038188 100.10879 
+L 359.882527 100.10879 
+L 359.882527 26.974932 
+L 162.038188 26.974932 
+z
+" clip-path="url(#pcfe2a00e44)" style="fill: #f2f2f2; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 162.038188 219.560758 
+L 207.488915 219.560758 
+L 207.488915 119.611152 
+L 162.038188 119.611152 
+z
+" clip-path="url(#pcfe2a00e44)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 184.763552 100.10879 
+Q 184.763552 109.616191 184.763552 118.452773 
+" clip-path="url(#pcfe2a00e44)" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 185.763552 116.452773 
+L 184.763552 118.452773 
+L 183.763552 116.452773 
+z
+" clip-path="url(#pcfe2a00e44)" style="stroke: #000000; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 212.836059 219.560758 
+L 258.286786 219.560758 
+L 258.286786 119.611152 
+L 212.836059 119.611152 
+z
+" clip-path="url(#pcfe2a00e44)" style="fill: #ffffff; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 235.561422 100.10879 
+Q 235.561422 109.616191 235.561422 118.452773 
+" clip-path="url(#pcfe2a00e44)" style="fill: none; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 236.561422 116.452773 
+L 235.561422 118.452773 
+L 234.561422 116.452773 
+z
+" clip-path="url(#pcfe2a00e44)" style="fill: #9a9a9a; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 263.63393 219.560758 
+L 309.084656 219.560758 
+L 309.084656 119.611152 
+L 263.63393 119.611152 
+z
+" clip-path="url(#pcfe2a00e44)" style="fill: #ffffff; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 286.359293 100.10879 
+Q 286.359293 109.616191 286.359293 118.452773 
+" clip-path="url(#pcfe2a00e44)" style="fill: none; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 287.359293 116.452773 
+L 286.359293 118.452773 
+L 285.359293 116.452773 
+z
+" clip-path="url(#pcfe2a00e44)" style="fill: #9a9a9a; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 314.4318 219.560758 
+L 359.882527 219.560758 
+L 359.882527 119.611152 
+L 314.4318 119.611152 
+z
+" clip-path="url(#pcfe2a00e44)" style="fill: #ffffff; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 337.157164 100.10879 
+Q 337.157164 109.616191 337.157164 118.452773 
+" clip-path="url(#pcfe2a00e44)" style="fill: none; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 0.6; stroke-linecap: round"/>
+    <path d="M 338.157164 116.452773 
+L 337.157164 118.452773 
+L 336.157164 116.452773 
+z
+" clip-path="url(#pcfe2a00e44)" style="fill: #9a9a9a; stroke-dasharray: 1.8,1.2; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 6px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="167.385333" y="35.731127" transform="rotate(-0 167.385333 35.731127)">Reusable methodology</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="167.385333" y="49.018767" transform="rotate(-0 167.385333 49.018767)">1</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="176.742835" y="49.018767" transform="rotate(-0 176.742835 49.018767)">Define a disease-specific, clinically meaningful endpoint</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="167.385333" y="59.745066" transform="rotate(-0 167.385333 59.745066)">2</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="176.742835" y="59.745066" transform="rotate(-0 176.742835 59.745066)">Discover features using development data only</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="167.385333" y="70.471365" transform="rotate(-0 167.385333 70.471365)">3</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="176.742835" y="70.471365" transform="rotate(-0 176.742835 70.471365)">Fit a penalised Cox model with nested tuning</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="167.385333" y="81.197665" transform="rotate(-0 167.385333 81.197665)">4</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="176.742835" y="81.197665" transform="rotate(-0 176.742835 81.197665)">Lock the model; evaluate once in an independent cohort</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="167.385333" y="91.923964" transform="rotate(-0 167.385333 91.923964)">5</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 5.5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="176.742835" y="91.923964" transform="rotate(-0 176.742835 91.923964)">Report discrimination, calibration and incremental value</text>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 700; font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="184.763552" y="128.394133" transform="rotate(-0 184.763552 128.394133)">CLL</text>
+   </g>
+   <g id="text_33">
+    <text style="font-style: italic; font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(173.862528 158.484459)">Evidence</text>
+    <text style="font-style: italic; font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(174.596661 164.186617)">obtained</text>
+    <text style="font-style: italic; font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(167.829638 169.366228)">(retrospective)</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(172.813552 181.61919)">A: external</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(169.199489 187.484668)">C-index 0.720</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(171.422927 193.350147)">B: ΔC-index</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(167.322927 198.722656)">+0.027 (95% CI</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(171.979958 204.588135)">includes 0);</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(174.485817 210.946582)">risk over-</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(173.925661 216.812061)">estimated</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(222.670922 128.470711)">Follicular</text>
+    <text style="font-weight: 700; font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(221.059157 134.157147)">lymphoma</text>
+   </g>
+   <g id="text_36">
+    <text style="font-style: italic; font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(231.437774 158.388396)">Not</text>
+    <text style="font-style: italic; font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(224.954383 164.186617)">validated</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(216.98486 181.61919)">Would need new</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(217.776657 186.990528)">disease-specific</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(218.748532 192.856006)">data, discovery</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(220.134079 199.215625)">and validation</text>
+   </g>
+   <g id="text_38">
+    <text style="font-weight: 700; font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(272.983496 128.470711)">Localised</text>
+    <text style="font-weight: 700; font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(274.918793 133.94735)">prostate</text>
+    <text style="font-weight: 700; font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(277.008605 140.450317)">cancer</text>
+   </g>
+   <g id="text_39">
+    <text style="font-style: italic; font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(282.235645 158.388396)">Not</text>
+    <text style="font-style: italic; font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(275.752254 164.186617)">validated</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(267.78273 181.61919)">Would need new</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(268.574527 186.990528)">disease-specific</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(269.546402 192.856006)">data, discovery</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(270.931949 199.215625)">and validation</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(329.423226 128.470711)">Other</text>
+    <text style="font-weight: 700; font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(325.229554 134.73035)">variable-</text>
+    <text style="font-weight: 700; font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(320.399695 140.404098)">progression</text>
+    <text style="font-weight: 700; font-size: 5.8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(324.904211 147.249627)">diseases</text>
+   </g>
+   <g id="text_42">
+    <text style="font-style: italic; font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(333.033515 158.388396)">Not</text>
+    <text style="font-style: italic; font-size: 5.3px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(326.550125 164.186617)">validated</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(318.580601 181.61919)">Would need new</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(319.372398 186.990528)">disease-specific</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(320.344273 192.856006)">data, discovery</text>
+    <text style="font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #4d4d4d" transform="translate(321.72982 199.215625)">and validation</text>
+   </g>
+   <g id="text_44">
+    <g id="patch_24">
+     <path d="M 174.241608 113.436397 
+L 347.679108 113.436397 
+L 347.679108 107.258663 
+L 174.241608 107.258663 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-style: italic; font-size: 5px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="260.960358" y="111.6488" transform="rotate(-0 260.960358 111.6488)">Fitted CLL genes and coefficients are disease-specific and are not transferred</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="159.364616" y="9.34816" transform="rotate(-0 159.364616 9.34816)">Adapting the method, not the gene signature</text>
+   </g>
+   <g id="legend_2">
+    <g id="line2d_9">
+     <path style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+    </g>
+    <g id="text_46">
+     <text style="font-size: 5.2px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="203.730701" y="239.822076" transform="rotate(-0 203.730701 239.822076)">Evidence in this project</text>
+    </g>
+    <g id="line2d_10">
+     <path style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #9a9a9a; stroke-width: 0.8"/>
+    </g>
+    <g id="text_47">
+     <text style="font-size: 5.2px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="279.560514" y="239.822076" transform="rotate(-0 279.560514 239.822076)">Proposed / unvalidated</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_48">
+   <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="-150.996657" y="4.144881" transform="rotate(-0 -150.996657 4.144881)">a</text>
+  </g>
+  <g id="text_49">
+   <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="-5.085354" y="4.144881" transform="rotate(-0 -5.085354 4.144881)">b</text>
+  </g>
+  <g id="text_50">
+   <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', 'Helvetica', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start" x="150.027293" y="4.144881" transform="rotate(-0 150.027293 4.144881)">c</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5a053c2c99">
+   <rect x="-130.247051" y="12.34816" width="114.84736" height="224.277165"/>
+  </clipPath>
+  <clipPath id="p867af8b414">
+   <rect x="4.251969" y="12.34816" width="135.460988" height="224.277165"/>
+  </clipPath>
+  <clipPath id="pcfe2a00e44">
+   <rect x="159.364616" y="12.34816" width="203.191483" height="224.277165"/>
+  </clipPath>
+ </defs>
+</svg>

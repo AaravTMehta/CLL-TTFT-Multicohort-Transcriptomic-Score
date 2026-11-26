@@ -236,3 +236,6 @@ __marimo__/
 /scll_icgc_to_cllmap_converter_*.tsv
 /NIHMS1882834-supplement-Knisbacher_SuppTable.xlsx
 /CLL_HOSA_Phase4_Results.zip
+
+# Phase 7: patient-level display data (keep in private archive)
+/phase7/source_data/private/
