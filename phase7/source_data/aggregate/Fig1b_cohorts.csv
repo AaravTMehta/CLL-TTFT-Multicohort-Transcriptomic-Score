@@ -1,6 +1,0 @@
-cohort,study,n,events,censored,exploratory
-GSE39671 development,A,130,67,63,False
-GSE22762 external,A,70,35,35,False
-ICGC development,B,253,155,98,False
-DFCI held-out,B,98,44,54,False
-NHLBI exploratory,B,10,9,1,True
