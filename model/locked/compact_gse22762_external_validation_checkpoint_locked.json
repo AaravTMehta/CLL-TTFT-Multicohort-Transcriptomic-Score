@@ -1,0 +1,20 @@
+{
+  "dataset": "GSE22762",
+  "purpose": "compact_locked_external_validation",
+  "model_source": "GSE39671",
+  "model_type": "compact_stability_selected_elastic_net_cox",
+  "n_aligned_samples": 70,
+  "n_available_external_genes": 19174,
+  "n_model_features": 30,
+  "external_cindex": 0.7197909862834748,
+  "files": {
+    "external_predictions": "/content/drive/MyDrive/CLL_TTFT_PROJECT/results/tables/compact_gse22762_external_predictions_locked.csv",
+    "external_metrics_json": "/content/drive/MyDrive/CLL_TTFT_PROJECT/results/tables/compact_gse22762_external_validation_metrics_locked.json",
+    "external_summary_csv": "/content/drive/MyDrive/CLL_TTFT_PROJECT/results/tables/compact_gse22762_external_validation_summary_locked.csv",
+    "km_median": "/content/drive/MyDrive/CLL_TTFT_PROJECT/results/figures/compact_gse22762_external_km_training_locked_median.png",
+    "km_tertile": "/content/drive/MyDrive/CLL_TTFT_PROJECT/results/figures/compact_gse22762_external_km_training_locked_tertiles.png",
+    "risk_hist": "/content/drive/MyDrive/CLL_TTFT_PROJECT/results/figures/compact_gse22762_external_risk_hist_locked.png",
+    "model_comparison": "/content/drive/MyDrive/CLL_TTFT_PROJECT/results/tables/full_vs_compact_model_comparison_final.csv"
+  },
+  "timestamp_utc": "2026-06-03T21:33:33.403897+00:00"
+}

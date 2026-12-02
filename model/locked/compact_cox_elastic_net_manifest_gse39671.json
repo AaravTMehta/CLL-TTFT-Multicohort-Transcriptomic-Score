@@ -1,0 +1,14 @@
+{
+  "dataset": "GSE39671",
+  "model_type": "compact_stability_selected_elastic_net_cox",
+  "n_samples": 130,
+  "n_features_used": 30,
+  "n_nonzero_coefficients": 30,
+  "time_column": "time_years",
+  "event_column": "event",
+  "model_file": "/content/drive/MyDrive/CLL_TTFT_PROJECT/results/model_artifacts/compact_cox_elastic_net_model_gse39671.joblib",
+  "scaler_file": "/content/drive/MyDrive/CLL_TTFT_PROJECT/results/model_artifacts/compact_cox_elastic_net_scaler_gse39671.joblib",
+  "feature_file": "/content/drive/MyDrive/CLL_TTFT_PROJECT/results/model_artifacts/compact_cox_elastic_net_feature_list_gse39671.json",
+  "best_params_file": "/content/drive/MyDrive/CLL_TTFT_PROJECT/results/model_artifacts/compact_cox_elastic_net_best_params_gse39671.json",
+  "timestamp_utc": "2026-06-03T21:25:00.561895+00:00"
+}
