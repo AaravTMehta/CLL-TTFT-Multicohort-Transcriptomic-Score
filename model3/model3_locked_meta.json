@@ -1,0 +1,34 @@
+{
+  "config": "all_200_p1",
+  "selection_rule": "max mean plain-LOCO C; within 0.005 fewer genes wins",
+  "mean_plain_loco_C": 0.7420153108140934,
+  "training_cohorts": {
+    "GSE39671": [
+      130,
+      67
+    ],
+    "GSE22762": [
+      70,
+      35
+    ],
+    "CLLMAP_ICGC": [
+      240,
+      131
+    ],
+    "CLLMAP_DFCI": [
+      95,
+      47
+    ]
+  },
+  "n_genes": 200,
+  "penalizer": 1.0,
+  "strata": "cohort",
+  "scoring": "z-score each gene within the new cohort, risk = sum(weight * z)",
+  "apparent_C_training_not_for_reporting": {
+    "GSE39671": 0.7213576158940397,
+    "GSE22762": 0.8432397126061397,
+    "CLLMAP_ICGC": 0.8060611791404662,
+    "CLLMAP_DFCI": 0.8089734874235214
+  },
+  "honest_estimate": "see results/o2_multicohort_loco.json nested_loco"
+}
