@@ -22,13 +22,15 @@ import pandas as pd
 from sklearn.model_selection import StratifiedKFold
 from cllttft.paths import step_dir, write_json
 from cllttft.inputs import require
-from cllttft.harmonize import load_all
+from cllttft.harmonize import load_variant
+from cllttft import cli
 from cllttft.cox import ridge_cox_strat, univariate_score
 from cllttft.validation import cidx, standardise, impute_train_median
 from cllttft.cllmap import GENOMIC_PANEL
 
 require("participants.kpqxtc.tsv", "treatments.byli0k.tsv", "icomut_data.20220413.tsv", "cllmap_rnaseq_tpms_full.tsv.gz")
-DATA, clin, GENES, _ = load_all(include_cllmap=True)
+A = cli.parse()
+DATA, clin, GENES, _ = load_variant(A.variant, include_cllmap=True)
 ids = list(DATA["CLLMAP_ICGC"][0].index) + list(DATA["CLLMAP_DFCI"][0].index)
 Z = np.vstack([DATA["CLLMAP_ICGC"][0].values, DATA["CLLMAP_DFCI"][0].values])
 c = clin.loc[ids]
@@ -104,7 +106,7 @@ res["summary"] = summary
 res["note_ci"] = ("approx_95ci treats the 10 repeats as independent units (SD of fold differences / sqrt(10)); "
                   "indicative only - replace with a bootstrap of the whole CV procedure before publication")
 print(json.dumps(summary, indent=1)); print("LOCO", json.dumps(res["loco"], indent=1))
-write_json("12_integrated_cllmap", "integrated_cllmap.json", res)
-OUT = step_dir("12_integrated_cllmap")
+write_json("12_integrated_cllmap" + A.sfx, "integrated_cllmap.json", res)
+OUT = step_dir("12_integrated_cllmap" + A.sfx)
 pd.concat(oof_rows).rename_axis("participant_id").to_csv(OUT / "oof_risks.csv", float_format="%.10g")
 pd.concat(loco_rows).rename_axis("participant_id").to_csv(OUT / "loco_risks.csv", float_format="%.10g")

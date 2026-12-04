@@ -2,10 +2,10 @@
 import hashlib
 import pytest
 from cllttft.paths import MODELS
-from cllttft.models import model1, model2, model3
+from cllttft.models import model1, model2, model3, model4
 
 
-@pytest.mark.parametrize("folder", ["model1_locked", "model2_locked", "model3_locked"])
+@pytest.mark.parametrize("folder", ["model1_locked", "model2_locked", "model3_locked", "model4_locked"])
 def test_sha256sums(folder):
     d = MODELS / folder
     for line in (d / "SHA256SUMS").read_text().splitlines():
@@ -14,4 +14,4 @@ def test_sha256sums(folder):
 
 
 def test_model_shapes():
-    assert len(model1()) == 30 and len(model2()) == 50 and len(model3()) == 200
+    assert len(model1()) == 30 and len(model2()) == 50 and len(model3()) == 200 and len(model4()) == 1000

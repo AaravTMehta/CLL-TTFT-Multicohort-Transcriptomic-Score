@@ -1,6 +1,6 @@
 # Reproduce every result in results/ from the input files listed in config/data_manifest.tsv.
 #   make install   create the environment (exact versions)
-#   make all       run the full pipeline (~25 min on 2 CPUs)
+#   make all       run the full pipeline (~35 min on 2 CPUs)
 #   make check     tests + confirm outputs match the committed versions (data byte-identical, figures pixel-identical)
 # Set CLL_DATA if the inputs are not in data/raw.
 
@@ -35,6 +35,13 @@ optimize: verify
 	$(PY) pipeline/15_cell_composition.py
 	$(PY) pipeline/16_bootstrap_added_value.py
 	$(PY) pipeline/17_heldout_calibration_tdauc.py
+	# main model (Model 4): same steps on the composition-free gene set defined in step 15
+	$(PY) pipeline/11_multicohort_loco.py --variant composition_free
+	$(PY) pipeline/14_lock_model3.py --variant composition_free
+	$(PY) pipeline/12_integrated_cllmap.py --variant composition_free
+	$(PY) pipeline/13_robustness.py --variant composition_free
+	$(PY) pipeline/16_bootstrap_added_value.py --variant composition_free
+	$(PY) pipeline/17_heldout_calibration_tdauc.py --variant composition_free
 
 # README / docs figures, drawn from results/ only
 figures:

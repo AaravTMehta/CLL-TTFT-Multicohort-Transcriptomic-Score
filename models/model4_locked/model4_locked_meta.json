@@ -1,0 +1,36 @@
+{
+  "model": "Model 4",
+  "variant": "composition_free",
+  "config": "uni_1000_p1",
+  "selection_rule": "max mean plain-LOCO C; within 0.005 fewer genes wins",
+  "mean_plain_loco_C": 0.7402576490861692,
+  "training_cohorts": {
+    "GSE39671": [
+      130,
+      67
+    ],
+    "GSE22762": [
+      70,
+      35
+    ],
+    "CLLMAP_ICGC": [
+      240,
+      131
+    ],
+    "CLLMAP_DFCI": [
+      95,
+      47
+    ]
+  },
+  "n_genes": 1000,
+  "strata": "cohort",
+  "genes_excluded_by_variant": "results/15_cell_composition/genes_dropped.csv",
+  "scoring": "z-score each gene within the new cohort, risk = sum(weight * z)",
+  "apparent_C_training_not_for_reporting": {
+    "GSE39671": 0.8044701986754967,
+    "GSE22762": 0.8974526453298498,
+    "CLLMAP_ICGC": 0.867523994137393,
+    "CLLMAP_DFCI": 0.8851121685927941
+  },
+  "honest_estimate": "results/11_multicohort_loco_composition_free/multicohort_loco.json (nested_loco)"
+}

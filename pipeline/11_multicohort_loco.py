@@ -10,21 +10,22 @@ Also reported (transparency, NOT the headline): every configuration's plain oute
 
 Usage: python pipeline/11_multicohort_loco.py [--microarray-only]
 """
-import json, time, argparse
+import json, time
 import numpy as np
 import pandas as pd
 from cllttft.paths import step_dir, write_json
 from cllttft.inputs import require
-from cllttft.harmonize import load_all
+from cllttft.harmonize import load_variant
+from cllttft import cli
 from cllttft.loco import MultiCohort, CONFIGS, name
 
-ap = argparse.ArgumentParser(); ap.add_argument("--microarray-only", action="store_true"); a = ap.parse_args()
+a = cli.parse([(("--microarray-only",), {"action": "store_true"})])
 require("gse39671_X_gene_aligned.tsv.gz", "gse39671_survival_aligned.csv", "gse22762_X_gene_aligned.tsv.gz", "gse22762_survival_aligned.csv")
 if not a.microarray_only:
     require("participants.kpqxtc.tsv", "treatments.byli0k.tsv", "icomut_data.20220413.tsv", "cllmap_rnaseq_tpms_full.tsv.gz")
-DATA, clin, GENES, RAWVAR = load_all(include_cllmap=not a.microarray_only)
+DATA, clin, GENES, RAWVAR = load_variant(a.variant, include_cllmap=not a.microarray_only)
 COHORTS = list(DATA)
-OUT = step_dir("11_multicohort_loco" + ("_microarray_only" if a.microarray_only else ""))
+OUT = step_dir("11_multicohort_loco" + ("_microarray_only" if a.microarray_only else "") + a.sfx)
 print("cohorts:", {k: (v[0].shape[0], int(v[1].event.sum())) for k, v in DATA.items()}, "common genes:", len(GENES))
 
 MC = MultiCohort(DATA, RAWVAR)

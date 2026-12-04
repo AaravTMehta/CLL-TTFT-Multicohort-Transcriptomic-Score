@@ -1,5 +1,7 @@
 # Analysis map
 
+**Main model: Model 4** (`models/model4_locked/`). Steps 11–14, 16 and 17 run twice: by default for Model 3 (all genes) and with `--variant composition_free` for Model 4.
+
 One row per pipeline step: what it answers, its registration status, outputs, and whether it reproduces the recorded result. Run order = numeric order (`make all`).
 
 | Step | Question | Status | Output | Reproduction check |
@@ -20,6 +22,7 @@ One row per pipeline step: what it answers, its registration status, outputs, an
 | `15_cell_composition` | Is the score driven by non-tumour cell content? (marker sets + rule fixed before analysis) | Post hoc | `results/15_cell_composition/` | new Dec 4 (verdict by rule: major component; tumour-intrinsic signal persists in 3/4 cohorts) |
 | `16_bootstrap_added_value` | Bootstrap CIs for the gain over IGHV / IGHV + genomics (replaces step 12's approximate CIs) | Post hoc | `results/16_bootstrap_added_value/` | new Dec 4 |
 | `17_heldout_calibration_tdauc` | Calibration slope, td-AUC, KM in every held-out cohort | Post hoc | `results/17_heldout_calibration_tdauc/` | new Dec 4. A second td-AUC condition (≥ 10 event-free patients after the horizon) was added after the first run gave AUC 1.000 at 5 y in GSE22762 (1 control) |
+| steps 11–14, 16, 17 `--variant composition_free` | **Model 4 (main):** the same steps on the composition-free gene set (step 15's dropped genes removed) | Post hoc; main-model choice made after step 15 | `results/<step>_composition_free/`, `models/model4_locked/` | new Dec 4; lock created by step 14 and re-verified on every run |
 | `20_readme_figures` | Summary figures | — | `docs/figures/` | from committed results only |
 
 ## Conventions

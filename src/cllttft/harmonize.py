@@ -39,3 +39,34 @@ def load_all(include_cllmap=True):
     data = {k: (zscore_within(X)[genes], y.astype(float)) for k, (X, y) in raw.items()}
     rawvar = {k: X[genes].var() for k, (X, _) in raw.items()}
     return data, clin, genes, rawvar
+
+
+# ---- model variants -------------------------------------------------------------------------------
+# full              all shared genes (Model 3)
+# composition_free  shared genes minus the 378 cell-composition-linked genes defined in step 15 (marker genes and
+#                   genes with average within-cohort |r| >= 0.4 with a platelet / myeloid / erythroid / T-NK score;
+#                   expression only, no outcomes). Main model from Dec 4, 2026 (Model 4).
+VARIANTS = ("full", "composition_free")
+
+
+def variant_genes_excluded(variant):
+    if variant == "full":
+        return set()
+    if variant == "composition_free":
+        from .paths import RESULTS
+        return set(pd.read_csv(RESULTS / "15_cell_composition" / "genes_dropped.csv").gene)
+    raise ValueError(f"unknown variant {variant!r}; choose from {VARIANTS}")
+
+
+def load_variant(variant="full", include_cllmap=True):
+    """load_all() restricted to the genes of a model variant."""
+    data, clin, genes, rawvar = load_all(include_cllmap=include_cllmap)
+    drop = variant_genes_excluded(variant)
+    if not drop:
+        return data, clin, genes, rawvar
+    keep = [g for g in genes if g not in drop]
+    return {k: (Z[keep], y) for k, (Z, y) in data.items()}, clin, keep, {k: v[keep] for k, v in rawvar.items()}
+
+
+def suffix(variant):
+    return "" if variant == "full" else f"_{variant}"

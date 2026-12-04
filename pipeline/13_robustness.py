@@ -21,8 +21,10 @@ from cllttft.paths import RESULTS, step_dir, write_json
 from cllttft.cllmap import cohort
 from cllttft.metrics import cindex as cidx
 
-SRC = RESULTS / "11_multicohort_loco"   # held-out risks written by step 11
-FIG = step_dir("13_robustness")
+from cllttft import cli  # noqa: E402
+A = cli.parse()
+SRC = RESULTS / ("11_multicohort_loco" + A.sfx)   # held-out risks written by step 11
+FIG = step_dir("13_robustness" + A.sfx)
 c = cohort()
 r = pd.concat([pd.read_csv(SRC / f"heldout_risk_CLLMAP_{k}.csv", index_col=0).risk for k in ("ICGC", "DFCI")])
 c["score"] = r.reindex(c.index)
@@ -86,4 +88,4 @@ for ax, lab in zip(axs, ("mutated", "unmutated")):
 axs[0].set_ylabel("Treatment-free probability"); fig.tight_layout(); save(fig, FIG / "km_within_ighv.png", dpi=200)
 
 print(json.dumps(out, indent=1, default=float))
-write_json("13_robustness", "robustness.json", out)
+write_json("13_robustness" + A.sfx, "robustness.json", out)

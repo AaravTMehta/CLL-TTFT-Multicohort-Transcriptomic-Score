@@ -14,13 +14,16 @@ cohorts added; GX / GXM / IX = combinations (stacked, out-of-fold).
 import numpy as np
 import pandas as pd
 from cllttft.paths import RESULTS, write_json
+from cllttft import cli
 from cllttft.cllmap import cohort
 from cllttft.metrics import cindex, pair_counts
 
 B, SEED = 2000, 20261204
 COMPARE = [("X", "G"), ("XM", "G"), ("GX", "G"), ("GXM", "G"), ("IX", "I"), ("X", "I"), ("GX", "X")]
 c = cohort()
-oof = pd.read_csv(RESULTS / "12_integrated_cllmap" / "oof_risks.csv", index_col=0)
+A = cli.parse()
+SRC = RESULTS / ("12_integrated_cllmap" + A.sfx)
+oof = pd.read_csv(SRC / "oof_risks.csv", index_col=0)
 models = [m for m in ["G", "I", "X", "XM", "GX", "GXM", "IX"] if m in oof.columns]
 reps = sorted(oof["repeat"].unique())
 ids = c.index.values
@@ -62,7 +65,7 @@ for a, b_ in COMPARE:
                                           "frac_boot_le_0": float((d <= 0).mean())}
     print(f"CV  {a:>3s} - {b_:<3s} {point[a] - point[b_]:+.3f}  ({d.quantile(0.025):+.3f} to {d.quantile(0.975):+.3f})")
 
-loco = pd.read_csv(RESULTS / "12_integrated_cllmap" / "loco_risks.csv", index_col=0)
+loco = pd.read_csv(SRC / "loco_risks.csv", index_col=0)
 res["loco"] = {}
 for held in ("ICGC", "DFCI"):
     L = loco[loco.heldout == held]; y = c.loc[L.index]
@@ -77,4 +80,4 @@ for held in ("ICGC", "DFCI"):
     res["loco"][f"test_{held}"] = entry
     print(f"LOCO test {held}: X-G {entry['differences']['X-G']['diff']:+.3f} {entry['differences']['X-G']['ci']}, "
           f"GX-G {entry['differences']['GX-G']['diff']:+.3f} {entry['differences']['GX-G']['ci']}")
-write_json("16_bootstrap_added_value", "bootstrap_added_value.json", res)
+write_json("16_bootstrap_added_value" + A.sfx, "bootstrap_added_value.json", res)

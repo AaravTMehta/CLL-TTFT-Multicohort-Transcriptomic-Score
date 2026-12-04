@@ -32,6 +32,8 @@ def test_cllmap_cohort_definition():
 
 def test_headline_numbers_recorded():
     """The committed results must contain the numbers quoted in README.md."""
+    r4 = json.loads((RESULTS / "11_multicohort_loco_composition_free" / "multicohort_loco.json").read_text())["nested_loco"]
+    assert [round(r4[k]["C"], 3) for k in ("GSE22762", "CLLMAP_ICGC", "CLLMAP_DFCI", "GSE39671")] == [0.768, 0.713, 0.792, 0.642]
     r = json.loads((RESULTS / "11_multicohort_loco" / "multicohort_loco.json").read_text())["nested_loco"]
     assert round(r["GSE22762"]["C"], 3) == 0.805 and round(r["CLLMAP_DFCI"]["C"], 3) == 0.781
     assert round(r["CLLMAP_ICGC"]["C"], 3) == 0.699 and round(r["GSE39671"]["C"], 3) == 0.652

@@ -27,7 +27,9 @@ from cllttft.plotting import plt, save
 
 warnings.filterwarnings("ignore")
 B, SEED, HORIZONS = 1000, 20261204, (1.0, 2.0, 3.0, 5.0)
-OUT = step_dir("17_heldout_calibration_tdauc")
+from cllttft import cli  # noqa: E402
+A = cli.parse()
+OUT = step_dir("17_heldout_calibration_tdauc" + A.sfx)
 clin = cohort()
 surv = {"GSE39671": load_cohort("gse39671")[1], "GSE22762": load_cohort("gse22762")[1],
         "CLLMAP_ICGC": clin[clin.cohort == "ICGC"][["time_years", "event"]],
@@ -43,7 +45,7 @@ def slope(t, e, s):
 out = {}
 fig, axs = plt.subplots(1, 4, figsize=(15, 3.9), sharey=True)
 for ax, h in zip(axs, COHORTS):
-    risk = pd.read_csv(RESULTS / "11_multicohort_loco" / f"heldout_risk_{h}.csv", index_col=0).risk
+    risk = pd.read_csv(RESULTS / ("11_multicohort_loco" + A.sfx) / f"heldout_risk_{h}.csv", index_col=0).risk
     y = surv[h].loc[risk.index]
     T, E, s = y.time_years.values, y.event.values.astype(int), risk.values
     rng = np.random.default_rng(SEED)
@@ -83,4 +85,4 @@ axs[0].set_ylabel("Treatment-free probability")
 h_, l_ = axs[0].get_legend_handles_labels()
 fig.legend(h_, l_, loc="upper center", ncol=3, frameon=False, fontsize=9)
 fig.tight_layout(rect=(0, 0, 1, 0.92)); save(fig, OUT / "km_heldout_by_cohort.png")
-write_json("17_heldout_calibration_tdauc", "heldout_calibration_tdauc.json", out)
+write_json("17_heldout_calibration_tdauc" + A.sfx, "heldout_calibration_tdauc.json", out)
