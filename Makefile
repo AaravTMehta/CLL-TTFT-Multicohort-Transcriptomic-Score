@@ -1,7 +1,7 @@
 # Reproduce every result in results/ from the input files listed in config/data_manifest.tsv.
 #   make install   create the environment (exact versions)
 #   make all       run the full pipeline (~15 min on 2 CPUs)
-#   make check     tests + confirm the rerun changed nothing tracked by git
+#   make check     tests + confirm outputs match the committed versions (data byte-identical, figures pixel-identical)
 # Set CLL_DATA if the inputs are not in data/raw.
 
 PY ?= python3
@@ -43,8 +43,7 @@ test:
 	$(PY) -m pytest -q
 
 check: test
-	@git diff --quiet -- results models docs/figures && echo "Reproduced: results/ and models/ unchanged by the rerun." \
-	  || (git diff --stat -- results models docs/figures; echo "Differences found (see above)."; exit 1)
+	$(PY) tools/check_reproduction.py
 
 clean-cache:
 	rm -rf data/cache

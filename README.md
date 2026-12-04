@@ -79,6 +79,7 @@ Harrell's C, 95% bootstrap CI.
 ├── data/README.md           how to obtain the inputs (patient-level data are not in the repository)
 ├── docs/                    analysis map, model card, figures
 ├── tests/                   pytest suite (locked hashes, Cox fitter, sanity gates)
+├── tools/check_reproduction.py   compares a rerun with the committed outputs (used by make check)
 ├── legacy/june2026_pipeline original June–September 2026 pipeline (kept unchanged for the AJH abstract)
 ├── Makefile  pyproject.toml  requirements.txt  CITATION.cff  CHANGELOG.md  LICENSE
 ```
@@ -103,10 +104,10 @@ All cohorts are public. The patient-level files are **not** redistributed here. 
 
 ```bash
 make all      # ~15 min on 2 CPU cores: verify → steps 01–05 → 10–14 → figures
-make check    # tests + confirms that results/, models/ and docs/figures/ are byte-identical to the committed versions
+make check    # tests + confirms every result is byte-identical and every figure pixel-identical to the committed versions
 ```
 
-Every step is deterministic (fixed seeds, no timestamps in outputs). Steps 02 and 14 regenerate the Model 2 and Model 3 locks and assert that they equal the stored locked files. See [`docs/ANALYSIS_MAP.md`](docs/ANALYSIS_MAP.md) for what each step does, its inputs and outputs, and its status.
+Every step is deterministic (fixed seeds, no timestamps in outputs, matplotlib defaults pinned). Steps 02 and 14 regenerate the Model 2 and Model 3 locks and assert that they equal the stored locked files. See [`docs/ANALYSIS_MAP.md`](docs/ANALYSIS_MAP.md) for what each step does, its inputs and outputs, and its status.
 
 ## Score a new cohort
 
