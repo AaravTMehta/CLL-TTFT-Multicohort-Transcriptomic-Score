@@ -16,7 +16,7 @@ from lifelines import CoxPHFitter, KaplanMeierFitter
 from lifelines.statistics import multivariate_logrank_test
 from sksurv.metrics import cumulative_dynamic_auc
 from sksurv.util import Surv
-import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+from cllttft.plotting import plt, save
 from cllttft.paths import RESULTS, step_dir, write_json
 from cllttft.cllmap import cohort
 from cllttft.metrics import cindex as cidx
@@ -71,7 +71,7 @@ for lab, col in (("Low", "#2b6cb0"), ("Intermediate", "#718096"), ("High", "#c53
 ax.set_xlabel("Years from sample"); ax.set_ylabel("Treatment-free probability"); ax.set_xlim(0, 15)
 ax.set_title("CLL-map held-out expression score (ICGC + DFCI)", fontsize=10)
 ax.text(0.98, 0.95, f"log-rank p = {lr.p_value:.1e}", transform=ax.transAxes, ha="right", va="top", fontsize=9)
-fig.tight_layout(); fig.savefig(FIG / "km_cllmap_heldout.png", dpi=200)
+fig.tight_layout(); save(fig, FIG / "km_cllmap_heldout.png", dpi=200)
 
 # within-IGHV KM
 fig, axs = plt.subplots(1, 2, figsize=(9, 3.8), sharey=True)
@@ -83,7 +83,7 @@ for ax, lab in zip(axs, ("mutated", "unmutated")):
     p = multivariate_logrank_test(g0.time_years, g0.tertile, g0.event).p_value
     out[f"km_logrank_p_{lab}"] = float(p)
     ax.set_title(f"{'M' if lab == 'mutated' else 'U'}-CLL  (log-rank p = {p:.1e})", fontsize=10); ax.set_xlim(0, 15); ax.set_xlabel("Years from sample")
-axs[0].set_ylabel("Treatment-free probability"); fig.tight_layout(); fig.savefig(FIG / "km_within_ighv.png", dpi=200)
+axs[0].set_ylabel("Treatment-free probability"); fig.tight_layout(); save(fig, FIG / "km_within_ighv.png", dpi=200)
 
 print(json.dumps(out, indent=1, default=float))
 write_json("13_robustness", "robustness.json", out)

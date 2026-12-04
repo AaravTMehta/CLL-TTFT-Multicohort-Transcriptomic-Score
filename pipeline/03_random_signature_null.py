@@ -15,7 +15,7 @@ must reproduce the locked external linear predictor.
 """
 import numpy as np
 import pandas as pd
-import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+from cllttft.plotting import plt, save
 import warnings
 from lifelines import CoxPHFitter
 from cllttft.paths import step_dir, write_json
@@ -61,6 +61,6 @@ for ax, (name, pool) in zip(axs, pools.items()):
     np.save(step_dir("03_random_signature_null") / f"null_{name}.npy", cs)
     ax.hist(cs, bins=40, color="#a0aec0"); ax.axvline(c_obs_locked, color="#c53030", lw=2)
     ax.set_title(f"{name.replace('_', ' ')}  (p = {(k + 1) / (N + 1):.3f})", fontsize=9); ax.set_xlabel("External C (GSE22762)")
-fig.tight_layout(); fig.savefig(step_dir("03_random_signature_null") / "random_null.png", dpi=200)
+fig.tight_layout(); save(fig, step_dir("03_random_signature_null") / "random_null.png", dpi=200)
 print(out)
 write_json("03_random_signature_null", "random_signature_null.json", out)

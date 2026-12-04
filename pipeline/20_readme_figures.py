@@ -4,13 +4,13 @@ Fig 1  held-out Harrell's C (95% CI) per external cohort: locked Model 1 vs Mode
 Fig 2  CLL-map TTFT discrimination (10 x 5-fold CV mean +/- SD): clinical/genomic markers vs expression
 """
 import json
-import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+from cllttft.plotting import plt, save
 from cllttft.paths import RESULTS, REPO
 
 OUT = REPO / "docs" / "figures"; OUT.mkdir(parents=True, exist_ok=True)
 BLUE, ORANGE, INK, INK2, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
-                     "ytick.color": INK, "axes.spines.top": False, "axes.spines.right": False, "svg.hashsalt": "cllttft"})
+                     "ytick.color": INK, "axes.spines.top": False, "axes.spines.right": False})
 load = lambda p: json.loads((RESULTS / p).read_text())
 
 # ---------- Fig 1
@@ -42,7 +42,7 @@ ax.set_xlabel("Harrell's C in the held-out cohort (95% CI)")
 ax.plot([], [], "o", color=BLUE, label="Model 3 — multicohort, nested leave-one-cohort-out")
 ax.plot([], [], "o", color=ORANGE, label="Model 1 — locked 30-gene signature")
 ax.legend(loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=1, frameon=False, fontsize=7.5)
-fig.tight_layout(); fig.savefig(OUT / "fig1_heldout_discrimination.png", dpi=220)
+fig.tight_layout(); save(fig, OUT / "fig1_heldout_discrimination.png", dpi=220)
 
 # ---------- Fig 2
 b = load("10_clinical_genomic_benchmark/clinical_genomic_benchmark.json")["models"]
@@ -61,5 +61,5 @@ for i, (lab, m, s) in enumerate(items):
 ax.set_yticks(range(len(items))); ax.set_yticklabels([i[0] for i in items][::-1])
 ax.set_xlim(0.6, 0.85); ax.xaxis.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True); ax.tick_params(axis="y", length=0)
 ax.set_xlabel("Harrell's C in CLL-map (n 335): 10 × 5-fold CV, mean ± SD across folds")
-fig.tight_layout(); fig.savefig(OUT / "fig2_cllmap_benchmark.png", dpi=220)
+fig.tight_layout(); save(fig, OUT / "fig2_cllmap_benchmark.png", dpi=220)
 print("written:", sorted(p.name for p in OUT.glob("fig*.png")))
