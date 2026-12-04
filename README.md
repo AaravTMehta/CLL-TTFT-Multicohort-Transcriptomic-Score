@@ -1,15 +1,43 @@
-# CLL-TTFT — transcriptomic prediction of time to first treatment in chronic lymphocytic leukemia
+<p align="center">
+  <img src="docs/assets/banner.svg" width="100%" alt="CLL-TTFT: animated illustration of a chronic lymphocytic leukemia blood smear">
+</p>
 
-**TL;DR.** A gene-expression risk score, developed and validated across four public CLL cohorts (535 patients, two microarray platforms and RNA-seq), that predicts time to first treatment (TTFT) beyond IGHV mutation status and genomic risk factors. It separates patients most clearly within mutated-IGHV CLL, the group usually managed by watch-and-wait.
+<p align="center">
+  <a href="https://github.com/AaravTMehta/CLL-TTFT-Transcriptomic-Survival-Model/actions/workflows/tests.yml"><img src="https://github.com/AaravTMehta/CLL-TTFT-Transcriptomic-Survival-Model/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <img src="https://img.shields.io/badge/python-3.11%2B-3776AB" alt="Python 3.11+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT license"></a>
+  <a href="https://osf.io/u5fsh"><img src="https://img.shields.io/badge/pre--registered-OSF%20u5fsh-0d6efd" alt="Pre-registered on OSF"></a>
+  <img src="https://img.shields.io/badge/reproducible-make%20all%20%E2%86%92%20make%20check-8250df" alt="Reproducible">
+</p>
 
-[Pre-registration (OSF u5fsh)](https://osf.io/u5fsh) · [Addendum 1 (OSF vepmd)](https://osf.io/vepmd) · [Analysis map](docs/ANALYSIS_MAP.md) · [Model card](docs/MODEL_CARD.md) · [Data](data/README.md) · [Changelog](CHANGELOG.md) · [Cite](CITATION.cff)
+<p align="center">
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#main-results">Results</a> ·
+  <a href="#reproduce-everything">Reproduce</a> ·
+  <a href="docs/ANALYSIS_MAP.md">Analysis map</a> ·
+  <a href="docs/MODEL_CARD.md">Model card</a> ·
+  <a href="data/README.md">Data</a> ·
+  <a href="#limitations">Limitations</a> ·
+  <a href="CITATION.cff">Cite</a>
+</p>
 
-> Status: manuscript in preparation. Preliminary version: authors' abstract, *American Journal of Hematology* 101(S4), 2026 (LL&M Congress, PO26). Results below are research findings, not a clinical tool.
+# CLL-TTFT
 
----
+**Transcriptomic prediction of time to first treatment (TTFT) in chronic lymphocytic leukemia.** A gene-expression risk score developed and validated across four public CLL cohorts (535 patients; two microarray platforms and RNA-seq; several centres), tested against IGHV status and the modern genomic risk panel in the same patients, and dissected into its tumor-burden and tumor-intrinsic parts.
 
-## Contents
-[How it works](#how-it-works) · [Main results](#main-results) · [Repository layout](#repository-layout) · [Installation](#installation) · [Data](#data) · [Reproduce everything](#reproduce-everything) · [Score a new cohort](#score-a-new-cohort) · [What is pre-registered and what is not](#what-is-pre-registered-and-what-is-not) · [Limitations](#limitations) · [Citation](#citation) · [License](#license)
+> [!NOTE]
+> Manuscript in preparation. Preliminary version: authors' abstract, *American Journal of Hematology* 101(S4), 2026 (LL&M Congress, PO26). These are research findings, not a clinical tool.
+
+### Key findings at a glance
+
+| | |
+|---|---|
+| **Honest cross-cohort accuracy** | C 0.81 / 0.78 / 0.70 in cohorts the model never saw (nested leave-one-cohort-out) |
+| **Beats IGHV + genomics** | +0.049 C over IGHV + TP53/ATM/tri12/del13q/NOTCH1/SF3B1 + age + sex (95% CI +0.021 to +0.079) |
+| **Absorbs the genomic markers** | adding genomics to the expression score adds nothing (−0.008) |
+| **Independent prognostic factor** | HR 1.49 per SD after adjusting for IGHV and genomics; unchanged after adjusting for cell composition |
+| **Finds high-risk mutated-IGHV patients** | within M-CLL, log-rank p = 8 × 10⁻⁷ |
+| **What the signal is made of** | a broad expression program (random-signature test), with a large tumor-burden (cell-composition) component and a tumor-intrinsic residual |
 
 ## How it works
 
@@ -37,7 +65,9 @@ flowchart LR
 
 ## Main results
 
-All numbers are produced by `make all` and stored in [`results/`](results).
+All numbers are produced by `make all` and stored in [`results/`](results); each one maps to a pipeline step in the [analysis map](docs/ANALYSIS_MAP.md).
+
+### 1. Accuracy in cohorts the model never saw
 
 | Held-out cohort | n / events | Model 3 (nested LOCO) | Model 1 (locked 30-gene) |
 |---|---|---|---|
@@ -50,7 +80,9 @@ Harrell's C, 95% bootstrap CI.
 
 <img src="docs/figures/fig1_heldout_discrimination.png" width="680" alt="Held-out C by cohort, Model 3 vs Model 1">
 
-**Beyond IGHV and genomics (CLL-map, n = 335, 10 × 5-fold CV, everything fitted inside training folds):**
+### 2. Added value beyond IGHV and genomics
+
+CLL-map, n = 335, 10 × 5-fold CV, with everything fitted inside training folds:
 
 <img src="docs/figures/fig2_cllmap_benchmark.png" width="680" alt="CLL-map benchmark">
 
@@ -61,7 +93,9 @@ Harrell's C, 95% bootstrap CI.
 
 <img src="results/13_robustness/km_within_ighv.png" width="680" alt="Kaplan-Meier by score tertile within M-CLL and U-CLL">
 
-**Calibration and time-dependent AUC in each held-out cohort** (step 17):
+### 3. Calibration and time-dependent AUC in each held-out cohort
+
+Step 17:
 
 | Held-out cohort | Calibration slope (95% CI) | td-AUC 1 y | 2 y | 3 y | 5 y |
 |---|---|---|---|---|---|
@@ -72,12 +106,16 @@ Harrell's C, 95% bootstrap CI.
 
 Slopes near 1 mean the held-out risk differences are correctly scaled. In GSE39671 the predictions are too extreme (slope 0.32). \*Fewer than 10 patients untreated beyond 5 years. Kaplan-Meier curves by tertile in every cohort: `results/17_heldout_calibration_tdauc/km_heldout_by_cohort.png` (in GSE22762 the low tertile drops to 0 at 5.45 y because its single event is the last patient still under follow-up; the other 22 were censored earlier).
 
-**Cell composition** (step 15, marker sets and decision rule fixed before analysis). Platelet, myeloid and T/NK content predict *later* treatment on their own, consistent with a smaller leukemic fraction (lower tumor burden). By the pre-specified rule, composition is a **major component** of the score: removing it lowers held-out C by 0.03–0.10. However:
+### 4. What the score is made of: cell composition
+
+Step 15; marker sets and decision rule fixed before analysis. Platelet, myeloid and T/NK content predict *later* treatment on their own, consistent with a smaller leukemic fraction (lower tumor burden). By the pre-specified rule, composition is a **major component** of the score: removing it lowers held-out C by 0.03–0.10. However:
 - after adjustment the score remains prognostic in GSE22762 (HR 2.73 per SD), ICGC (2.13) and DFCI (2.59), all p ≤ 5 × 10⁻⁶, but not in purified-cell GSE39671 (1.18, p = 0.26);
 - a model rebuilt without any of the 378 composition-linked genes keeps held-out C 0.642 / 0.768 / 0.713 / 0.792 (GSE39671 / GSE22762 / ICGC / DFCI);
 - in CLL-map the score's HR is unchanged by adding composition to IGHV + genomics (1.49, p = 0.0016), and the composition-free score is stronger (1.61, p = 7 × 10⁻⁵).
 
-**Pre-registered findings for the first-generation models (OSF u5fsh / vepmd):** the locked 30-gene model beats random genome-wide 30-gene sets (p = 0.005) but not random sets drawn from the 100 most variable genes (p = 0.55). The prognostic signal belongs to a broad, high-variance expression program rather than to the specific genes. External calibration slope 2.58 (predictions too compressed, no overfitting). td-AUC 0.78 / 0.77 / 0.79 at 1 / 2 / 3 years. Model 2 is not better than Model 1 in CLL-map (+0.011, −0.006 to +0.029).
+### 5. Pre-registered findings for the first-generation models (OSF u5fsh / vepmd)
+
+ the locked 30-gene model beats random genome-wide 30-gene sets (p = 0.005) but not random sets drawn from the 100 most variable genes (p = 0.55). The prognostic signal belongs to a broad, high-variance expression program rather than to the specific genes. External calibration slope 2.58 (predictions too compressed, no overfitting). td-AUC 0.78 / 0.77 / 0.79 at 1 / 2 / 3 years. Model 2 is not better than Model 1 in CLL-map (+0.011, −0.006 to +0.029).
 
 ## Repository layout
 
@@ -94,9 +132,9 @@ Slopes near 1 mean the held-out risk differences are correctly scaled. In GSE396
 ├── prereg/                  pre-registration and addenda (as registered on OSF)
 ├── config/data_manifest.tsv input files, sources and SHA-256
 ├── data/README.md           how to obtain the inputs (patient-level data are not in the repository)
-├── docs/                    analysis map, model card, figures
+├── docs/                    analysis map, model card, figures, assets (banner)
 ├── tests/                   pytest suite (locked hashes, Cox fitter, sanity gates)
-├── tools/check_reproduction.py   compares a rerun with the committed outputs (used by make check)
+├── tools/                   check_reproduction.py (used by make check) · make_banner.py (README banner)
 ├── legacy/june2026_pipeline original June–September 2026 pipeline (kept unchanged for the AJH abstract)
 ├── Makefile  pyproject.toml  requirements.txt  CITATION.cff  CHANGELOG.md  LICENSE
 ```
@@ -155,6 +193,10 @@ Steps 03–05 were rebuilt on Dec 4, 2026 because the Dec 2 scripts were not com
 - **Cell composition** is a major component of the score (step 15). The tumor-intrinsic part survives adjustment in three of four cohorts, but not in the purified-cell development cohort GSE39671. There, held-out predictions are also over-dispersed (calibration slope 0.32).
 - **Time origin** is the sampling date, not diagnosis, and cohorts differ in case mix and follow-up. Absolute-risk calibration is not claimed.
 - **Weak in unmutated IGHV** (C 0.55).
+
+## Credits
+
+The banner is an original illustration generated by `tools/make_banner.py` (Wright-Giemsa style; not patient data and not traced from any image).
 
 ## Citation
 
