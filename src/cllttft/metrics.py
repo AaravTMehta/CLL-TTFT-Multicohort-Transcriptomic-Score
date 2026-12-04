@@ -21,3 +21,15 @@ def bootstrap_cindex(time, event, risk, n=1000, seed=20261204):
     rng = np.random.default_rng(seed)
     bs = [cindex(time[i], event[i], risk[i]) for i in (rng.integers(0, len(time), len(time)) for _ in range(n))]
     return float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))
+
+
+def pair_counts(time, event, risk):
+    """(concordant, discordant, tied-in-risk) comparable-pair counts for Harrell's C."""
+    return np.array(concordance_index_censored(np.asarray(event, bool), np.asarray(time, float), np.asarray(risk, float))[1:4], float)
+
+
+def cindex_stratified(time, event, risk, strata):
+    """Harrell's C over pairs within the same stratum (e.g. cohort), pooled across strata."""
+    time, event, risk, strata = map(np.asarray, (time, event, risk, strata))
+    tot = sum(pair_counts(time[strata == s], event[strata == s], risk[strata == s]) for s in np.unique(strata))
+    return (tot[0] + 0.5 * tot[2]) / tot.sum()

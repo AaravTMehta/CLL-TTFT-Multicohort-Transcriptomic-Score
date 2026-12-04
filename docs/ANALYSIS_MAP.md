@@ -17,6 +17,9 @@ One row per pipeline step: what it answers, its registration status, outputs, an
 | `12_integrated_cllmap` | Does expression add to IGHV + genomics? | Post hoc | `results/12_integrated_cllmap/` | byte-identical |
 | `13_robustness` | Within-IGHV, adjusted Cox, time from diagnosis, td-AUC, KM | Post hoc | `results/13_robustness/` | byte-identical |
 | `14_lock_model3` | Lock Model 3 by the fixed rule | Post hoc | `results/14_lock_model3/` | regenerated weights = `models/model3_locked` (max diff 1e-16) |
+| `15_cell_composition` | Is the score driven by non-tumour cell content? (marker sets + rule fixed before analysis) | Post hoc | `results/15_cell_composition/` | new Dec 4 (verdict by rule: major component; tumour-intrinsic signal persists in 3/4 cohorts) |
+| `16_bootstrap_added_value` | Bootstrap CIs for the gain over IGHV / IGHV + genomics (replaces step 12's approximate CIs) | Post hoc | `results/16_bootstrap_added_value/` | new Dec 4 |
+| `17_heldout_calibration_tdauc` | Calibration slope, td-AUC, KM in every held-out cohort | Post hoc | `results/17_heldout_calibration_tdauc/` | new Dec 4. A second td-AUC condition (≥ 10 event-free patients after the horizon) was added after the first run gave AUC 1.000 at 5 y in GSE22762 (1 control) |
 | `20_readme_figures` | Summary figures | — | `docs/figures/` | from committed results only |
 
 ## Conventions

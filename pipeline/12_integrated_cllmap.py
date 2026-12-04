@@ -14,12 +14,13 @@ Models compared on identical folds:
   GXM G + expression score (microarray-augmented)
   I  IGHV only;  IX IGHV + expression score
 Paired fold-level differences (GX - G) are reported with the fraction of repeats where GX > G.
+Also writes the out-of-fold and LOCO risks (oof_risks.csv, loco_risks.csv) for the bootstrap in step 16.
 """
 import json
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import StratifiedKFold
-from cllttft.paths import write_json
+from cllttft.paths import step_dir, write_json
 from cllttft.inputs import require
 from cllttft.harmonize import load_all
 from cllttft.cox import ridge_cox_strat, univariate_score
@@ -75,17 +76,24 @@ def run_split(tr, te, seed):
         out["GX" + tag] = combined(tr, te, np.c_[g_tr, oof], np.c_[g_te, x_te])
         if not micro:
             out["IX"] = combined(tr, te, np.c_[g_tr[:, :1], oof], np.c_[g_te[:, :1], x_te])
-    return {k: cidx(T[te], E[te], v) for k, v in out.items()}
+    return {k: cidx(T[te], E[te], v) for k, v in out.items()}, out
 
 
 res = {"cv": [], "loco": {}}
 strata = S * 2 + E
+oof_rows, loco_rows = [], []
 for r in range(10):
-    for tr, te in StratifiedKFold(5, shuffle=True, random_state=20261204 + r).split(Z, strata):
-        res["cv"].append(run_split(tr, te, r))
+    for f_, (tr, te) in enumerate(StratifiedKFold(5, shuffle=True, random_state=20261204 + r).split(Z, strata)):
+        cs, risks = run_split(tr, te, r)
+        res["cv"].append(cs)
+        # out-of-fold risks, z-scored within the test fold (each fold's model has its own scale); used by step 16
+        oof_rows.append(pd.DataFrame({m: (v - v.mean()) / v.std() for m, v in risks.items()}, index=[ids[i] for i in te])
+                        .assign(repeat=r, fold=f_))
     print("repeat", r, pd.DataFrame(res["cv"][-5:]).mean().round(3).to_dict(), flush=True)
 for held, code in (("ICGC", 0), ("DFCI", 1)):
-    res["loco"][held] = run_split(np.where(S != code)[0], np.where(S == code)[0], 99)
+    te = np.where(S == code)[0]
+    res["loco"][held], risks = run_split(np.where(S != code)[0], te, 99)
+    loco_rows.append(pd.DataFrame(risks, index=[ids[i] for i in te]).assign(heldout=held))
 cv = pd.DataFrame(res["cv"])
 summary = {m: {"mean": float(cv[m].mean()), "sd": float(cv[m].std())} for m in cv}
 for a_, b_ in (("GX", "G"), ("GXM", "G"), ("IX", "I"), ("XM", "X")):
@@ -97,3 +105,6 @@ res["note_ci"] = ("approx_95ci treats the 10 repeats as independent units (SD of
                   "indicative only - replace with a bootstrap of the whole CV procedure before publication")
 print(json.dumps(summary, indent=1)); print("LOCO", json.dumps(res["loco"], indent=1))
 write_json("12_integrated_cllmap", "integrated_cllmap.json", res)
+OUT = step_dir("12_integrated_cllmap")
+pd.concat(oof_rows).rename_axis("participant_id").to_csv(OUT / "oof_risks.csv", float_format="%.10g")
+pd.concat(loco_rows).rename_axis("participant_id").to_csv(OUT / "loco_risks.csv", float_format="%.10g")

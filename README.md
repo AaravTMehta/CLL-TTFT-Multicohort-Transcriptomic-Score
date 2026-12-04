@@ -54,11 +54,28 @@ Harrell's C, 95% bootstrap CI.
 
 <img src="docs/figures/fig2_cllmap_benchmark.png" width="680" alt="CLL-map benchmark">
 
+- **Gain over IGHV + genomics** (bootstrap 95% CI, step 16): expression score alone +0.049 (+0.021 to +0.079); expression added to IGHV + genomics +0.040 (+0.024 to +0.057); gain over IGHV alone +0.094 (+0.066 to +0.123). Adding genomics to the expression score adds nothing further (−0.008, −0.024 to +0.006).
 - In patients the model never saw, the score stays prognostic after adjusting for IGHV, TP53, ATM, trisomy 12, del13q, NOTCH1, SF3B1, age and sex: **HR 1.49 per SD (1.21–1.82), p = 1.4 × 10⁻⁴**. Adding time from diagnosis to sampling leaves it unchanged.
-- Time-dependent AUC: **0.78 at 2 years, 0.82 at 5 years.**
+- Time-dependent AUC (pooled CLL-map): **0.78 at 2 years, 0.82 at 5 years.**
 - **Within mutated IGHV:** C 0.644, log-rank p = 8 × 10⁻⁷ across score tertiles. **Within unmutated IGHV:** C 0.547, log-rank p = 0.013 (97 of 116 patients were treated).
 
 <img src="results/13_robustness/km_within_ighv.png" width="680" alt="Kaplan-Meier by score tertile within M-CLL and U-CLL">
+
+**Calibration and time-dependent AUC in each held-out cohort** (step 17):
+
+| Held-out cohort | Calibration slope (95% CI) | td-AUC 1 y | 2 y | 3 y | 5 y |
+|---|---|---|---|---|---|
+| GSE22762 | 1.16 (0.91–1.66) | 0.87 | 0.90 | 0.91 | n/a* |
+| CLL-map ICGC | 1.24 (0.94–1.61) | 0.73 | 0.77 | 0.81 | 0.79 |
+| CLL-map DFCI | 0.98 (0.71–1.59) | 0.77 | 0.83 | 0.88 | 0.93 |
+| GSE39671 | **0.32 (0.17–0.50)** | 0.72 | 0.69 | 0.69 | 0.69 |
+
+Slopes near 1 mean the held-out risk differences are correctly scaled. In GSE39671 the predictions are too extreme (slope 0.32). \*Fewer than 10 patients untreated beyond 5 years. Kaplan-Meier curves by tertile in every cohort: `results/17_heldout_calibration_tdauc/km_heldout_by_cohort.png` (in GSE22762 the low tertile drops to 0 at 5.45 y because its single event is the last patient still under follow-up; the other 22 were censored earlier).
+
+**Cell composition** (step 15, marker sets and decision rule fixed before analysis). Platelet, myeloid and T/NK content predict *later* treatment on their own, consistent with a smaller leukemic fraction (lower tumor burden). By the pre-specified rule, composition is a **major component** of the score: removing it lowers held-out C by 0.03–0.10. However:
+- after adjustment the score remains prognostic in GSE22762 (HR 2.73 per SD), ICGC (2.13) and DFCI (2.59), all p ≤ 5 × 10⁻⁶, but not in purified-cell GSE39671 (1.18, p = 0.26);
+- a model rebuilt without any of the 378 composition-linked genes keeps held-out C 0.642 / 0.768 / 0.713 / 0.792 (GSE39671 / GSE22762 / ICGC / DFCI);
+- in CLL-map the score's HR is unchanged by adding composition to IGHV + genomics (1.49, p = 0.0016), and the composition-free score is stronger (1.61, p = 7 × 10⁻⁵).
 
 **Pre-registered findings for the first-generation models (OSF u5fsh / vepmd):** the locked 30-gene model beats random genome-wide 30-gene sets (p = 0.005) but not random sets drawn from the 100 most variable genes (p = 0.55). The prognostic signal belongs to a broad, high-variance expression program rather than to the specific genes. External calibration slope 2.58 (predictions too compressed, no overfitting). td-AUC 0.78 / 0.77 / 0.79 at 1 / 2 / 3 years. Model 2 is not better than Model 1 in CLL-map (+0.011, −0.006 to +0.029).
 
@@ -68,7 +85,7 @@ Harrell's C, 95% bootstrap CI.
 ├── pipeline/                numbered analysis steps (run in order; each writes results/<step>/)
 │   ├── 00_verify_inputs.py              SHA-256 check of every input
 │   ├── 01–05_*.py                       pre-registered analyses, Models 1–2   (OSF u5fsh, vepmd)
-│   ├── 10–14_*.py                       multicohort optimisation, Model 3     (post hoc, Dec 2026)
+│   ├── 10–17_*.py                       multicohort Model 3, added value, cell composition, calibration (post hoc, Dec 2026)
 │   └── 20_readme_figures.py             figures in this README
 ├── src/cllttft/             shared package: data loaders, Cox fitter, metrics, locked-model scoring
 ├── models/                  locked models (never edited; SHA256SUMS in each folder)
@@ -103,7 +120,7 @@ All cohorts are public. The patient-level files are **not** redistributed here. 
 ## Reproduce everything
 
 ```bash
-make all      # ~15 min on 2 CPU cores: verify → steps 01–05 → 10–14 → figures
+make all      # ~25 min on 2 CPU cores: verify → steps 01–05 → 10–17 → figures
 make check    # tests + confirms every result is byte-identical and every figure pixel-identical to the committed versions
 ```
 
@@ -126,7 +143,7 @@ Genes are z-scored within the cohort you supply, so score a batch of patients (n
 | Label | Analyses |
 |---|---|
 | **Registered** (OSF u5fsh, Dec 2, 2026; Addendum 1 vepmd) | Steps 01–05: Model 1 sanity gate, Model 2 development and lock, random-signature null (WP1), calibration and td-AUC (WP4), CLL-map validation (WP2b) |
-| **Post hoc** (Dec 4, 2026; outcomes of all cohorts already seen) | Steps 10–14: clinical/genomic benchmark, multicohort Model 3, integration with IGHV + genomics, robustness |
+| **Post hoc** (Dec 4, 2026; outcomes of all cohorts already seen) | Steps 10–17: clinical/genomic benchmark, multicohort Model 3, integration with IGHV + genomics, robustness, cell composition, bootstrap of added value, held-out calibration |
 
 Steps 03–05 were rebuilt on Dec 4, 2026 because the Dec 2 scripts were not committed. They reproduce the recorded results exactly, apart from bootstrap intervals in step 05 (differences ≤ 0.004; see [`docs/ANALYSIS_MAP.md`](docs/ANALYSIS_MAP.md)).
 
@@ -135,7 +152,7 @@ Steps 03–05 were rebuilt on Dec 4, 2026 because the Dec 2 scripts were not com
 - **No untouched cohort.** Model 3 was developed after all four cohorts' outcomes were known. Nested leave-one-cohort-out validation keeps each cohort's outcomes out of its own model, but a new external cohort is still needed.
 - **CLL-map ICGC and DFCI** share a processing pipeline and are not fully independent of each other.
 - **Within-cohort standardisation** needs a reference batch; single-patient scoring is not yet supported.
-- **Cell composition.** Platelet and myeloid genes (PF4, PPBP, RGS18, NRGN, F13A1) carry weight, so part of the signal may reflect sample composition. Not yet tested.
+- **Cell composition** is a major component of the score (step 15). The tumor-intrinsic part survives adjustment in three of four cohorts, but not in the purified-cell development cohort GSE39671. There, held-out predictions are also over-dispersed (calibration slope 0.32).
 - **Time origin** is the sampling date, not diagnosis, and cohorts differ in case mix and follow-up. Absolute-risk calibration is not claimed.
 - **Weak in unmutated IGHV** (C 0.55).
 

@@ -24,7 +24,8 @@ GSE39671 (130 patients, 67 events; purified CLL cells; U133 Plus 2), GSE22762 GP
 ## Known limitations and risks
 - Developed after outcomes of all cohorts were known (post hoc). Needs an untouched external cohort.
 - Needs a batch of samples for within-cohort standardisation, and is sensitive to case mix in that batch.
-- Platelet and myeloid genes contribute, so sample composition (PBMC vs purified cells) may drive part of the score.
+- Cell composition (platelet, myeloid, T/NK content, likely reflecting leukemic fraction) is a major component of the score. The tumour-intrinsic part survives adjustment in 3 of 4 cohorts (step 15).
+- Held-out calibration slope is near 1 in three cohorts but 0.32 in GSE39671 (over-dispersed predictions).
 - Cohorts differ in time origin, centre, treatment era and follow-up. Calibration in absolute risk is not established.
 - Ethnicity and ancestry were not recorded in the source data, so performance across populations is unknown.
 
