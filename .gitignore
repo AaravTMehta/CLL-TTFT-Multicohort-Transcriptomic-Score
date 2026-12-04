@@ -218,7 +218,7 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Research data and patient-level predictions (do not commit)
-/data/
+# (was /data/ — replaced by project-specific rules at the end of this file)
 /phase4/E05_heldout_predictions.csv
 /phase4/E04_partial.json
 /phase4/private/
@@ -239,3 +239,10 @@ __marimo__/
 
 # Phase 7: patient-level display data (keep in private archive)
 /phase7/source_data/private/
+
+# ---- project-specific ----
+# patient-level inputs and caches are never committed (see data/README.md)
+data/raw/
+data/cache/
+*.parquet
+*.pkl

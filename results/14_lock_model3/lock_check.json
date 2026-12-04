@@ -1,0 +1,19 @@
+{
+  "chosen": "all_200_p1",
+  "mean_plain_loco_C": 0.7420153108140934,
+  "within_0.005": [
+    "uni_200_p1",
+    "uni_1000_p1",
+    "uni_1000_p10",
+    "all_200_p1"
+  ],
+  "n_genes": 200,
+  "max_abs_weight_diff_vs_locked": 9.974659986866641e-17,
+  "apparent_C_training_not_for_reporting": {
+    "GSE39671": 0.7213576158940397,
+    "GSE22762": 0.8432397126061397,
+    "CLLMAP_ICGC": 0.8060611791404662,
+    "CLLMAP_DFCI": 0.8089734874235214
+  },
+  "locked_weights_sha256": "579d7386db1161ee17479fb708ca4d00d0eea6c58db9036a4f72b18d19d7b616"
+}

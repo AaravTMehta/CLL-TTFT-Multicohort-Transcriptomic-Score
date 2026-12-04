@@ -1,0 +1,280 @@
+{
+  "n": 335,
+  "events": 178,
+  "gene_mapping": {
+    "APOD": {
+      "symbol_in_file": "APOD",
+      "n_rows": 1
+    },
+    "ATP1B1": {
+      "symbol_in_file": "ATP1B1",
+      "n_rows": 1
+    },
+    "BCL7A": {
+      "symbol_in_file": "BCL7A",
+      "n_rows": 1
+    },
+    "CD14": {
+      "symbol_in_file": "CD14",
+      "n_rows": 1
+    },
+    "CLEC2B": {
+      "symbol_in_file": "CLEC2B",
+      "n_rows": 1
+    },
+    "CNTNAP2": {
+      "symbol_in_file": "CNTNAP2",
+      "n_rows": 1
+    },
+    "CRY1": {
+      "symbol_in_file": "CRY1",
+      "n_rows": 1
+    },
+    "CSTA": {
+      "symbol_in_file": "CSTA",
+      "n_rows": 1
+    },
+    "CXCL8": {
+      "symbol_in_file": "IL8",
+      "n_rows": 1
+    },
+    "CYP1B1": {
+      "symbol_in_file": "CYP1B1",
+      "n_rows": 1
+    },
+    "EIF1AY": {
+      "symbol_in_file": "EIF1AY",
+      "n_rows": 1
+    },
+    "FAM30A": {
+      "symbol_in_file": "KIAA0125",
+      "n_rows": 1
+    },
+    "G0S2": {
+      "symbol_in_file": "G0S2",
+      "n_rows": 1
+    },
+    "GABRB2": {
+      "symbol_in_file": "GABRB2",
+      "n_rows": 1
+    },
+    "GPAT2": {
+      "symbol_in_file": "GPAT2",
+      "n_rows": 1
+    },
+    "GPM6A": {
+      "symbol_in_file": "GPM6A",
+      "n_rows": 1
+    },
+    "HBA2": {
+      "symbol_in_file": "HBA2",
+      "n_rows": 1
+    },
+    "HBB": {
+      "symbol_in_file": "HBB",
+      "n_rows": 1
+    },
+    "HLA-DQA1": {
+      "symbol_in_file": "HLA-DQA1",
+      "n_rows": 1
+    },
+    "HLA-DQB1": {
+      "symbol_in_file": "HLA-DQB1",
+      "n_rows": 1
+    },
+    "HOXB2": {
+      "symbol_in_file": "HOXB2",
+      "n_rows": 1
+    },
+    "IGKV1OR2-108": {
+      "symbol_in_file": "IGKV1OR2-108",
+      "n_rows": 1
+    },
+    "IGKV1OR2-118": {
+      "symbol_in_file": "IGKV1OR2-118",
+      "n_rows": 1
+    },
+    "IL1B": {
+      "symbol_in_file": "IL1B",
+      "n_rows": 1
+    },
+    "JCHAIN": {
+      "symbol_in_file": "IGJ",
+      "n_rows": 1
+    },
+    "KDM5D": {
+      "symbol_in_file": "KDM5D",
+      "n_rows": 1
+    },
+    "LDOC1": {
+      "symbol_in_file": "LDOC1",
+      "n_rows": 1
+    },
+    "LILRA4": {
+      "symbol_in_file": "LILRA4",
+      "n_rows": 1
+    },
+    "LPL": {
+      "symbol_in_file": "LPL",
+      "n_rows": 1
+    },
+    "LRRC32": {
+      "symbol_in_file": "LRRC32",
+      "n_rows": 1
+    },
+    "MAFB": {
+      "symbol_in_file": "MAFB",
+      "n_rows": 1
+    },
+    "METRNL": {
+      "symbol_in_file": "METRNL",
+      "n_rows": 1
+    },
+    "NRIP1": {
+      "symbol_in_file": "NRIP1",
+      "n_rows": 1
+    },
+    "P2RY14": {
+      "symbol_in_file": "P2RY14",
+      "n_rows": 1
+    },
+    "PLAUR": {
+      "symbol_in_file": "PLAUR",
+      "n_rows": 1
+    },
+    "PPBP": {
+      "symbol_in_file": "PPBP",
+      "n_rows": 1
+    },
+    "RBM20": {
+      "symbol_in_file": "RBM20",
+      "n_rows": 1
+    },
+    "RNF175": {
+      "symbol_in_file": "RNF175",
+      "n_rows": 1
+    },
+    "RPS4Y1": {
+      "symbol_in_file": "RPS4Y1",
+      "n_rows": 1
+    },
+    "S100A12": {
+      "symbol_in_file": "S100A12",
+      "n_rows": 1
+    },
+    "S100A9": {
+      "symbol_in_file": "S100A9",
+      "n_rows": 1
+    },
+    "SEPT10": {
+      "symbol_in_file": "SEPT10",
+      "n_rows": 1
+    },
+    "SERPINB2": {
+      "symbol_in_file": "SERPINB2",
+      "n_rows": 1
+    },
+    "SGCE": {
+      "symbol_in_file": "SGCE",
+      "n_rows": 1
+    },
+    "TEKT4P2": {
+      "symbol_in_file": "TEKT4P2",
+      "n_rows": 1
+    },
+    "TOX2": {
+      "symbol_in_file": "TOX2",
+      "n_rows": 1
+    },
+    "TSPAN13": {
+      "symbol_in_file": "TSPAN13",
+      "n_rows": 1
+    },
+    "TUBB6": {
+      "symbol_in_file": "TUBB6",
+      "n_rows": 1
+    },
+    "VIPR1": {
+      "symbol_in_file": "VIPR1",
+      "n_rows": 1
+    },
+    "XIST": {
+      "symbol_in_file": "XIST",
+      "n_rows": 1
+    },
+    "ZNF667-AS1": {
+      "symbol_in_file": "ZNF667-AS1",
+      "n_rows": 1
+    },
+    "ZNF804A": {
+      "symbol_in_file": "ZNF804A",
+      "n_rows": 1
+    }
+  },
+  "model1": {
+    "genes_measured": 29,
+    "genes_in_model": 30,
+    "pooled_C": 0.6128336031212386,
+    "pooled_ci": [
+      0.5599681895749508,
+      0.6618905443896625
+    ],
+    "by_cohort": {
+      "DFCI": {
+        "n": 95,
+        "events": 47,
+        "C": 0.6883072739632903,
+        "ci": [
+          0.6078783317450691,
+          0.7644156075793427
+        ]
+      },
+      "ICGC": {
+        "n": 240,
+        "events": 131,
+        "C": 0.6023355869698832,
+        "ci": [
+          0.5425203804379021,
+          0.6563817321972786
+        ]
+      }
+    }
+  },
+  "model2": {
+    "genes_measured": 48,
+    "genes_in_model": 50,
+    "pooled_C": 0.6242477068028058,
+    "pooled_ci": [
+      0.5722674576532063,
+      0.6736976671399941
+    ],
+    "by_cohort": {
+      "DFCI": {
+        "n": 95,
+        "events": 47,
+        "C": 0.6934058463630184,
+        "ci": [
+          0.6106996101545459,
+          0.7729861748653212
+        ]
+      },
+      "ICGC": {
+        "n": 240,
+        "events": 131,
+        "C": 0.6146281499692686,
+        "ci": [
+          0.5562204275010596,
+          0.669047023856313
+        ]
+      }
+    }
+  },
+  "model2_minus_model1": {
+    "diff": 0.011414103681567256,
+    "ci": [
+      -0.0059795609304165555,
+      0.029067180416313645
+    ]
+  },
+  "score_correlation": 0.9433948170142075
+}

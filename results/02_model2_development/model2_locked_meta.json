@@ -1,0 +1,32 @@
+{
+  "model": "Model 2",
+  "config": "C1_k50_p10",
+  "family": "C1",
+  "k_top_variance": 50,
+  "penalizer": 10.0,
+  "n_genes_nonzero": 50,
+  "dev_median_threshold": -0.02588964364786432,
+  "score": "sum over genes of weight * (expression - dev_mean)/dev_sd  (external cohorts: within-cohort z-score per pre-registration)",
+  "dev_apparent_C": 0.7104304635761589,
+  "internal_estimate": {
+    "nested_mean_C": 0.6629943506104031,
+    "nested_sd_C": 0.07456143692349866,
+    "nested_2.5_97.5_pct": [
+      0.4918463872035301,
+      0.7741943696806576
+    ],
+    "repeat_means_sd": 0.025787933557172207,
+    "inner_picks": {
+      "C1_k50_p10": 20,
+      "C2_k100": 15,
+      "C1_k100_p10": 8,
+      "C1_k50_p1": 3,
+      "C1_k100_p1": 1,
+      "C1_k200_p1": 1,
+      "C3_k500_p0.1": 1,
+      "C1_k200_p10": 1
+    }
+  },
+  "seed": 20261202,
+  "software": "scikit-survival (penalty on lifelines scale)"
+}

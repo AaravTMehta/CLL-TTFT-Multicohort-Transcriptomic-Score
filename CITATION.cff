@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code or the models, please cite it as below."
+title: "CLL-TTFT: transcriptomic prediction of time to first treatment in chronic lymphocytic leukemia"
+authors:
+  - family-names: Mehta
+    given-names: Aarav
+version: 1.0.0
+date-released: 2026-12-04
+license: MIT
+repository-code: "https://github.com/AaravTMehta/CLL-TTFT-Transcriptomic-Survival-Model"
+keywords: [chronic lymphocytic leukemia, time to first treatment, gene expression, survival analysis, prognostic model, IGHV]

@@ -1,0 +1,10 @@
+{
+  "n": 70,
+  "events": 35,
+  "model1_genes_measured": 30,
+  "C_dev_scaler": 0.7197909862834748,
+  "C_locked_june": 0.7197909862834748,
+  "abs_diff": 0.0,
+  "C_within_cohort_z": 0.7217504898758981,
+  "PASS": true
+}

@@ -1,0 +1,16 @@
+# Changelog
+
+## 2026-12-04 — v1.0 repository restructure + multicohort Model 3
+- **Layout:** `pipeline/` (numbered steps), `src/cllttft/` (installable package), `models/` (locked models), `results/` (one folder per step), `docs/`, `tests/`, `legacy/`. Pre-move layout: commit `79a77b0`. Path mapping: `docs/ANALYSIS_MAP.md`.
+- **Reproducibility:** pinned `requirements.txt`, `pyproject.toml`, `Makefile` (`make all`, `make check`), SHA-256 input manifest, pytest suite, no timestamps in outputs.
+- **Rebuilt lost analyses** WP1 (step 03), WP4 (step 04) and WP2b (step 05) from their registered methods. They match the Dec 2 records (see analysis map).
+- **Added** the Model 1 `.joblib` object (hash matches the Dec 2 `SHA256SUMS`).
+- **New (post hoc):** steps 10–14. Clinical/genomic benchmark, nested leave-one-cohort-out multicohort model, integration with IGHV + genomics, robustness, Model 3 lock.
+- **Fix:** CLL-map gene aliases IGJ → JCHAIN and KIAA0125 → FAM30A added for locked-model scoring (restores the registered 29/30 and 48/50 gene coverage). Multicohort steps keep the alias set Model 3 was locked with.
+
+## 2026-12-02/03 — pre-registered analyses
+- OSF registration u5fsh (Dec 2, 13:50 CT) and Addendum 1 vepmd. Model 1 hashed; Model 2 developed and locked (commit 2ffbf88). WP1, WP2a, WP2b and WP4 run (scripts lost, not committed; see v1.0). Addendum 2 drafted.
+- Repository split from the HOSA poster work (tag `pre-split-2026-12-02`).
+
+## 2026-06 to 2026-09 — first-generation model
+- 30-gene ridge Cox model (Model 1), external validation in GSE22762; September 24 methods revision. Now in `legacy/june2026_pipeline/`.

@@ -1,0 +1,29 @@
+{
+  "sanity_gate": {
+    "C_locked": 0.7197909862834748,
+    "C_refit": 0.7197909862834748,
+    "max_abs_weight_diff": 1.3877787807814457e-16
+  },
+  "observed_C": 0.7197909862834748,
+  "n_draws": 1000,
+  "seed": 20261202,
+  "signature_genes_in_top100": 30,
+  "nulls": {
+    "A_genome_wide": {
+      "pool_size": 19174,
+      "null_mean": 0.5579640757674722,
+      "null_sd": 0.06893055069964261,
+      "null_95th": 0.6708033964728936,
+      "n_ge_observed": 4,
+      "empirical_p": 0.004995004995004995
+    },
+    "B_top100_variance": {
+      "pool_size": 100,
+      "null_mean": 0.720994774657087,
+      "null_sd": 0.029128424378361186,
+      "null_95th": 0.766819072501633,
+      "n_ge_observed": 550,
+      "empirical_p": 0.5504495504495505
+    }
+  }
+}

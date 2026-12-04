@@ -1,0 +1,40 @@
+# Analysis map
+
+One row per pipeline step: what it answers, its registration status, outputs, and whether it reproduces the recorded result. Run order = numeric order (`make all`).
+
+| Step | Question | Status | Output | Reproduction check |
+|---|---|---|---|---|
+| `00_verify_inputs` | Are all inputs present and unchanged? | — | console | SHA-256 vs `config/data_manifest.tsv` |
+| `01_reproduce_model1` | Does the locked Model 1 still give C = 0.7198 in GSE22762? (sanity gate) | Registered (u5fsh) | `results/01_reproduce_model1/` | exact (difference 0.0) |
+| `02_develop_model2` | Model 2: best of 15 fixed configurations on GSE39671 only | Registered (Addendum 1, vepmd) | `results/02_model2_development/` | regenerated weights = `models/model2_locked` (max diff 1e-16) |
+| `03_random_signature_null` | WP1: is Model 1 better than random 30-gene sets? | Registered (u5fsh) | `results/03_random_signature_null/` | **rebuilt Dec 4**; identical to Dec 2 record (A: 4/1000, p 0.005; B: 550/1000, p 0.550) |
+| `04_calibration_tdauc` | WP4: calibration slope and td-AUC in GSE22762 | Registered (u5fsh) | `results/04_calibration_tdauc/` | **rebuilt Dec 4**; identical to Dec 2 record (slope 2.58, CIs 1.48–3.69 / 1.68–4.06; AUC 0.775 / 0.773 / 0.788 with identical CIs) |
+| `05_cllmap_external_validation` | WP2b: Models 1–2 in CLL-map RNA-seq (n 335) | Registered (u5fsh WP2; vepmd) | `results/05_cllmap_external_validation/` | **rebuilt Dec 4**; all point estimates identical (M1 0.613, ICGC 0.602, DFCI 0.688; M2 0.624, 0.615, 0.693; Δ +0.011). Bootstrap CIs differ by ≤ 0.004 because the Dec 2 resampling order cannot be recreated |
+| — | WP2a: Models 1–2 in GSE22762 U133A/B (n 31) | Registered | not in pipeline | **not yet rebuilt.** Needs the GPL96/GPL97 series matrices and GEO probe annotation. Recorded result: M1 0.686, M2 0.715 |
+| — | WP3a/3b (IGHV association; beyond IGHV), WP5 (nested ranking) | Registered | — | not yet run |
+| `10_clinical_genomic_benchmark` | How well do IGHV, FISH lesions and mutations predict TTFT in CLL-map? | Post hoc | `results/10_clinical_genomic_benchmark/` | byte-identical to first run (Dec 4) |
+| `11_multicohort_loco` | Best honest multicohort expression model (nested leave-one-cohort-out) | Post hoc | `results/11_multicohort_loco/` (+ `_microarray_only`) | byte-identical |
+| `12_integrated_cllmap` | Does expression add to IGHV + genomics? | Post hoc | `results/12_integrated_cllmap/` | byte-identical |
+| `13_robustness` | Within-IGHV, adjusted Cox, time from diagnosis, td-AUC, KM | Post hoc | `results/13_robustness/` | byte-identical |
+| `14_lock_model3` | Lock Model 3 by the fixed rule | Post hoc | `results/14_lock_model3/` | regenerated weights = `models/model3_locked` (max diff 1e-16) |
+| `20_readme_figures` | Summary figures | — | `docs/figures/` | from committed results only |
+
+## Conventions
+
+- **Harrell's C.** Steps 01–04 use lifelines (as in the locked June pipeline). Steps 05 and 10–14 use scikit-survival. The two differ only in how pairs tied on time are counted (4th decimal).
+- **CV summaries.** "Fold mean" = mean C over the 50 test folds of 10 × 5-fold CV, and this is what the README figures show. Step 10 also reports a pooled out-of-fold C per repeat (`oof_mean`). The two measures are not interchangeable, so compare models on the same one.
+- **Penalties** are on lifelines' scale (mean partial log-likelihood, features standardised).
+- **Seeds:** 20261202 (registered steps), 20261204 (post hoc steps).
+
+## Moved paths (Dec 4, 2026)
+
+| Before (as cited in OSF u5fsh / vepmd) | Now |
+|---|---|
+| `model/locked/` | `models/model1_locked/` |
+| `model2/` | `models/model2_locked/` |
+| `analyses/wp00_reproduce_locked.py` | `pipeline/01_reproduce_model1.py` |
+| `analyses/wp7_model2_develop.py` | `pipeline/02_develop_model2.py` |
+| `analyses/common.py` | `src/cllttft/` |
+| root scripts `00_…`–`12_…` | `legacy/june2026_pipeline/` |
+
+The pre-move layout is preserved at commit `79a77b0`. Locked files were moved without edits, and their SHA-256 sums still verify.

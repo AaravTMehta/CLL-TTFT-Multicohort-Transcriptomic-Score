@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cllttft"
+version = "1.0.0"
+description = "Transcriptomic prediction of time to first treatment in chronic lymphocytic leukemia"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Aarav Mehta" }]
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2.0", "pandas>=2.2", "scipy>=1.13", "scikit-learn>=1.5",
+  "scikit-survival>=0.23", "lifelines>=0.29", "matplotlib>=3.8", "joblib>=1.4",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

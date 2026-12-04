@@ -1,0 +1,34 @@
+# Data
+
+Patient-level inputs are **not** stored in this repository. All of them come from public sources. Place them in `data/raw/` (git-ignored), or point `CLL_DATA` to another folder, then run:
+
+```bash
+make verify        # checks every file against config/data_manifest.tsv (SHA-256)
+```
+
+## Required for `make all`
+
+| File | Source | How it is produced |
+|---|---|---|
+| `gse39671_X_gene_aligned.tsv.gz`, `gse39671_survival_aligned.csv` | GEO [GSE39671](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE39671) (Chuang et al., *Blood* 2012) | `legacy/june2026_pipeline/01_download_and_audit.py` → `02_process_expression.py` (GPL570 probes → gene symbols, log2; time from sample to first treatment) |
+| `gse22762_X_gene_aligned.tsv.gz`, `gse22762_survival_aligned.csv` | GEO [GSE22762](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE22762) (Herold et al., *Leukemia* 2011), GPL570 samples | same scripts; 70 of 107 GPL570 samples have time to treatment in GEO (the other 37 are annotated NA) |
+| `participants.kpqxtc.tsv`, `treatments.byli0k.tsv`, `icomut_data.20220413.tsv`, `cllmap_rnaseq_tpms_full.tsv.gz` | CLL-map data portal (Knisbacher et al., *Nat Genet* 2022;54:1664–74, doi:10.1038/s41588-022-01140-w) | downloaded as is |
+
+The two processed GEO files are outputs of the June 2026 pipeline. Their hashes were recorded on Dec 3, 2026, and every analysis checks them before running. Re-running the legacy scripts from the raw GEO series matrices regenerates them.
+
+## Optional
+
+| File | Used by |
+|---|---|
+| `GSE22762-GPL96_series_matrix.txt.gz`, `GSE22762-GPL97_series_matrix.txt.gz` | WP2a (U133A/B, 31 patients). Script not yet rebuilt, see `docs/ANALYSIS_MAP.md` |
+| `GSE28654`, `GSE51529-GPL6244`, `GSE9992` series matrices | planned WP3a (IGHV association; these cohorts have no time to treatment) |
+| `NIHMS1882834-supplement-Knisbacher_SuppTable.xlsx`, `samples.byli0k.tsv`, `scll_icgc_to_cllmap_converter_20220217.tsv` | reference only |
+
+## Cohort definitions (fixed Dec 2, 2026, before any scoring)
+
+- **CLL-map TTFT cohort:** RNA-seq available, untreated at sampling, cohort ICGC or DFCI, no treatment starting on or before the sample day. UCSD is excluded because it is the same centre as GSE39671 (possible patient overlap); GCLLSG and NHLBI were sampled around treatment start; MDACC has no untreated RNA-seq. Event = first treatment starting more than 0 days after the sample; otherwise censored at last follow-up. **335 patients, 178 events** (ICGC 240 / 131, DFCI 95 / 47). Code: `src/cllttft/cllmap.py`.
+- **Genomics:** iCoMut calls binarised (> 0.5). TP53 = del17p or TP53 mutation; ATM = del11q or ATM mutation. 333 of 335 patients have genomic data.
+
+## Caches
+
+`data/cache/` holds a derived CLL-map expression matrix to speed up reruns. It is git-ignored and safe to delete (`make clean-cache`).

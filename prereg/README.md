@@ -6,4 +6,4 @@
 - Registration timestamp: Dec 2, 2026, 1:50 PM US Central (OSF "Date registered")
 - Foreknowledge declared: "Authors have observed the data" (details in Section 2 of the registration)
 
-This folder and `model/locked/` were committed before any new cohort was scored with the locked model.
+This folder and `model/locked/` (now `models/model1_locked/`, moved unchanged on Dec 4, 2026) were committed before any new cohort was scored with the locked model.
