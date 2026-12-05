@@ -1,0 +1,34 @@
+{
+  "_note": "Published CLL prognostic signatures benchmarked in pipeline step 18. weight > 0 = higher expression, earlier treatment. Sources verified Dec 4, 2026.",
+  "Herold_PS8": {
+    "reference": "Herold T et al. Leukemia 2011;25:1639-45 (doi 10.1038/leu.2011.125), Table 2; weights as reproduced in Jurinovic V, LMU Munich dissertation (edoc.ub.uni-muenchen.de/22179)",
+    "training_data": "GSE22762 (151 PBMC arrays), endpoint overall survival",
+    "not_independent_in": ["GSE22762"],
+    "weighting": "published (supervised-PCA weights; applied here to within-cohort z-scores, so a reconstruction of the qPCR score)",
+    "genes": {"SFTPB": 0.16, "MGAT4A": -0.151, "TCF7": -0.096, "MZB1": 0.089, "PLEKHA1": -0.11, "PDE8A": -0.108, "MSI2": 0.081, "NRIP1": -0.208}
+  },
+  "BouSamra_20": {
+    "reference": "Bou Samra E et al. BioMed Res Int 2014:423174 (doi 10.1155/2014/423174), Table 1",
+    "training_data": "GSE22762 (107 patients), endpoint overall survival; TTT validation in GSE39671",
+    "not_independent_in": ["GSE22762", "GSE39671"],
+    "weighting": "directions from published per-probe HRs, equal weights (formula not published: reconstruction)",
+    "genes": {"MAFB": -1, "NELL2": -1, "TCF7L2": -1, "PTX3": -1, "CLEC4A": -1, "APBA2": -1, "TBC1D8": -1, "SCML1": -1, "FNIP2": -1,
+              "NLRP3": -1, "CLEC7A": -1, "FAM101B": -1, "PIK3R1": -1, "GALNT3": -1, "PRSS23": -1, "LOC100129550": -1, "LCP2": -1,
+              "C10orf10": 1, "ERCC1": 1, "WASF2": 1}
+  },
+  "CD6": {
+    "reference": "Carrillo-Serradell L et al. Haematologica 2025 (doi 10.3324/haematol.2025.287564)",
+    "training_data": "CLL-ES (ICGC Spain) RNA-seq, 270 patients, endpoint TTFT",
+    "not_independent_in": ["CLLMAP_ICGC"],
+    "weighting": "single gene; high CD6 = longer TTFT",
+    "genes": {"CD6": -1}
+  },
+  "CLL15_geneset": {
+    "reference": "Abrisqueta P et al. Blood Adv 2022;6:5763-73 (doi 10.1182/bloodadvances.2022007508)",
+    "training_data": "NanoString on purified CLL cells (Barcelona/Salamanca); coefficients only in the paper's supplement (not accessible here)",
+    "not_independent_in": ["GSE39671"],
+    "weighting": "gene list only; weights REFIT on GSE39671 (ridge Cox, penalizer 1). SEPT10P1 -> SEPT10 on all platforms; CCL3 not on the arrays (dropped). A reconstruction, not the CLL15 assay",
+    "refit_on": "GSE39671",
+    "genes": ["MYC", "ITGA4", "CERS6", "ZNF471", "ZNF667", "SEPT10", "ZAP70", "LTK", "CNR1", "EGR2", "TNF", "IL4R", "FGL2", "PPBP"]
+  }
+}

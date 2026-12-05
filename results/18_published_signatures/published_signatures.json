@@ -1,0 +1,552 @@
+{
+  "signatures": {
+    "Herold_PS8": {
+      "reference": "Herold T et al. Leukemia 2011;25:1639-45 (doi 10.1038/leu.2011.125), Table 2; weights as reproduced in Jurinovic V, LMU Munich dissertation (edoc.ub.uni-muenchen.de/22179)",
+      "training_data": "GSE22762 (151 PBMC arrays), endpoint overall survival",
+      "not_independent_in": [
+        "GSE22762"
+      ],
+      "weighting": "published (supervised-PCA weights; applied here to within-cohort z-scores, so a reconstruction of the qPCR score)"
+    },
+    "BouSamra_20": {
+      "reference": "Bou Samra E et al. BioMed Res Int 2014:423174 (doi 10.1155/2014/423174), Table 1",
+      "training_data": "GSE22762 (107 patients), endpoint overall survival; TTT validation in GSE39671",
+      "not_independent_in": [
+        "GSE22762",
+        "GSE39671"
+      ],
+      "weighting": "directions from published per-probe HRs, equal weights (formula not published: reconstruction)"
+    },
+    "CD6": {
+      "reference": "Carrillo-Serradell L et al. Haematologica 2025 (doi 10.3324/haematol.2025.287564)",
+      "training_data": "CLL-ES (ICGC Spain) RNA-seq, 270 patients, endpoint TTFT",
+      "not_independent_in": [
+        "CLLMAP_ICGC"
+      ],
+      "weighting": "single gene; high CD6 = longer TTFT"
+    },
+    "CLL15_geneset": {
+      "reference": "Abrisqueta P et al. Blood Adv 2022;6:5763-73 (doi 10.1182/bloodadvances.2022007508)",
+      "training_data": "NanoString on purified CLL cells (Barcelona/Salamanca); coefficients only in the paper's supplement (not accessible here)",
+      "not_independent_in": [
+        "GSE39671"
+      ],
+      "weighting": "gene list only; weights REFIT on GSE39671 (ridge Cox, penalizer 1). SEPT10P1 -> SEPT10 on all platforms; CCL3 not on the arrays (dropped). A reconstruction, not the CLL15 assay",
+      "refit_on": "GSE39671"
+    }
+  },
+  "weights_used": {
+    "Herold_PS8": {
+      "SFTPB": 0.16,
+      "MGAT4A": -0.151,
+      "TCF7": -0.096,
+      "MZB1": 0.089,
+      "PLEKHA1": -0.11,
+      "PDE8A": -0.108,
+      "MSI2": 0.081,
+      "NRIP1": -0.208
+    },
+    "BouSamra_20": {
+      "MAFB": -1,
+      "NELL2": -1,
+      "TCF7L2": -1,
+      "PTX3": -1,
+      "CLEC4A": -1,
+      "APBA2": -1,
+      "TBC1D8": -1,
+      "SCML1": -1,
+      "FNIP2": -1,
+      "NLRP3": -1,
+      "CLEC7A": -1,
+      "FAM101B": -1,
+      "PIK3R1": -1,
+      "GALNT3": -1,
+      "PRSS23": -1,
+      "LOC100129550": -1,
+      "LCP2": -1,
+      "C10orf10": 1,
+      "ERCC1": 1,
+      "WASF2": 1
+    },
+    "CD6": {
+      "CD6": -1
+    },
+    "CLL15_geneset": {
+      "MYC": 0.06060470527816827,
+      "ITGA4": 0.00018766440570509846,
+      "CERS6": -0.018906029637286745,
+      "ZNF471": -0.06433566901850488,
+      "ZNF667": 0.017881947025337297,
+      "SEPT10": 0.07605565291601216,
+      "ZAP70": -0.0030628939357040664,
+      "LTK": 0.05836596728830081,
+      "CNR1": 0.04021794743880916,
+      "EGR2": -0.0025157537454416116,
+      "TNF": -0.005251851333869754,
+      "IL4R": -0.008339520353615425,
+      "FGL2": -0.06996002713072379,
+      "PPBP": -0.1715601747351466
+    },
+    "Model1_locked": {
+      "SGCE": 0.0926911976140195,
+      "PPBP": -0.0725767901490133,
+      "CYP1B1": -0.0677891576707637,
+      "LOC100509457": 0.0621594273333331,
+      "IL1B": -0.0478158883409422,
+      "CXCL8": -0.0297882603465997,
+      "HLA-DQB1": 0.0613098899180675,
+      "PLAUR": -0.0390934103047069,
+      "G0S2": -0.035232168806547,
+      "SERPINB2": -0.0498927664262439,
+      "CSTA": -0.0217756463721359,
+      "TOX2": 0.0497272071117713,
+      "MAFB": -0.0236367438375239,
+      "CD14": -0.0354121780720973,
+      "S100A12": -0.0285101443454776,
+      "ATP1B1": 0.068170524045622,
+      "HBB": 0.0500924121954108,
+      "LPL": 0.040052242367992,
+      "HBA2": 0.035306959132269,
+      "JCHAIN": -0.0498359824882879,
+      "NRIP1": -0.0350730425947273,
+      "ZNF804A": 0.0538498350032201,
+      "EIF1AY": -0.0435609692514134,
+      "TUBB6": 0.0543236292718715,
+      "KDM5D": -0.0292148844409799,
+      "LILRA4": -0.0526470089539695,
+      "CRY1": 0.0418395241453903,
+      "GABRB2": -0.0422809705517361,
+      "LDOC1": 0.0325694948386655,
+      "METRNL": -0.0130273929111402
+    }
+  },
+  "per_cohort": {
+    "GSE39671": {
+      "Model4_main_heldout": {
+        "C": 0.6422185430463576,
+        "ci": [
+          0.5736056448794866,
+          0.7061925574539075
+        ],
+        "independent": true
+      },
+      "Herold_PS8": {
+        "C": 0.6567880794701987,
+        "ci": [
+          0.5882160068933041,
+          0.720050594406643
+        ],
+        "genes_measured": 8,
+        "genes_total": 8,
+        "independent": true,
+        "random_reference_mean": 0.5282801324503311,
+        "percentile_vs_random": 100.0,
+        "strict_top_variance_reference": null,
+        "spearman_with_model4": 0.7849704352100942
+      },
+      "BouSamra_20": {
+        "C": 0.6506622516556292,
+        "ci": [
+          0.5795983128442624,
+          0.7164581944732663
+        ],
+        "genes_measured": 20,
+        "genes_total": 20,
+        "independent": false,
+        "random_reference_mean": 0.5401301324503311,
+        "percentile_vs_random": 99.7,
+        "strict_top_variance_reference": null,
+        "spearman_with_model4": 0.46982752734572364
+      },
+      "CD6": {
+        "C": 0.5903145695364238,
+        "ci": [
+          0.5162418965487493,
+          0.6619994927071423
+        ],
+        "genes_measured": 1,
+        "genes_total": 1,
+        "independent": true,
+        "random_reference_mean": 0.5095009105960265,
+        "percentile_vs_random": 94.3,
+        "strict_top_variance_reference": null,
+        "spearman_with_model4": 0.393997451826081
+      },
+      "CLL15_geneset": {
+        "C": 0.695364238410596,
+        "ci": [
+          0.6294626104949848,
+          0.7561426617423389
+        ],
+        "genes_measured": 14,
+        "genes_total": 14,
+        "independent": false,
+        "random_reference_mean": 0.536948178807947,
+        "percentile_vs_random": 100.0,
+        "strict_top_variance_reference": null,
+        "spearman_with_model4": 0.691734149039315
+      },
+      "Model1_locked": {
+        "C": 0.7362582781456953,
+        "ci": [
+          0.6844929969962773,
+          0.7838134558495522
+        ],
+        "genes_measured": 30,
+        "genes_total": 30,
+        "independent": false,
+        "random_reference_mean": 0.5451948675496688,
+        "percentile_vs_random": 100.0,
+        "strict_top_variance_reference": null,
+        "spearman_with_model4": 0.6785535785003208
+      }
+    },
+    "GSE22762": {
+      "Model4_main_heldout": {
+        "C": 0.768125408229915,
+        "ci": [
+          0.6944870753459172,
+          0.8425188550900906
+        ],
+        "independent": true
+      },
+      "Herold_PS8": {
+        "C": 0.7733507511430437,
+        "ci": [
+          0.6970150166528645,
+          0.8554439187484228
+        ],
+        "genes_measured": 8,
+        "genes_total": 8,
+        "independent": false,
+        "random_reference_mean": 0.5472586544741999,
+        "percentile_vs_random": 99.9,
+        "strict_top_variance_reference": {
+          "mean": 0.6799555845852385,
+          "percentile": 96.0
+        },
+        "spearman_with_model4": 0.6778584550782958
+      },
+      "BouSamra_20": {
+        "C": 0.7452645329849772,
+        "ci": [
+          0.6551290168018911,
+          0.8344011911054062
+        ],
+        "genes_measured": 20,
+        "genes_total": 20,
+        "independent": false,
+        "random_reference_mean": 0.57029653821032,
+        "percentile_vs_random": 100.0,
+        "strict_top_variance_reference": {
+          "mean": 0.7147354670150229,
+          "percentile": 74.4
+        },
+        "spearman_with_model4": 0.4324206106202432
+      },
+      "CD6": {
+        "C": 0.5920966688438929,
+        "ci": [
+          0.4881138975966562,
+          0.6873784169076025
+        ],
+        "genes_measured": 1,
+        "genes_total": 1,
+        "independent": true,
+        "random_reference_mean": 0.5182570215545395,
+        "percentile_vs_random": 84.6,
+        "strict_top_variance_reference": {
+          "mean": 0.5678706727629,
+          "percentile": 58.8
+        },
+        "spearman_with_model4": 0.13747911259492607
+      },
+      "CLL15_geneset": {
+        "C": 0.8125408229915089,
+        "ci": [
+          0.7448774595545551,
+          0.884334325576626
+        ],
+        "genes_measured": 14,
+        "genes_total": 14,
+        "independent": true,
+        "random_reference_mean": 0.5627021554539517,
+        "percentile_vs_random": 100.0,
+        "strict_top_variance_reference": {
+          "mean": 0.7049758327890268,
+          "percentile": 99.8
+        },
+        "spearman_with_model4": 0.5997550520514391
+      },
+      "Model1_locked": {
+        "C": 0.7217504898758981,
+        "ci": [
+          0.6252174397618517,
+          0.8186835460040295
+        ],
+        "genes_measured": 30,
+        "genes_total": 30,
+        "independent": true,
+        "random_reference_mean": 0.579745917700849,
+        "percentile_vs_random": 99.3,
+        "strict_top_variance_reference": {
+          "mean": 0.7235009797517962,
+          "percentile": 45.800000000000004
+        },
+        "spearman_with_model4": 0.6012947248709648
+      }
+    },
+    "CLLMAP_ICGC": {
+      "Model4_main_heldout": {
+        "C": 0.7134414448489433,
+        "ci": [
+          0.6708566127555059,
+          0.7561969710830159
+        ],
+        "independent": true
+      },
+      "Herold_PS8": {
+        "C": 0.6722613588010024,
+        "ci": [
+          0.6248522559499738,
+          0.7199494397687983
+        ],
+        "genes_measured": 8,
+        "genes_total": 8,
+        "independent": true,
+        "random_reference_mean": 0.5087000141837266,
+        "percentile_vs_random": 100.0,
+        "strict_top_variance_reference": {
+          "mean": 0.5342938395347738,
+          "percentile": 98.2
+        },
+        "spearman_with_model4": 0.6720264240698622
+      },
+      "BouSamra_20": {
+        "C": 0.4736419081840102,
+        "ci": [
+          0.41985311078407084,
+          0.5268554605073653
+        ],
+        "genes_measured": 19,
+        "genes_total": 20,
+        "independent": true,
+        "random_reference_mean": 0.5107952815469717,
+        "percentile_vs_random": 25.1,
+        "strict_top_variance_reference": {
+          "mean": 0.5514144484894332,
+          "percentile": 5.800000000000001
+        },
+        "spearman_with_model4": 0.16164169516831886
+      },
+      "CD6": {
+        "C": 0.5573731738452082,
+        "ci": [
+          0.5034437126862557,
+          0.611688408444828
+        ],
+        "genes_measured": 1,
+        "genes_total": 1,
+        "independent": false,
+        "random_reference_mean": 0.5017833199375916,
+        "percentile_vs_random": 85.3,
+        "strict_top_variance_reference": {
+          "mean": 0.5182611696846484,
+          "percentile": 69.8
+        },
+        "spearman_with_model4": 0.3645870588031041
+      },
+      "CLL15_geneset": {
+        "C": 0.6969410429766915,
+        "ci": [
+          0.6496244829375053,
+          0.7415071508221398
+        ],
+        "genes_measured": 14,
+        "genes_total": 14,
+        "independent": true,
+        "random_reference_mean": 0.509363765306605,
+        "percentile_vs_random": 100.0,
+        "strict_top_variance_reference": {
+          "mean": 0.5480473263675476,
+          "percentile": 100.0
+        },
+        "spearman_with_model4": 0.6110496710012326
+      },
+      "Model1_locked": {
+        "C": 0.6023355869698832,
+        "ci": [
+          0.5438184280967767,
+          0.657709207998897
+        ],
+        "genes_measured": 29,
+        "genes_total": 30,
+        "independent": true,
+        "random_reference_mean": 0.5127555198335776,
+        "percentile_vs_random": 94.89999999999999,
+        "strict_top_variance_reference": {
+          "mean": 0.5607563708571698,
+          "percentile": 81.2
+        },
+        "spearman_with_model4": 0.4190038021493428
+      }
+    },
+    "CLLMAP_DFCI": {
+      "Model4_main_heldout": {
+        "C": 0.7919782460910945,
+        "ci": [
+          0.7309179797433003,
+          0.8490393298558198
+        ],
+        "independent": true
+      },
+      "Herold_PS8": {
+        "C": 0.739292997960571,
+        "ci": [
+          0.6767842177687764,
+          0.800380800156541
+        ],
+        "genes_measured": 8,
+        "genes_total": 8,
+        "independent": true,
+        "random_reference_mean": 0.5297845003399049,
+        "percentile_vs_random": 100.0,
+        "strict_top_variance_reference": {
+          "mean": 0.6107158395649218,
+          "percentile": 99.6
+        },
+        "spearman_with_model4": 0.741867301231803
+      },
+      "BouSamra_20": {
+        "C": 0.5961930659415363,
+        "ci": [
+          0.5047667267021153,
+          0.6832221277791002
+        ],
+        "genes_measured": 19,
+        "genes_total": 20,
+        "independent": true,
+        "random_reference_mean": 0.5370428280081577,
+        "percentile_vs_random": 86.0,
+        "strict_top_variance_reference": {
+          "mean": 0.6331855880353501,
+          "percentile": 16.8
+        },
+        "spearman_with_model4": 0.36546752519596865
+      },
+      "CD6": {
+        "C": 0.6553365057783821,
+        "ci": [
+          0.5801891572250354,
+          0.7348162338947487
+        ],
+        "genes_measured": 1,
+        "genes_total": 1,
+        "independent": true,
+        "random_reference_mean": 0.5125798776342624,
+        "percentile_vs_random": 98.5,
+        "strict_top_variance_reference": {
+          "mean": 0.5375941536369817,
+          "percentile": 94.39999999999999
+        },
+        "spearman_with_model4": 0.3979703247480403
+      },
+      "CLL15_geneset": {
+        "C": 0.6886471787899389,
+        "ci": [
+          0.6033697049133507,
+          0.7703143924128851
+        ],
+        "genes_measured": 14,
+        "genes_total": 14,
+        "independent": true,
+        "random_reference_mean": 0.5345122365737593,
+        "percentile_vs_random": 99.3,
+        "strict_top_variance_reference": {
+          "mean": 0.6258524813052345,
+          "percentile": 92.80000000000001
+        },
+        "spearman_with_model4": 0.4857642777155655
+      },
+      "Model1_locked": {
+        "C": 0.6883072739632903,
+        "ci": [
+          0.6028167492006179,
+          0.7674481159009229
+        ],
+        "genes_measured": 29,
+        "genes_total": 30,
+        "independent": true,
+        "random_reference_mean": 0.5413497620666213,
+        "percentile_vs_random": 99.8,
+        "strict_top_variance_reference": {
+          "mean": 0.6422182188987084,
+          "percentile": 93.0
+        },
+        "spearman_with_model4": 0.5497760358342665
+      }
+    }
+  },
+  "cllmap_adjusted": {
+    "Herold_PS8": {
+      "HR_per_SD_adj_IGHV_genomics": 1.31924441937756,
+      "ci": [
+        1.0741132699746396,
+        1.6203187193655357
+      ],
+      "p": 0.008250490653687381,
+      "C_within_M_CLL": 0.6072748173084818,
+      "independent_in_ICGC": true
+    },
+    "BouSamra_20": {
+      "HR_per_SD_adj_IGHV_genomics": 0.9174788377979743,
+      "ci": [
+        0.7831151744076746,
+        1.0748960629498845
+      ],
+      "p": 0.28641628210395775,
+      "C_within_M_CLL": 0.4846046473437885,
+      "independent_in_ICGC": true
+    },
+    "CD6": {
+      "HR_per_SD_adj_IGHV_genomics": 1.017149393900701,
+      "ci": [
+        0.8542492831046704,
+        1.2111135589747937
+      ],
+      "p": 0.8485668304464271,
+      "C_within_M_CLL": 0.5804253222760489,
+      "independent_in_ICGC": false
+    },
+    "CLL15_geneset": {
+      "HR_per_SD_adj_IGHV_genomics": 1.5127432500151419,
+      "ci": [
+        1.2671787041020401,
+        1.8058953587670934
+      ],
+      "p": 4.648007097160069e-06,
+      "C_within_M_CLL": 0.6594958535183513,
+      "independent_in_ICGC": true
+    },
+    "Model1_locked": {
+      "HR_per_SD_adj_IGHV_genomics": 1.168095938569441,
+      "ci": [
+        0.9777874018256164,
+        1.3954445712379568
+      ],
+      "p": 0.08682339802787928,
+      "C_within_M_CLL": 0.5902783479760243,
+      "independent_in_ICGC": true
+    },
+    "Model4_main_heldout": {
+      "HR_per_SD_adj_IGHV_genomics": 1.7294729278659196,
+      "ci": [
+        1.3850138615567023,
+        2.159600485773667
+      ],
+      "p": 1.3370174291893581e-06,
+      "C_within_M_CLL": 0.6741932835208145,
+      "independent_in_ICGC": true
+    }
+  }
+}

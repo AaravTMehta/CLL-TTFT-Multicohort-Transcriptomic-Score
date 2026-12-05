@@ -119,7 +119,24 @@ Step 15; marker sets and decision rule fixed before analysis. Platelet, myeloid 
 
 This is why the composition-free model became the main model (decided after step 15; see [What is pre-registered](#what-is-pre-registered-and-what-is-not)).
 
-### 5. Pre-registered findings for the first-generation models (OSF u5fsh / vepmd)
+### 5. Head-to-head with published CLL signatures
+
+Step 18. Published signatures are scored without refitting on any test cohort. † = the signature used this cohort for training or validation, so the test is not independent.
+
+| Harrell's C | GSE22762 | CLL-map ICGC | CLL-map DFCI | CLL-map: HR per SD adj. IGHV + genomics | CLL-map: C within M-CLL |
+|---|---|---|---|---|---|
+| **Model 4 (held-out)** | 0.768 | **0.713** | **0.792** | **1.73** (p 1×10⁻⁶) | **0.674** |
+| Herold PS.8 (2011) | 0.773 † | 0.672 | 0.739 | 1.32 (p 0.008) | 0.607 |
+| CLL15 gene set (2022)* | 0.813 | 0.697 | 0.689 | 1.51 (p 5×10⁻⁶) | 0.659 |
+| CD6 (2025) | 0.592 | 0.557 † | 0.655 | 1.02 (p 0.85) | 0.580 |
+| Bou Samra 20-gene (2014) | 0.745 † | 0.474 | 0.596 | 0.92 (p 0.29) | 0.485 |
+| Model 1 (locked, ours) | 0.722 | 0.602 | 0.688 | 1.17 (p 0.09) | 0.590 |
+
+\*CLL15 coefficients are not public, so its 15 genes were refit on GSE39671: a reconstruction, not the NanoString assay. Gene lists, weights and sources: [`config/published_signatures.json`](config/published_signatures.json).
+
+Herold PS.8 and the CLL15 genes beat random sets of high-variance genes in CLL-map (93rd–100th percentile). The myeloid-heavy Bou Samra signature does not transfer from blood-cell arrays to purified-cell RNA-seq, consistent with the composition finding in section 4.
+
+### 6. Pre-registered findings for the first-generation models (OSF u5fsh / vepmd)
 
  the locked 30-gene model beats random genome-wide 30-gene sets (p = 0.005) but not random sets drawn from the 100 most variable genes (p = 0.55). The prognostic signal belongs to a broad, high-variance expression program rather than to the specific genes. External calibration slope 2.58 (predictions too compressed, no overfitting). td-AUC 0.78 / 0.77 / 0.79 at 1 / 2 / 3 years. Model 2 is not better than Model 1 in CLL-map (+0.011, −0.006 to +0.029).
 
@@ -129,7 +146,7 @@ This is why the composition-free model became the main model (decided after step
 ├── pipeline/                numbered analysis steps (run in order; each writes results/<step>/)
 │   ├── 00_verify_inputs.py              SHA-256 check of every input
 │   ├── 01–05_*.py                       pre-registered analyses, Models 1–2   (OSF u5fsh, vepmd)
-│   ├── 10–17_*.py                       multicohort Models 3–4, added value, cell composition, calibration (post hoc, Dec 2026)
+│   ├── 10–18_*.py                       multicohort Models 3–4, added value, cell composition, calibration, published signatures (post hoc, Dec 2026)
 │   │                                    (steps 11–14, 16, 17 run twice: default = Model 3, --variant composition_free = Model 4)
 │   └── 20_readme_figures.py             figures in this README
 ├── src/cllttft/             shared package: data loaders, Cox fitter, metrics, locked-model scoring
@@ -137,7 +154,7 @@ This is why the composition-free model became the main model (decided after step
 │   ├── model1_locked/  model2_locked/  model3_locked/  model4_locked/ (main)
 ├── results/                 every number and figure, one folder per pipeline step
 ├── prereg/                  pre-registration and addenda (as registered on OSF)
-├── config/data_manifest.tsv input files, sources and SHA-256
+├── config/                  data_manifest.tsv (inputs, sources, SHA-256) · published_signatures.json (benchmark gene lists)
 ├── data/README.md           how to obtain the inputs (patient-level data are not in the repository)
 ├── docs/                    analysis map, model card, figures, assets (banner)
 ├── tests/                   pytest suite (locked hashes, Cox fitter, sanity gates)
@@ -188,7 +205,7 @@ Genes are z-scored within the cohort you supply, so score a batch of patients (n
 | Label | Analyses |
 |---|---|
 | **Registered** (OSF u5fsh, Dec 2, 2026; Addendum 1 vepmd) | Steps 01–05: Model 1 sanity gate, Model 2 development and lock, random-signature null (WP1), calibration and td-AUC (WP4), CLL-map validation (WP2b) |
-| **Post hoc** (Dec 4, 2026; outcomes of all cohorts already seen) | Steps 10–17: clinical/genomic benchmark, multicohort Models 3 and 4, integration with IGHV + genomics, robustness, cell composition, bootstrap of added value, held-out calibration. Choosing Model 4 as the main model was decided after the step 15 results were seen |
+| **Post hoc** (Dec 4, 2026; outcomes of all cohorts already seen) | Steps 10–18 (18 = published-signature benchmark): clinical/genomic benchmark, multicohort Models 3 and 4, integration with IGHV + genomics, robustness, cell composition, bootstrap of added value, held-out calibration. Choosing Model 4 as the main model was decided after the step 15 results were seen |
 
 Steps 03–05 were rebuilt on Dec 4, 2026 because the Dec 2 scripts were not committed. They reproduce the recorded results exactly, apart from bootstrap intervals in step 05 (differences ≤ 0.004; see [`docs/ANALYSIS_MAP.md`](docs/ANALYSIS_MAP.md)).
 

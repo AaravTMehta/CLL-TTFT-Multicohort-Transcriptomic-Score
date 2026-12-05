@@ -92,3 +92,22 @@ def log2tpm_for_genes(ids, genes):
             cols[g] = tpm.loc[rows].sum(axis=0)
             mapping[g] = {"symbol_in_file": used, "n_rows": int(len(rows))}
     return np.log2(pd.DataFrame(cols) + 1), mapping
+
+
+def log2tpm_all_genes_sum(ids):
+    """Every gene symbol, scored with the locked-model rule (sum of TPM over exact-symbol rows; aliases mapped
+    to current symbols when the current symbol is absent), log2(TPM + 1). Patients x genes. Cached."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path = CACHE / "cllmap_log2tpm_sum_all.pkl"
+    if path.exists():
+        out = pd.read_pickle(path)
+        if set(ids) <= set(out.index):
+            return out.loc[list(ids)]
+    tpm, sym = _tpm_raw(ids)
+    g = tpm.groupby(sym.values).sum()
+    for old, new in ALIASES_SCORING.items():
+        if new not in g.index and old in g.index:
+            g.loc[new] = g.loc[old]
+    out = np.log2(g + 1).T
+    out.to_pickle(path)
+    return out

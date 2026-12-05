@@ -23,6 +23,7 @@ One row per pipeline step: what it answers, its registration status, outputs, an
 | `16_bootstrap_added_value` | Bootstrap CIs for the gain over IGHV / IGHV + genomics (replaces step 12's approximate CIs) | Post hoc | `results/16_bootstrap_added_value/` | new Dec 4 |
 | `17_heldout_calibration_tdauc` | Calibration slope, td-AUC, KM in every held-out cohort | Post hoc | `results/17_heldout_calibration_tdauc/` | new Dec 4. A second td-AUC condition (≥ 10 event-free patients after the horizon) was added after the first run gave AUC 1.000 at 5 y in GSE22762 (1 control) |
 | steps 11–14, 16, 17 `--variant composition_free` | **Model 4 (main):** the same steps on the composition-free gene set (step 15's dropped genes removed) | Post hoc; main-model choice made after step 15 | `results/<step>_composition_free/`, `models/model4_locked/` | new Dec 4; lock created by step 14 and re-verified on every run |
+| `18_published_signatures` | Model 4 vs Herold PS.8, Bou Samra 20, CD6, CLL15 gene set (refit), Model 1 on the same patients; lenient and strict (WP1-style) random references; CLL-map added value and M-CLL C | Post hoc | `results/18_published_signatures/` | new Dec 4. Mosquera Orgueira 2019 (290 genes) pending: gene list is a supplementary Excel file not retrievable from the analysis environment |
 | `20_readme_figures` | Summary figures | — | `docs/figures/` | from committed results only |
 
 ## Conventions
