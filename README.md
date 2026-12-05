@@ -15,6 +15,7 @@
   <a href="#main-results">Results</a> ·
   <a href="#reproduce-everything">Reproduce</a> ·
   <a href="docs/ANALYSIS_MAP.md">Analysis map</a> ·
+  <a href="docs/MANUSCRIPT_MAP.md">Manuscript map</a> ·
   <a href="docs/MODEL_CARD.md">Model card</a> ·
   <a href="data/README.md">Data</a> ·
   <a href="#limitations">Limitations</a> ·
