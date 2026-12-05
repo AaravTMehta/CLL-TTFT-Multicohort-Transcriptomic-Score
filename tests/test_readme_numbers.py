@@ -90,6 +90,18 @@ def claims():
         out.append((f"{sgn3(d['diff'])} ({sgn3(d['ci'][0])} to {sgn3(d['ci'][1])})", "paired " + h))
     ph = s19["B_proportional_hazards"]
     out.append((f"p = {ph['cllmap_score_alone']['score_z']['p']:.2f} alone; p = {ph['cllmap_multivariable']['score_z']['p']:.2f} with", "PH"))
+    E = s19["E_locked_specification"]
+    for k, v in E["per_cohort"].items():
+        out.append((f"| {f3(v['C'])} ({ci3(*v['ci'])}) |", "locked " + k))
+        out.append((v["config_chosen_by_nested_procedure"], "chosen " + k))
+    out.append((f"mean C {f3(E['mean_C'])} vs {f3(E['mean_C_nested_procedure'])}", "locked mean"))
+    L = E["cllmap_locked_spec"]
+    out.append((f"adjusted HR {L['HR_adj'][0]:.2f} per SD ({L['HR_adj'][1]:.2f}–{L['HR_adj'][2]:.2f})", "locked HR"))
+    out.append((f"locked specification {f3(L['C_within_mutated_stratified'])}", "locked M-CLL"))
+    out.append((f"pooled {sgn3(E['paired_vs_model1']['pooled_stratified']['diff'])} ({sgn3(E['paired_vs_model1']['pooled_stratified']['ci'][0])} to "
+                f"{sgn3(E['paired_vs_model1']['pooled_stratified']['ci'][1])})", "locked vs M1"))
+    for h, v in s19["F_random_gene_null"]["per_cohort"].items():
+        out.append((f"| {f3(v['C_locked_spec'])} | {f3(v['null_mean'])} | {f3(v['null_p95'])} | {v['percentile']:.1f} |", "null " + h))
     g = s19["D_gene_biology"]["top50_ighv_associated"]
     out.append((f"{g['n_q_lt_0.05']} of the {g['n_tested']} highest-weight genes", "IGHV genes"))
     # Table 1 (step 09)

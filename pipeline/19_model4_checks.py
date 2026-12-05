@@ -11,6 +11,16 @@ C  Paired comparison with Model 1. Same patients, paired bootstrap (resample pat
    cohort strata.
 D  Gene biology of Model 4. Top genes by |weight|; ranks of known CLL prognostic genes; overlap with published
    signatures; share of the 50 top-weight genes that differ by IGHV status in CLL-map (Mann-Whitney, BH q < 0.05).
+E  Locked specification. The nested procedure (A-C, steps 11-18) lets the training cohorts choose among 16
+   configurations, so a held-out cohort is not always scored by Model 4's configuration (uni_1000_p1). Here
+   uni_1000_p1 itself is fit on three cohorts and scores the fourth (plain LOCO of the locked specification;
+   slightly optimistic because the specification was chosen with all four cohorts). Held-out C, CLL-map adjusted
+   HR, within-IGHV C (cohort-stratified) and the paired comparison with Model 1 are repeated on these scores.
+F  Random-gene null for the multicohort fit: 1,000 random sets of 1,000 composition-free genes, each fit (ridge
+   Cox, penalizer 1, cohort strata) on three cohorts and scored on the fourth. Percentile of the locked
+   specification's held-out C.
+G  Likelihood-ratio tests in CLL-map (strata = cohort): the full genomic panel (IGHV, 11 lesions/mutations, age,
+   sex) added to the held-out score, and the held-out score added to the panel.
 """
 import json
 import warnings
@@ -21,11 +31,13 @@ from lifelines import CoxPHFitter
 from lifelines.statistics import proportional_hazard_test
 from cllttft.paths import RESULTS, CONFIG, step_dir, write_json
 from cllttft.inputs import require
-from cllttft.harmonize import load_all, COHORTS
+from cllttft.harmonize import load_all, load_variant, COHORTS
 from cllttft.loco import MultiCohort
 from cllttft.microarray import load_cohort
 from cllttft.models import model1, model4
-from cllttft.metrics import cindex, pair_counts
+from cllttft.metrics import cindex, pair_counts, cindex_stratified
+from cllttft.cox import ridge_cox_strat
+from scipy.stats import chi2
 from cllttft import cllmap
 
 warnings.filterwarnings("ignore")
@@ -172,4 +184,83 @@ out["D_gene_biology"] = {
 pd.DataFrame({"gene": w.index, "weight": w.values, "rank_abs": rank.values}).sort_values("rank_abs").to_csv(OUT / "model4_genes_ranked.csv", index=False)
 print("D top10:", list(rank.sort_values().index[:10]), "| known in model:", {g: v["rank"] for g, v in known.items()},
       "| top50 IGHV-assoc:", out["D_gene_biology"]["top50_ighv_associated"]["n_q_lt_0.05"], "/", len(q))
+
+# ================= E: locked specification (uni_1000_p1) in plain LOCO
+DV, _, GV, RV = load_variant("composition_free")
+MV = MultiCohort(DV, RV)
+plain = json.loads((RESULTS / "11_multicohort_loco_composition_free" / "multicohort_loco.json").read_text())["plain_loco"]["uni_1000_p1"]
+E_ = {"config": "uni_1000_p1", "per_cohort": {}}
+LK = {}
+for h in COHORTS:
+    risk = MV.fit(("uni", 1000, 1.0), [n for n in COHORTS if n != h])(DV[h][0].values)
+    LK[h] = pd.Series(risk, index=DV[h][0].index, name="risk")
+    LK[h].to_csv(OUT / f"heldout_risk_locked_spec_{h}.csv", float_format="%.10g")
+    y = DV[h][1]; T_, Ev = y.time_years.values, y.event.values
+    r2 = np.random.default_rng(SEED)
+    bs = [cindex(T_[i], Ev[i], risk[i]) for i in (r2.integers(0, len(T_), len(T_)) for _ in range(1000))]
+    Cl = cindex(T_, Ev, risk)
+    assert abs(Cl - plain[h]) < 1e-9, "plain LOCO of step 11 not reproduced"
+    E_["per_cohort"][h] = {"C": Cl, "ci": [float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))],
+                           "C_nested_procedure": out["A_cutoff_sensitivity"]["r_0.4"]["nested"][h]["C"],
+                           "config_chosen_by_nested_procedure": out["A_cutoff_sensitivity"]["r_0.4"]["nested"][h]["chosen"],
+                           "spearman_with_procedure_score": float(LK[h].corr(SC[h].m4.loc[LK[h].index], method="spearman"))}
+E_["mean_C"] = float(np.mean([v["C"] for v in E_["per_cohort"].values()]))
+E_["mean_C_nested_procedure"] = float(np.mean([v["C_nested_procedure"] for v in E_["per_cohort"].values()]))
+
+def cllmap_block(scorecol):
+    cc = clin.copy()
+    cc["s"] = pd.concat([scorecol["CLLMAP_ICGC"], scorecol["CLLMAP_DFCI"]]).reindex(cc.index)
+    cc["score_z"] = cc.groupby("cohort").s.transform(lambda v: (v - v.mean()) / v.std())
+    d = cc[cov + ["time_years", "event", "cohort"]].dropna()
+    sm = CoxPHFitter().fit(d, "time_years", "event", strata=["cohort"]).summary.loc["score_z"]
+    res = {"HR_adj": [float(sm["exp(coef)"]), float(sm["exp(coef) lower 95%"]), float(sm["exp(coef) upper 95%"])], "p_adj": float(sm["p"]), "n": int(len(d))}
+    for lab in ("mutated", "unmutated"):
+        g = cc[(cc.IGHV_mut == lab) & cc.score_z.notna()]
+        res[f"C_within_{lab}_stratified"] = float(cindex_stratified(g.time_years, g.event, g.score_z, g.cohort))
+        res[f"n_{lab}"] = int(len(g))
+    # G: likelihood-ratio tests
+    gp = [x for x in cllmap.GENOMIC_PANEL]
+    dd = cc[gp + ["score_z", "time_years", "event", "cohort"]].dropna()
+    ll = lambda cols: CoxPHFitter().fit(dd[cols + ["time_years", "event", "cohort"]], "time_years", "event", strata=["cohort"]).log_likelihood_
+    l_s, l_g, l_sg = ll(["score_z"]), ll(gp), ll(gp + ["score_z"])
+    res["LR_panel_given_score"] = {"chi2": float(2 * (l_sg - l_s)), "df": len(gp), "p": float(chi2.sf(2 * (l_sg - l_s), len(gp))), "n": int(len(dd))}
+    res["LR_score_given_panel"] = {"chi2": float(2 * (l_sg - l_g)), "df": 1, "p": float(chi2.sf(2 * (l_sg - l_g), 1))}
+    return res
+
+E_["cllmap_locked_spec"] = cllmap_block(LK)
+E_["cllmap_nested_procedure"] = cllmap_block({h: SC[h].m4 for h in ("CLLMAP_ICGC", "CLLMAP_DFCI")})
+for h in INDEP:
+    SC[h]["lk"] = LK[h].loc[SC[h].index]
+pair = {}
+for h in INDEP:
+    s = SC[h]
+    diffs = np.array([cindex(s.t.values[i], s.e.values[i], s.lk.values[i]) - cindex(s.t.values[i], s.e.values[i], s.m1.values[i]) for i in idx[h]])
+    pair[h] = {"diff": cindex(s.t, s.e, s.lk) - cindex(s.t, s.e, s.m1), "ci": [float(np.percentile(diffs, 2.5)), float(np.percentile(diffs, 97.5))]}
+pdl = np.array([pooled([(SC[h].iloc[idx[h][b]], "lk") for h in INDEP]) - pooled([(SC[h].iloc[idx[h][b]], "m1") for h in INDEP]) for b in range(NBOOT)])
+pair["pooled_stratified"] = {"diff": float(pooled([(SC[h], "lk") for h in INDEP]) - pooled([(SC[h], "m1") for h in INDEP])),
+                             "ci": [float(np.percentile(pdl, 2.5)), float(np.percentile(pdl, 97.5))]}
+E_["paired_vs_model1"] = pair
+out["E_locked_specification"] = E_
+print("E locked spec C:", {h: round(v["C"], 3) for h, v in E_["per_cohort"].items()}, "mean", round(E_["mean_C"], 3),
+      "| HR adj", round(E_["cllmap_locked_spec"]["HR_adj"][0], 2), "| M-CLL C", round(E_["cllmap_locked_spec"]["C_within_mutated_stratified"], 3),
+      "| pooled vs M1", round(pair["pooled_stratified"]["diff"], 3), [round(x, 3) for x in pair["pooled_stratified"]["ci"]])
+print("G LR panel|score p", E_["cllmap_locked_spec"]["LR_panel_given_score"]["p"], "score|panel p", E_["cllmap_locked_spec"]["LR_score_given_panel"]["p"])
+
+# ================= F: random-gene null
+NNULL = 1000
+rngF = np.random.default_rng([SEED, 6])
+stk = {h: MV.stack([n for n in COHORTS if n != h]) for h in COHORTS}
+null = {h: [] for h in COHORTS}
+for _ in range(NNULL):
+    g_ = rngF.choice(len(GV), 1000, replace=False)
+    for h in COHORTS:
+        Z, T, Ev, S = stk[h]
+        b = ridge_cox_strat(Z[:, g_], T, Ev, S, 1.0)
+        y = DV[h][1]
+        null[h].append(cindex(y.time_years.values, y.event.values, DV[h][0].values[:, g_] @ b))
+out["F_random_gene_null"] = {"n_draws": NNULL, "genes_per_set": 1000, "pool": len(GV), "per_cohort": {
+    h: {"C_locked_spec": E_["per_cohort"][h]["C"], "null_mean": float(np.mean(null[h])), "null_p95": float(np.percentile(null[h], 95)),
+        "percentile": float(100 * np.mean(np.array(null[h]) < E_["per_cohort"][h]["C"])),
+        "empirical_p": float((1 + np.sum(np.array(null[h]) >= E_["per_cohort"][h]["C"])) / (NNULL + 1))} for h in COHORTS}}
+print("F null:", {h: (round(v["null_mean"], 3), round(v["percentile"], 1)) for h, v in out["F_random_gene_null"]["per_cohort"].items()})
 write_json("19_model4_checks", "model4_checks.json", out)

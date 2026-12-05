@@ -8,7 +8,7 @@ Every number in the manuscript must come from one of the files below. Run `make 
 | Item | Content | Source file (key) | Step | Status |
 |---|---|---|---|---|
 | Table 1 | Cohort characteristics | `results/09_cohort_characteristics/table1_cohorts.csv`, `cohort_characteristics.json` | 09 | descriptive |
-| Fig 1 | Held-out C per cohort: Model 4, Model 3, locked Model 1 (Model 1 in GSE22762 from the Sept 2026 revision; see step 20) | `docs/figures/fig1_heldout_discrimination.png`; numbers in `results/11_multicohort_loco_composition_free/multicohort_loco.json` (`nested_loco`) | 11, 20 | post hoc |
+| Fig 1 | Held-out C per cohort: Model 4 locked specification (step 19 E), Model 4 and Model 3 procedures (nested), locked Model 1 (Model 1 in GSE22762 from the Sept 2026 revision; see step 20) | `docs/figures/fig1_heldout_discrimination.png`; numbers in `results/11_multicohort_loco_composition_free/multicohort_loco.json` (`nested_loco`) | 11, 20 | post hoc |
 | Fig 2 | CLL-map: expression score vs IGHV, genomics and their combinations (10 × 5-fold CV) | `docs/figures/fig2_cllmap_benchmark.png`; `results/12_integrated_cllmap_composition_free/integrated_cllmap.json` | 12, 20 | post hoc |
 | Fig 3 | Kaplan-Meier by held-out tertile, per cohort and within IGHV | `results/17_heldout_calibration_tdauc_composition_free/km_heldout_by_cohort.png`, `results/13_robustness_composition_free/km_within_ighv.png` | 13, 17 | post hoc |
 | Table 2 | Added value over IGHV and genomics (ΔC, bootstrap CI) | `results/16_bootstrap_added_value_composition_free/bootstrap_added_value.json` (`cv_differences`: X-G, GX-G, X-I, GX-X) | 16 | post hoc |
@@ -26,6 +26,9 @@ Every number in the manuscript must come from one of the files below. Run `make 
 | S-Table | Held-out calibration slope, td-AUC per cohort | `results/17_heldout_calibration_tdauc_composition_free/heldout_calibration_tdauc.json` | 17 | post hoc |
 | S-Table | Composition cut-off sensitivity (|r| 0.3/0.4/0.5) | `results/19_model4_checks/model4_checks.json` (`A_cutoff_sensitivity`) | 19 | post hoc |
 | S-Table | Proportional-hazards tests | `results/19_model4_checks/model4_checks.json` (`B_proportional_hazards`) | 19 | post hoc |
+| Main/S | Locked specification held-out C, HR, within-IGHV C, paired vs Model 1 | `results/19_model4_checks/model4_checks.json` (`E_locked_specification`) | 19 | post hoc |
+| Main/S | Random 1,000-gene null | `model4_checks.json` (`F_random_gene_null`) | 19 | post hoc |
+| Text | Likelihood-ratio: score vs genomic panel | `model4_checks.json` (`E_locked_specification.cllmap_*.LR_*`) | 19 | post hoc |
 | S-Table | Paired Model 4 vs Model 1 | `results/19_model4_checks/model4_checks.json` (`C_paired_model4_vs_model1`) | 19 | post hoc |
 | S-Table | Model 4 genes (ranked) and biology | `results/19_model4_checks/model4_genes_ranked.csv`, `model4_checks.json` (`D_gene_biology`) | 19 | post hoc |
 | S-Table | Clinical/genomic benchmark | `results/10_clinical_genomic_benchmark/` | 10 | post hoc |
@@ -40,7 +43,9 @@ Every number in the manuscript must come from one of the files below. Run `make 
 | S-Methods | Input provenance (raw GEO rebuild) | `results/00b_rebuild_microarray_inputs/`, `config/data_manifest.tsv` | 00, 00b | — |
 
 ## Rules for writing
-- Quote held-out (nested leave-one-cohort-out) numbers for Models 3–4, never the locked model scored on its own training cohorts.
+- Quote held-out numbers for Models 3–4, never the locked model scored on its own training cohorts. Call the nested numbers the *procedure* estimate and the step 19 E numbers the *locked specification*; never call nested numbers "the locked Model 4".
+- The section 2 added-value numbers (step 12/16) are from a 200-gene score fitted inside CLL-map, not Model 4; say so.
+- State that random 1,000-gene sets come close (step 19 F): claim a multicohort expression score, not a gene signature.
 - Label every post hoc result as post hoc; state that Model 4 was chosen after step 15.
 - C-index: steps 01–04, 07, 08 use lifelines; others use scikit-survival (differences in the 4th decimal only).
 - Model 1 in GSE22762 has two valid values: C 0.720 with its development scaler (the original June 2026 rule; step 01 reproduces it exactly; Fig 1, with the 5,000-bootstrap CI from the September 2026 revision) and C 0.722 with within-cohort z-scoring (steps 18–19, so all signatures are scored the same way). Say which rule each number uses.

@@ -11,6 +11,14 @@ import pandas as pd
 from .paths import DATA, CACHE
 
 TPM_FILE = "cllmap_rnaseq_tpms_full.tsv.gz"
+
+
+def _cache(name):
+    """Cache path tagged with the TPM file's manifest SHA-256, so a changed input never reuses an old cache
+    (step 00 checks the file against the manifest)."""
+    from .inputs import manifest
+    tag = manifest().set_index("file").sha256[TPM_FILE][:12]
+    return CACHE / f"{name}_{tag}.pkl"
 # GENCODE v19 symbol in the TPM file -> current symbol used on the arrays.
 # Multicohort modelling (steps 11-14, Model 3) was run and locked with the single alias below; it is kept
 # frozen so that Model 3 regenerates exactly. Locked-model scoring (step 05) uses the complete list.
@@ -65,7 +73,7 @@ def log2tpm_multicohort(ids):
     """Expression for multicohort modelling: duplicate symbols -> mean TPM; genes with median TPM >= 1 across
     the cohort; log2(TPM + 1). Patients x genes. Cached to data/cache (not part of the repository)."""
     CACHE.mkdir(parents=True, exist_ok=True)
-    path = CACHE / "cllmap_log2tpm_multicohort.pkl"
+    path = _cache("cllmap_log2tpm_multicohort")
     if path.exists():
         out = pd.read_pickle(path)
         if set(ids) <= set(out.index):
@@ -98,7 +106,7 @@ def log2tpm_all_genes_sum(ids):
     """Every gene symbol, scored with the locked-model rule (sum of TPM over exact-symbol rows; aliases mapped
     to current symbols when the current symbol is absent), log2(TPM + 1). Patients x genes. Cached."""
     CACHE.mkdir(parents=True, exist_ok=True)
-    path = CACHE / "cllmap_log2tpm_sum_all.pkl"
+    path = _cache("cllmap_log2tpm_sum_all")
     if path.exists():
         out = pd.read_pickle(path)
         if set(ids) <= set(out.index):

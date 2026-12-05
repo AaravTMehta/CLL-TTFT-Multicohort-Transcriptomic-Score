@@ -18,7 +18,7 @@ verify:
 	$(PY) pipeline/00b_rebuild_microarray_inputs.py
 
 # Pre-registered analyses (OSF u5fsh, vepmd): locked Models 1-2
-core: verify
+core: verify  # needs results/11_multicohort_loco_composition_free (run `make optimize` first on a clean checkout)
 	$(PY) pipeline/01_reproduce_model1.py
 	$(PY) pipeline/02_develop_model2.py
 	$(PY) pipeline/03_random_signature_null.py
@@ -54,7 +54,8 @@ optimize: verify
 figures:
 	$(PY) pipeline/20_readme_figures.py
 
-all: core optimize figures
+# optimize runs first: step 06 (WP3) also scores Model 4's held-out CLL-map risks written by step 11
+all: optimize core figures
 
 test:
 	$(PY) -m pytest -q

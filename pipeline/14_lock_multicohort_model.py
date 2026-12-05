@@ -2,8 +2,9 @@
   --variant full              -> Model 3 (locked Dec 4, 2026; models/model3_locked)
   --variant composition_free  -> Model 4 (main model from Dec 4, 2026; models/model4_locked)
 
-Selection rule (same as the inner rule in step 11): highest mean plain-LOCO C across the four cohorts; any
-configuration within 0.005 of the best with fewer genes wins; remaining ties -> higher mean C.
+Selection rule (the inner rule of step 11 applied to all four cohorts): highest mean plain-LOCO C across the four
+cohorts; any configuration within 0.005 of the best with fewer genes wins; remaining ties -> higher mean C (step 11's
+inner rule breaks remaining ties by list order instead; this cannot change the chosen Model 3 or Model 4).
 Final fit: all four cohorts pooled (535 patients, 280 events), genes z-scored within cohort, strata = cohort.
 Every configuration is linear in the z-scored genes, so the lock is a gene -> weight table.
 

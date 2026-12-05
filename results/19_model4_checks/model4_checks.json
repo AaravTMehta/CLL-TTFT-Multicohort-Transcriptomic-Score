@@ -679,5 +679,165 @@
       ]
     },
     "weight_share_top100": 0.271178768577186
+  },
+  "E_locked_specification": {
+    "config": "uni_1000_p1",
+    "per_cohort": {
+      "GSE39671": {
+        "C": 0.6422185430463576,
+        "ci": [
+          0.5736056448794866,
+          0.7061925574539075
+        ],
+        "C_nested_procedure": 0.6422185430463576,
+        "config_chosen_by_nested_procedure": "uni_1000_p1",
+        "spearman_with_procedure_score": 1.0
+      },
+      "GSE22762": {
+        "C": 0.8020901371652515,
+        "ci": [
+          0.7476005080096906,
+          0.8581947709676231
+        ],
+        "C_nested_procedure": 0.768125408229915,
+        "config_chosen_by_nested_procedure": "all_2000_p10",
+        "spearman_with_procedure_score": 0.8941474936575978
+      },
+      "CLLMAP_ICGC": {
+        "C": 0.7264431941752163,
+        "ci": [
+          0.6846462020791202,
+          0.7666876164232058
+        ],
+        "C_nested_procedure": 0.7134414448489433,
+        "config_chosen_by_nested_procedure": "pca_10_p0.1",
+        "spearman_with_procedure_score": 0.8468541120505563
+      },
+      "CLLMAP_DFCI": {
+        "C": 0.7902787219578518,
+        "ci": [
+          0.7151770953147812,
+          0.8526299185063553
+        ],
+        "C_nested_procedure": 0.7919782460910945,
+        "config_chosen_by_nested_procedure": "all_2000_p10",
+        "spearman_with_procedure_score": 0.9512737961926092
+      }
+    },
+    "mean_C": 0.7402576490861692,
+    "mean_C_nested_procedure": 0.7289409105540776,
+    "cllmap_locked_spec": {
+      "HR_adj": [
+        1.728889308749279,
+        1.4150021598575686,
+        2.112405427146791
+      ],
+      "p_adj": 8.514345298623349e-08,
+      "n": 333,
+      "C_within_mutated_stratified": 0.6688506688506689,
+      "n_mutated": 217,
+      "C_within_unmutated_stratified": 0.6056921801602653,
+      "n_unmutated": 116,
+      "LR_panel_given_score": {
+        "chi2": 54.05907691024754,
+        "df": 15,
+        "p": 2.567749606687095e-06,
+        "n": 333
+      },
+      "LR_score_given_panel": {
+        "chi2": 23.513664061594,
+        "df": 1,
+        "p": 1.2402977165236607e-06
+      }
+    },
+    "cllmap_nested_procedure": {
+      "HR_adj": [
+        1.7320740360327465,
+        1.3861590347895734,
+        2.164311879808363
+      ],
+      "p_adj": 1.346829306114837e-06,
+      "n": 333,
+      "C_within_mutated_stratified": 0.6668031668031668,
+      "n_mutated": 217,
+      "C_within_unmutated_stratified": 0.5418623929262227,
+      "n_unmutated": 116,
+      "LR_panel_given_score": {
+        "chi2": 55.58053692130011,
+        "df": 15,
+        "p": 1.4261541643684114e-06,
+        "n": 333
+      },
+      "LR_score_given_panel": {
+        "chi2": 21.805975526144266,
+        "df": 1,
+        "p": 3.0165917740748744e-06
+      }
+    },
+    "paired_vs_model1": {
+      "GSE22762": {
+        "diff": 0.08033964728935339,
+        "ci": [
+          -0.0027781825100793435,
+          0.17841879569132021
+        ]
+      },
+      "CLLMAP_ICGC": {
+        "diff": 0.12410760720533309,
+        "ci": [
+          0.07431280756576067,
+          0.17916923490576578
+        ]
+      },
+      "CLLMAP_DFCI": {
+        "diff": 0.10197144799456148,
+        "ci": [
+          0.022706107721948306,
+          0.18173535165781846
+        ]
+      },
+      "pooled_stratified": {
+        "diff": 0.1189509834530128,
+        "ci": [
+          0.07695038606253554,
+          0.1662587659772385
+        ]
+      }
+    }
+  },
+  "F_random_gene_null": {
+    "n_draws": 1000,
+    "genes_per_set": 1000,
+    "pool": 10290,
+    "per_cohort": {
+      "GSE39671": {
+        "C_locked_spec": 0.6422185430463576,
+        "null_mean": 0.6247142384105959,
+        "null_p95": 0.6458692052980133,
+        "percentile": 90.60000000000001,
+        "empirical_p": 0.09490509490509491
+      },
+      "GSE22762": {
+        "C_locked_spec": 0.8020901371652515,
+        "null_mean": 0.7429020248203788,
+        "null_p95": 0.78314826910516,
+        "percentile": 99.2,
+        "empirical_p": 0.008991008991008992
+      },
+      "CLLMAP_ICGC": {
+        "C_locked_spec": 0.7264431941752163,
+        "null_mean": 0.7296840338518273,
+        "null_p95": 0.7507020944636187,
+        "percentile": 38.6,
+        "empirical_p": 0.6143856143856143
+      },
+      "CLLMAP_DFCI": {
+        "C_locked_spec": 0.7902787219578518,
+        "null_mean": 0.7735278721957852,
+        "null_p95": 0.7964140040788579,
+        "percentile": 86.4,
+        "empirical_p": 0.13686313686313686
+      }
+    }
   }
 }

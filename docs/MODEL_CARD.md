@@ -16,9 +16,11 @@ Format follows Mitchell et al., "Model Cards for Model Reporting" (FAT* 2019), a
 GSE39671 (130 patients, 67 events; blood samples with >90% CLL cells; U133 Plus 2), GSE22762 GPL570 subset (70 / 35; PBMC), CLL-map ICGC (240 / 131; RNA-seq) and CLL-map DFCI (95 / 47; RNA-seq). Endpoint: time from sample to first treatment. All untreated at sampling. 10,290 genes after removing 378 composition-linked genes.
 
 ## Evaluation (patients scored by models that never saw their outcomes)
-- **Nested leave-one-cohort-out C:** 0.768 (GSE22762), 0.713 (ICGC), 0.792 (DFCI), 0.642 (GSE39671).
-- **CLL-map:** HR 1.73 per SD (1.39–2.16) adjusted for IGHV, TP53, ATM, trisomy 12, del13q, NOTCH1, SF3B1, age and sex; 1.61 (1.27–2.04) when cell-composition scores are added as well. td-AUC 0.81 (2 y), 0.84 (5 y).
-- **Added value (bootstrap 95% CI):** +0.049 C over IGHV + genomics (+0.022 to +0.081).
+- **Held-out C, Model 4 procedure** (nested leave-one-cohort-out; configuration chosen without the held-out cohort, so not always Model 4's own): 0.768 (GSE22762), 0.713 (ICGC), 0.792 (DFCI), 0.642 (GSE39671).
+- **Held-out C, locked specification** (Model 4's configuration refit without each cohort; slightly optimistic because the configuration was chosen with all four): 0.802, 0.726, 0.790, 0.642.
+- **Random-gene null** (step 19): random 1,000-gene sets fitted the same way reach mean C 0.743 / 0.730 / 0.774 / 0.625; the locked specification sits at the 99th / 39th / 86th / 91st percentile. The signal is a broad expression program, not a specific gene list.
+- **CLL-map (held-out procedure scores):** HR 1.73 per SD (1.39–2.16) adjusted for IGHV, TP53, ATM, trisomy 12, del13q, NOTCH1, SF3B1, age and sex; 1.61 (1.27–2.04) when cell-composition scores are added as well. td-AUC 0.81 (2 y), 0.84 (5 y).
+- **Added value (bootstrap 95% CI):** a 200-gene composition-free expression score fitted by cross-validation inside CLL-map adds +0.049 C over IGHV + 11 genomic lesions/mutations + age + sex (+0.022 to +0.081). In a Cox model the score and the genomic panel each add to the other (likelihood-ratio p ≈ 1 × 10⁻⁶ and 3 × 10⁻⁶).
 - **Subgroups:** mutated IGHV C 0.674 (n 217); unmutated IGHV C 0.551 (n 116).
 - **IGHV:** largely tracks IGHV status (AUC 0.92–0.95 in three independent GEO cohorts), yet adds beyond IGHV in CLL-map (HR 1.84 per SD).
 - **Fully untouched test** (31 GSE22762 U133A/B patients, 21 events, same study as GSE22762): C 0.645 (0.488–0.802). Not better than Model 1 (0.686); too small to be conclusive.
@@ -28,7 +30,9 @@ GSE39671 (130 patients, 67 events; blood samples with >90% CLL cells; U133 Plus 
 ## Known limitations and risks
 - Developed after the outcomes of all cohorts were known (post hoc), and chosen as the main model after the composition analysis. Needs an untouched external cohort.
 - Needs a batch of samples for within-cohort standardisation, and is sensitive to case mix in that batch.
-- Composition-linked genes were removed by a correlation threshold (|r| ≥ 0.4); weaker composition effects may remain.
+- Composition-linked genes were removed by a correlation threshold (|r| ≥ 0.4); weaker composition effects may remain (results are stable at 0.3 and 0.5).
+- Random gene sets come close to the model, so individual gene weights should not be interpreted biologically.
+- Confidence intervals leave out model-selection and fitting uncertainty.
 - Much of the score is an IGHV-linked expression program (41 of the top 50 genes differ by IGHV status).
 - 1,000 genes: a research model, not a compact clinical assay.
 - Cohorts differ in time origin, centre, treatment era and follow-up. Absolute-risk calibration is not established.
