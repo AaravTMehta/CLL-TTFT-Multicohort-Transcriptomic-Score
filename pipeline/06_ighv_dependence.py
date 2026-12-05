@@ -6,7 +6,7 @@ WP3a association: AUC of the locked score for unmutated vs mutated IGHV (bootstr
   GSE28654 (U133 Plus 2; 89 patients with unambiguous labels, "MT or UM" excluded) and CLL-map eligible patients
   with IGHV (n 333; cohort-stratified scores). Registered interpretation: AUC < 0.70 weak; 0.70-0.85 partial
   overlap; >= 0.85 the score largely tracks IGHV.
-  Not run here (inputs not yet available): GSE51529 (needs GPL6244 annotation), GSE9992 (series matrix).
+  plus GSE51529 (HuGene 1.0 ST; CLL samples only) and GSE9992 (U133A; first array per patient), as registered.
 WP3b added value: CLL-map (ICGC + DFCI), Cox(TTFT ~ IGHV) vs Cox(TTFT ~ IGHV + score), stratified by cohort;
   likelihood-ratio test; change in cohort-stratified C with bootstrap 95% CI (2,000 resamples within cohort).
   Secondary: the same with age added to both models.
@@ -30,7 +30,8 @@ from cllttft.models import model1, model2, model4, score
 from cllttft.metrics import pair_counts
 
 warnings.filterwarnings("ignore")
-require("GSE28654_series_matrix.txt.gz", "GPL570.annot.gz", "participants.kpqxtc.tsv", "treatments.byli0k.tsv",
+require("GSE28654_series_matrix.txt.gz", "GPL570.annot.gz", "GSE51529-GPL6244_series_matrix.txt.gz", "GPL6244.annot.gz",
+        "GSE9992_series_matrix.txt.gz", "GPL96.annot.gz", "participants.kpqxtc.tsv", "treatments.byli0k.tsv",
         "icomut_data.20220413.tsv", "cllmap_rnaseq_tpms_full.tsv.gz")
 SEED, B = 20261202, 2000
 MODELS = {"model1": model1(), "model2": model2(), "model4_main_posthoc": model4()}  # model4: held-out scores in CLL-map
@@ -52,16 +53,29 @@ def verdict(a):
 
 
 out = {"WP3a": {}, "WP3b": {}, "WP3c": {}}
-# ---- WP3a: GSE28654
-Xg, S = gene_matrix("GSE28654_series_matrix.txt.gz", "GPL570.annot.gz")
-lab = S["igvh mutation status"].map({"IgVHUM": 1, "IgVHMT": 0})
-keep = lab.dropna().index
-out["WP3a"]["GSE28654"] = {"n": int(len(keep)), "unmutated": int(lab.loc[keep].sum()), "excluded_ambiguous": int(lab.isna().sum())}
-for name, m in MODELS.items():
-    s, n = score(Xg.loc[keep], m, mode="within")
-    r = auc_ci(lab.loc[keep].values, s.values) | {"genes_measured": n}
-    r["verdict"] = verdict(r["auc"]); out["WP3a"]["GSE28654"][name] = r
-    print(f"WP3a GSE28654 {name:20s} AUC {r['auc']:.3f} ({r['ci'][0]:.3f}-{r['ci'][1]:.3f}) {r['verdict']}")
+# ---- WP3a: GEO cohorts with IGHV labels (purified CLL cells; no time to treatment)
+def geo_labels():
+    Xg, S = gene_matrix("GSE28654_series_matrix.txt.gz", "GPL570.annot.gz")
+    yield "GSE28654", Xg, S["igvh mutation status"].map({"IgVHUM": 1, "IgVHMT": 0}), None
+    Xg, S = gene_matrix("GSE51529-GPL6244_series_matrix.txt.gz", "GPL6244.annot.gz")
+    cll = S.source_name_ch1.str.startswith("Human chronic lymphocytic leukemia")
+    lab = S["igvh mutational status (fais et al. j clin invest, 1998)"].map({"unmut": 1, "mut": 0}).where(cll)
+    yield "GSE51529", Xg, lab, "CLL samples only (tonsil B-cell controls excluded); 'nd'/NA excluded"
+    Xg, S = gene_matrix("GSE9992_series_matrix.txt.gz", "GPL96.annot.gz")
+    pid, rep = S.title.str.split("_").str[0], S.title.str.split("_").str[-1]
+    first = ~pid.duplicated(keep="first")
+    lab = S["sex"].str.extract(r"VH status: (\w+)")[0].map({"unmut": 1, "mut": 0}).where(first)
+    yield "GSE9992", Xg, lab, "first array per patient; possible patient overlap with GSE51529 (same group) not checkable"
+
+
+for coh, Xg, lab, note in geo_labels():
+    keep = lab.dropna().index
+    out["WP3a"][coh] = {"n": int(len(keep)), "unmutated": int(lab.loc[keep].sum()), "excluded": int(lab.isna().sum()), "note": note}
+    for name, m in MODELS.items():
+        s_, n = score(Xg.loc[keep], m, mode="within")
+        r = auc_ci(lab.loc[keep].values, s_.values) | {"genes_measured": n}
+        r["verdict"] = verdict(r["auc"]); out["WP3a"][coh][name] = r
+        print(f"WP3a {coh:9s} {name:20s} AUC {r['auc']:.3f} ({r['ci'][0]:.3f}-{r['ci'][1]:.3f}) genes {n} {r['verdict']}")
 
 # ---- CLL-map scores (within-cohort z)
 c = cllmap.cohort()

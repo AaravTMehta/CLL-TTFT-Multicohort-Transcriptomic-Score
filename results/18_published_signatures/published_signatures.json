@@ -33,6 +33,19 @@
       ],
       "weighting": "gene list only; weights REFIT on GSE39671 (ridge Cox, penalizer 1). SEPT10P1 -> SEPT10 on all platforms; CCL3 not on the arrays (dropped). A reconstruction, not the CLL15 assay",
       "refit_on": "GSE39671"
+    },
+    "Mosquera_290_geneset": {
+      "reference": "Mosquera Orgueira A et al. Front Oncol 2019;9:79 (doi 10.3389/fonc.2019.00079), Supplementary Table 2",
+      "training_data": "ICGC CLL RNA-seq (purified cells, ~196 patients), endpoint time to treatment",
+      "not_independent_in": [
+        "CLLMAP_ICGC",
+        "GSE39671"
+      ],
+      "weighting": "290 Ensembl IDs used for clustering (no weights or directions published); mapped to symbols via the CLL-map GENCODE annotation and REFIT on GSE39671 (ridge Cox, penalizer 1): a reconstruction",
+      "refit_on": "GSE39671",
+      "genes_from_file": "Mosquera2019_Table_2.xlsx",
+      "n_ensembl_ids": 290,
+      "n_symbols_mapped": 290
     }
   },
   "weights_used": {
@@ -86,6 +99,246 @@
       "IL4R": -0.008339520353615425,
       "FGL2": -0.06996002713072379,
       "PPBP": -0.1715601747351466
+    },
+    "Mosquera_290_geneset": {
+      "ABCA6": 0.003337427543056448,
+      "ABCA9": 0.015175188372471143,
+      "ABLIM1": -0.041968459319880046,
+      "AGPAT2": -0.018453155241069382,
+      "AHDC1": -0.02741356325701809,
+      "ANTXR2": 0.015595799727249426,
+      "AP2A1": -0.008443663677443964,
+      "APBB2": -0.0007738746685741313,
+      "ARF5": 0.004578919378541071,
+      "ARHGAP44": 0.04793910620991668,
+      "ARL6IP6": 0.03745137939463504,
+      "ASB6": 0.06489805770114535,
+      "ASPSCR1": -0.042437961677103675,
+      "AURKAIP1": 0.02352008451129151,
+      "AVEN": 0.01311122644029462,
+      "BCL7A": -0.0016443606240863513,
+      "BMP2K": -0.021100248674963643,
+      "BRD1": -0.004863477813202872,
+      "BRPF3": -0.02410571640670072,
+      "C19orf52": -0.018307898651695242,
+      "C1orf122": 0.017151056444894064,
+      "C1orf228": 0.0002827353676159124,
+      "C9orf142": -0.01353179237165596,
+      "CALU": 0.01712483994506934,
+      "CAMKK2": 0.054748663174004196,
+      "CASC4": -0.040408327232716056,
+      "CCDC124": 0.03932617825635173,
+      "CCDC167": -0.0010453451020387109,
+      "CCDC85B": 0.025970146370998596,
+      "CD22": -0.009223927999445615,
+      "CDK5RAP3": -0.015509810032554252,
+      "CEP70": -0.018264638696484026,
+      "CHMP5": 0.046551687519025546,
+      "CHST11": -0.022554851710022267,
+      "CHST2": 0.013645817961501956,
+      "CLEC2B": -0.03152171141372853,
+      "CMTM3": 0.03238032921600496,
+      "COMTD1": -0.03988261604293193,
+      "COPE": 0.019506869872793122,
+      "COX5A": -0.0026990012929508883,
+      "COX5B": 0.011598639362287238,
+      "CPSF4": 0.016142607086701052,
+      "CREB3L2": 0.030535479522748623,
+      "CRIP1": -0.032793134774539566,
+      "CRIP3": -0.05770860820453003,
+      "CRY1": 0.029887863510953447,
+      "CSNK1G2": -0.0007948718355164853,
+      "CTC1": 0.0068009254526792354,
+      "CTSD": -0.07765813518668356,
+      "CYP2U1": -0.00988865335382624,
+      "DAPK3": 0.04140787564969059,
+      "DCAF4": 0.01945829546904036,
+      "DDHD2": -0.03021362687720085,
+      "DNAAF2": 0.007769193442780036,
+      "DNM2": 0.024782427429373515,
+      "DOHH": 0.0005245174937106817,
+      "DPYSL2": 0.011534541160735932,
+      "E4F1": -0.041658145921457876,
+      "ECI1": 0.02262867631788726,
+      "EGLN2": 0.05028163716897075,
+      "ERF": -0.030210638584917942,
+      "FAM122A": -0.011292445986709714,
+      "FAM126A": -3.8436377460986725e-05,
+      "FAM174A": -0.0020519492419141853,
+      "FASN": -0.005260229791456883,
+      "FBXL14": 0.03073301838016817,
+      "FBXO46": -0.025557735926674378,
+      "FBXW11": 0.024038121951826544,
+      "FCGBP": 0.034561729342614964,
+      "FCRL2": -0.0021346283670901516,
+      "FER1L4": -0.020632235896376222,
+      "FKBP5": 0.0031143711549324674,
+      "GAB1": 0.016044272353403947,
+      "GALNT2": 0.03386853309377729,
+      "GLCCI1": 0.01006754727182267,
+      "GMDS": 0.045240713334642184,
+      "GMIP": 0.002420264344540937,
+      "GNG2": 0.028811556120599064,
+      "GOLPH3": -0.02606420985157333,
+      "GPN3": 0.018110186243205956,
+      "GPX1": -0.062441410560401776,
+      "GRN": -0.0031333184936350005,
+      "GSTP1": 0.03819018388989193,
+      "HGS": -0.004084940008191754,
+      "HOMER2": 0.023357552462384808,
+      "IFT172": -0.02287356554857294,
+      "IFT88": -0.005106932060560213,
+      "IGSF3": 0.026479360751319368,
+      "IRF2BPL": -0.02375852784231081,
+      "JOSD2": -0.045129348301110726,
+      "KHDRBS2": 0.07208422193374922,
+      "LDOC1": 0.013014166853909766,
+      "LETM1": 0.0046894449596048635,
+      "LMAN2": -0.0013081482864082117,
+      "LPL": 0.010611314712725983,
+      "LRCH1": 0.03021127766364701,
+      "LRCH4": 0.01332875863996393,
+      "LRP5L": -0.018072080474500783,
+      "LSM1": -0.005904547815600874,
+      "LTK": 0.0078057402027134955,
+      "MAN2A1": 0.018102766679803622,
+      "MAP1S": -0.023640166617969853,
+      "MAP7D1": -0.042176199665521746,
+      "MAPK13": -0.03063188096616524,
+      "MAST2": -0.004442105341781197,
+      "MDS2": -0.009777674218918253,
+      "ME2": 0.007529566402130242,
+      "MED22": 0.029430245292118302,
+      "METAP1D": 0.07415447766591161,
+      "MID1IP1": 0.02944844894303492,
+      "MIIP": 0.03786731443502898,
+      "MMP14": 0.011517378723565903,
+      "MORC3": 0.0024633024634130364,
+      "MPC1": 0.021489508633678246,
+      "MPG": 0.025850186622909572,
+      "MPHOSPH8": 0.005101306641795896,
+      "MRPL10": -0.02346658282970992,
+      "MRPL15": -0.0005725369905392538,
+      "MSI2": 0.018405927089654387,
+      "MTCH2": -0.012863112744937354,
+      "MTO1": -0.029169704783488345,
+      "MVD": -0.05126282314947117,
+      "NACC1": 0.0015450307271559476,
+      "NDUFAB1": 0.02225120827788595,
+      "NOC4L": -0.001666721752925692,
+      "NPLOC4": -0.009358230797061624,
+      "NUDCD3": 0.025938431376284977,
+      "NUDT3": -0.01869619860443721,
+      "ODF3B": 0.042504421662581796,
+      "ORAI2": 0.012326287057657457,
+      "OSBPL5": -0.02561434898851796,
+      "P2RX1": -0.045214937675604444,
+      "PAIP2": -0.011609657388099404,
+      "PARD6A": -0.0035451745211530334,
+      "PBX3": 0.0920739619902683,
+      "PBXIP1": -0.01267992436491023,
+      "PCBP1": 0.02038371400001458,
+      "PDCL": -0.018204120166730658,
+      "PEBP1": 0.05326407573243904,
+      "PGP": 0.03279192555560657,
+      "PHEX": 0.03724899551126615,
+      "PHTF1": 0.033103252903757825,
+      "PMS2P2": 0.05205494118033564,
+      "PMS2P4": -0.04245695363376292,
+      "PNMA2": -0.03712333128368609,
+      "POP7": 0.021508472243349733,
+      "PPP1R8": 0.00037312053475730447,
+      "PRMT6": -0.05470479293698496,
+      "PRRC1": 0.0020037658775009983,
+      "PYHIN1": 0.017505124903335587,
+      "RABAC1": -0.008847345222545449,
+      "RABGAP1L": -0.021681139353405172,
+      "RAD17": 0.034620415734125755,
+      "RANBP10": 0.04134430688346133,
+      "RASSF3": 0.012089037946115577,
+      "RAVER1": 0.013814449225024759,
+      "RBM42": 0.001264103618042886,
+      "RBPMS": 0.005818616389091993,
+      "REV3L": 0.006982288046585466,
+      "RFX1": -0.03744992521286757,
+      "RHBDD1": -0.03211389747153648,
+      "RIMKLB": 0.055406059639795745,
+      "RNF13": -0.0005337525878562198,
+      "RNF130": -0.0013190117972740284,
+      "ROGDI": -0.007581101719488117,
+      "ROR1": 0.021249216068846558,
+      "RPL30": -0.017922330267176947,
+      "RTN4": -0.008281992942801802,
+      "SBNO2": -0.01829626408921513,
+      "SEC24A": 0.03264109623074231,
+      "SEC24D": 0.05259667953527825,
+      "SEMA4D": -0.0797461740261807,
+      "SEMA4F": 0.0030617741513606534,
+      "SERPINF2": -0.02034476227167759,
+      "SETD4": 0.0033773523850817175,
+      "SF3B4": 0.008211127446203673,
+      "SFT2D1": 0.01985265591961912,
+      "SIDT1": 0.04427406339741899,
+      "SLAMF1": -0.0015551673897819347,
+      "SLC23A1": 0.014196768764205841,
+      "SLC25A1": 0.04469581373635639,
+      "SLC2A6": -0.006797167961908313,
+      "SLC2A8": -0.047897264560985024,
+      "SMIM15": -0.01303054922458932,
+      "SNAP47": 0.012893603029433568,
+      "SNX18": 0.013171828515118436,
+      "SPAG1": 0.013784522436594516,
+      "SPPL2A": 0.027155843676284038,
+      "SRF": -0.02706119118858064,
+      "SSSCA1": 0.01988158707468039,
+      "ST3GAL1": -0.02778354318245639,
+      "ST6GALNAC4": 0.0018304487268236056,
+      "STT3B": 0.0028004763983902896,
+      "STX11": -0.04855655167347603,
+      "SURF4": -0.011201486675346114,
+      "TBC1D2B": 0.06348369838322618,
+      "TBL3": 0.0021485846663290343,
+      "TCF7": 0.0006001767820021736,
+      "TGFBR3": -0.0022896287849777327,
+      "TLE1": 0.04251704575647839,
+      "TLK1": 0.03560037060830802,
+      "TLR7": -0.005352773304362038,
+      "TMEM11": -0.014887447301802312,
+      "TMEM115": -0.022591572100809313,
+      "TMUB1": 0.01331328376476753,
+      "TNFRSF10D": -0.00851566820558737,
+      "TNK1": 0.04178928345729985,
+      "TRPV2": 0.057590416956955444,
+      "TSPO": -0.006554557988044823,
+      "TTL": -0.009493319350513238,
+      "TULP4": -0.014169086215399562,
+      "TWSG1": -0.015895606926497986,
+      "UBE2E3": 0.059116584065276326,
+      "UBE2J2": -0.015317585944694349,
+      "USP28": -0.016253358767778035,
+      "USP3": -0.004426810656139703,
+      "VAMP5": 0.009627955677704893,
+      "VPS37A": 0.019852871674368663,
+      "VPS51": 0.0037982175259615395,
+      "VSIG10": 0.0309526216315062,
+      "WDR24": -0.03849998772636406,
+      "WDR59": 0.02866236789016329,
+      "WHSC1L1": -0.020053975028205842,
+      "YIF1A": -0.00789707028156743,
+      "YPEL1": -0.005515046125990164,
+      "YWHAQ": 0.012570787811675034,
+      "ZAP70": -0.027882205848767303,
+      "ZBTB2": 0.009339396919380044,
+      "ZBTB34": -0.006952841291191196,
+      "ZC3H3": -0.02918772135338711,
+      "ZDHHC12": 0.01765688974835219,
+      "ZFAND3": -0.004048256503263689,
+      "ZNF236": 0.023555642082615305,
+      "ZNF282": 0.03870160692554232,
+      "ZNF408": 0.03526989651101723,
+      "ZNF428": -0.010903776856816413,
+      "ZNF579": 0.013637035310234547,
+      "ZNF787": 0.0021817288084395032
     },
     "Model1_locked": {
       "SGCE": 0.0926911976140195,
@@ -186,6 +439,20 @@
         "strict_top_variance_reference": null,
         "spearman_with_model4": 0.691734149039315
       },
+      "Mosquera_290_geneset": {
+        "C": 0.8362582781456953,
+        "ci": [
+          0.7968679279818957,
+          0.8714377735584615
+        ],
+        "genes_measured": 238,
+        "genes_total": 238,
+        "independent": false,
+        "random_reference_mean": 0.5801870860927152,
+        "percentile_vs_random": 100.0,
+        "strict_top_variance_reference": null,
+        "spearman_with_model4": 0.6400333201327343
+      },
       "Model1_locked": {
         "C": 0.7362582781456953,
         "ci": [
@@ -195,7 +462,7 @@
         "genes_measured": 30,
         "genes_total": 30,
         "independent": false,
-        "random_reference_mean": 0.5451948675496688,
+        "random_reference_mean": 0.5486389072847683,
         "percentile_vs_random": 100.0,
         "strict_top_variance_reference": null,
         "spearman_with_model4": 0.6785535785003208
@@ -219,11 +486,11 @@
         "genes_measured": 8,
         "genes_total": 8,
         "independent": false,
-        "random_reference_mean": 0.5472586544741999,
-        "percentile_vs_random": 99.9,
+        "random_reference_mean": 0.5524604833442195,
+        "percentile_vs_random": 100.0,
         "strict_top_variance_reference": {
-          "mean": 0.6799555845852385,
-          "percentile": 96.0
+          "mean": 0.6799751796211626,
+          "percentile": 97.2
         },
         "spearman_with_model4": 0.6778584550782958
       },
@@ -236,11 +503,11 @@
         "genes_measured": 20,
         "genes_total": 20,
         "independent": false,
-        "random_reference_mean": 0.57029653821032,
-        "percentile_vs_random": 100.0,
+        "random_reference_mean": 0.5743990855649902,
+        "percentile_vs_random": 99.7,
         "strict_top_variance_reference": {
-          "mean": 0.7147354670150229,
-          "percentile": 74.4
+          "mean": 0.7168556499020249,
+          "percentile": 73.6
         },
         "spearman_with_model4": 0.4324206106202432
       },
@@ -253,11 +520,11 @@
         "genes_measured": 1,
         "genes_total": 1,
         "independent": true,
-        "random_reference_mean": 0.5182570215545395,
-        "percentile_vs_random": 84.6,
+        "random_reference_mean": 0.521828543435663,
+        "percentile_vs_random": 83.2,
         "strict_top_variance_reference": {
-          "mean": 0.5678706727629,
-          "percentile": 58.8
+          "mean": 0.5726799477465708,
+          "percentile": 57.599999999999994
         },
         "spearman_with_model4": 0.13747911259492607
       },
@@ -270,13 +537,30 @@
         "genes_measured": 14,
         "genes_total": 14,
         "independent": true,
-        "random_reference_mean": 0.5627021554539517,
+        "random_reference_mean": 0.5641495754408884,
         "percentile_vs_random": 100.0,
         "strict_top_variance_reference": {
-          "mean": 0.7049758327890268,
+          "mean": 0.6978628347485303,
           "percentile": 99.8
         },
         "spearman_with_model4": 0.5997550520514391
+      },
+      "Mosquera_290_geneset": {
+        "C": 0.7694317439581972,
+        "ci": [
+          0.689110823935283,
+          0.8414018918397176
+        ],
+        "genes_measured": 237,
+        "genes_total": 238,
+        "independent": true,
+        "random_reference_mean": 0.6112109732201175,
+        "percentile_vs_random": 100.0,
+        "strict_top_variance_reference": {
+          "mean": 0.7260979751796213,
+          "percentile": 99.0
+        },
+        "spearman_with_model4": 0.6354124748490946
       },
       "Model1_locked": {
         "C": 0.7217504898758981,
@@ -287,11 +571,11 @@
         "genes_measured": 30,
         "genes_total": 30,
         "independent": true,
-        "random_reference_mean": 0.579745917700849,
-        "percentile_vs_random": 99.3,
+        "random_reference_mean": 0.5835231874591771,
+        "percentile_vs_random": 99.5,
         "strict_top_variance_reference": {
-          "mean": 0.7235009797517962,
-          "percentile": 45.800000000000004
+          "mean": 0.7248099281515349,
+          "percentile": 45.6
         },
         "spearman_with_model4": 0.6012947248709648
       }
@@ -314,11 +598,11 @@
         "genes_measured": 8,
         "genes_total": 8,
         "independent": true,
-        "random_reference_mean": 0.5087000141837266,
+        "random_reference_mean": 0.5055106614344476,
         "percentile_vs_random": 100.0,
         "strict_top_variance_reference": {
-          "mean": 0.5342938395347738,
-          "percentile": 98.2
+          "mean": 0.5367185475864026,
+          "percentile": 99.2
         },
         "spearman_with_model4": 0.6720264240698622
       },
@@ -331,11 +615,11 @@
         "genes_measured": 19,
         "genes_total": 20,
         "independent": true,
-        "random_reference_mean": 0.5107952815469717,
-        "percentile_vs_random": 25.1,
+        "random_reference_mean": 0.5102684979433596,
+        "percentile_vs_random": 24.4,
         "strict_top_variance_reference": {
-          "mean": 0.5514144484894332,
-          "percentile": 5.800000000000001
+          "mean": 0.5511625927852112,
+          "percentile": 5.2
         },
         "spearman_with_model4": 0.16164169516831886
       },
@@ -348,11 +632,11 @@
         "genes_measured": 1,
         "genes_total": 1,
         "independent": false,
-        "random_reference_mean": 0.5017833199375916,
-        "percentile_vs_random": 85.3,
+        "random_reference_mean": 0.49976899437378847,
+        "percentile_vs_random": 86.2,
         "strict_top_variance_reference": {
-          "mean": 0.5182611696846484,
-          "percentile": 69.8
+          "mean": 0.510804264573779,
+          "percentile": 74.8
         },
         "spearman_with_model4": 0.3645870588031041
       },
@@ -365,13 +649,30 @@
         "genes_measured": 14,
         "genes_total": 14,
         "independent": true,
-        "random_reference_mean": 0.509363765306605,
+        "random_reference_mean": 0.508932343624415,
         "percentile_vs_random": 100.0,
         "strict_top_variance_reference": {
-          "mean": 0.5480473263675476,
+          "mean": 0.548346177485698,
           "percentile": 100.0
         },
         "spearman_with_model4": 0.6110496710012326
+      },
+      "Mosquera_290_geneset": {
+        "C": 0.6411989976833247,
+        "ci": [
+          0.5862415222918462,
+          0.6945901896950463
+        ],
+        "genes_measured": 238,
+        "genes_total": 238,
+        "independent": false,
+        "random_reference_mean": 0.5165761429719634,
+        "percentile_vs_random": 100.0,
+        "strict_top_variance_reference": {
+          "mean": 0.5798159897877169,
+          "percentile": 99.8
+        },
+        "spearman_with_model4": 0.5218476015208596
       },
       "Model1_locked": {
         "C": 0.6023355869698832,
@@ -382,11 +683,11 @@
         "genes_measured": 29,
         "genes_total": 30,
         "independent": true,
-        "random_reference_mean": 0.5127555198335776,
-        "percentile_vs_random": 94.89999999999999,
+        "random_reference_mean": 0.5125583187556144,
+        "percentile_vs_random": 95.8,
         "strict_top_variance_reference": {
-          "mean": 0.5607563708571698,
-          "percentile": 81.2
+          "mean": 0.5605607299891258,
+          "percentile": 84.39999999999999
         },
         "spearman_with_model4": 0.4190038021493428
       }
@@ -409,11 +710,11 @@
         "genes_measured": 8,
         "genes_total": 8,
         "independent": true,
-        "random_reference_mean": 0.5297845003399049,
+        "random_reference_mean": 0.5268354860639021,
         "percentile_vs_random": 100.0,
         "strict_top_variance_reference": {
-          "mean": 0.6107158395649218,
-          "percentile": 99.6
+          "mean": 0.6108361658735553,
+          "percentile": 100.0
         },
         "spearman_with_model4": 0.741867301231803
       },
@@ -426,11 +727,11 @@
         "genes_measured": 19,
         "genes_total": 20,
         "independent": true,
-        "random_reference_mean": 0.5370428280081577,
-        "percentile_vs_random": 86.0,
+        "random_reference_mean": 0.5385492861998641,
+        "percentile_vs_random": 84.3,
         "strict_top_variance_reference": {
-          "mean": 0.6331855880353501,
-          "percentile": 16.8
+          "mean": 0.634318150917743,
+          "percentile": 17.2
         },
         "spearman_with_model4": 0.36546752519596865
       },
@@ -443,11 +744,11 @@
         "genes_measured": 1,
         "genes_total": 1,
         "independent": true,
-        "random_reference_mean": 0.5125798776342624,
-        "percentile_vs_random": 98.5,
+        "random_reference_mean": 0.5074257307953772,
+        "percentile_vs_random": 99.1,
         "strict_top_variance_reference": {
-          "mean": 0.5375941536369817,
-          "percentile": 94.39999999999999
+          "mean": 0.5406917063222297,
+          "percentile": 95.19999999999999
         },
         "spearman_with_model4": 0.3979703247480403
       },
@@ -460,13 +761,30 @@
         "genes_measured": 14,
         "genes_total": 14,
         "independent": true,
-        "random_reference_mean": 0.5345122365737593,
-        "percentile_vs_random": 99.3,
+        "random_reference_mean": 0.5353137321549967,
+        "percentile_vs_random": 99.6,
         "strict_top_variance_reference": {
-          "mean": 0.6258524813052345,
-          "percentile": 92.80000000000001
+          "mean": 0.6298783140720597,
+          "percentile": 92.2
         },
         "spearman_with_model4": 0.4857642777155655
+      },
+      "Mosquera_290_geneset": {
+        "C": 0.659755268524813,
+        "ci": [
+          0.5735844577693789,
+          0.7486942758187125
+        ],
+        "genes_measured": 238,
+        "genes_total": 238,
+        "independent": true,
+        "random_reference_mean": 0.5880448674371177,
+        "percentile_vs_random": 98.1,
+        "strict_top_variance_reference": {
+          "mean": 0.6279102651257648,
+          "percentile": 97.0
+        },
+        "spearman_with_model4": 0.5942049272116462
       },
       "Model1_locked": {
         "C": 0.6883072739632903,
@@ -477,11 +795,11 @@
         "genes_measured": 29,
         "genes_total": 30,
         "independent": true,
-        "random_reference_mean": 0.5413497620666213,
+        "random_reference_mean": 0.5431764106050306,
         "percentile_vs_random": 99.8,
         "strict_top_variance_reference": {
-          "mean": 0.6422182188987084,
-          "percentile": 93.0
+          "mean": 0.6408817131203264,
+          "percentile": 93.60000000000001
         },
         "spearman_with_model4": 0.5497760358342665
       }
@@ -526,6 +844,16 @@
       ],
       "p": 4.648007097160069e-06,
       "C_within_M_CLL": 0.6594958535183513,
+      "independent_in_ICGC": true
+    },
+    "Mosquera_290_geneset": {
+      "HR_per_SD_adj_IGHV_genomics": 1.3224383260797157,
+      "ci": [
+        1.1159393769638164,
+        1.5671488634469302
+      ],
+      "p": 0.0012539708272961512,
+      "C_within_M_CLL": 0.6443057722308893,
       "independent_in_ICGC": true
     },
     "Model1_locked": {

@@ -1,8 +1,8 @@
 """Step 18 — Benchmark published CLL prognostic signatures against Model 4 on the same patients (post hoc).
 
 Signatures (config/published_signatures.json, sources verified Dec 4, 2026): Herold PS.8, Bou Samra 20-gene,
-CD6, the CLL15 gene set (weights refit on GSE39671 because the published coefficients are not accessible), and
-locked Model 1. None of them is refit on a test cohort. Each is scored as sum(weight x within-cohort z-score of
+CD6, the CLL15 gene set and the Mosquera 290-gene set (weights refit on GSE39671 because no published weights are
+available), and locked Model 1. None of them is refit on a test cohort. Each is scored as sum(weight x within-cohort z-score of
 the gene); unmeasured genes contribute 0. A cohort is reported as "independent" only if the signature did not
 use it for training or validation (per signature, see not_independent_in).
 
@@ -30,7 +30,7 @@ from cllttft.metrics import cindex, bootstrap_cindex
 from cllttft.cox import ridge_cox_strat, univariate_score
 
 warnings.filterwarnings("ignore")
-require("gse39671_X_gene_aligned.tsv.gz", "gse22762_X_gene_aligned.tsv.gz", "participants.kpqxtc.tsv",
+require("gse39671_X_gene_aligned.tsv.gz", "gse22762_X_gene_aligned.tsv.gz", "participants.kpqxtc.tsv", "Mosquera2019_Table_2.xlsx",
         "treatments.byli0k.tsv", "icomut_data.20220413.tsv", "cllmap_rnaseq_tpms_full.tsv.gz")
 SEED, NNULL = 20261204, 1000
 SIGS = {k: v for k, v in json.loads((CONFIG / "published_signatures.json").read_text()).items() if not k.startswith("_")}
@@ -56,6 +56,16 @@ def score(h, weights):
     x = X[h][0]; g = [k for k in weights if k in x.columns]
     return z(x[g]).values @ np.array([weights[k] for k in g]), len(g)
 
+
+# ---- Mosquera gene list: Ensembl IDs -> symbols via the CLL-map GENCODE annotation (Name/Description columns)
+for name, sg in SIGS.items():
+    if sg.get("genes_from_file"):
+        ens = pd.read_excel(cllmap.DATA / sg["genes_from_file"]).iloc[:, 0].astype(str).str.split(".").str[0]
+        ann = pd.read_csv(cllmap.DATA / cllmap.TPM_FILE, sep="\t", usecols=[0, 1])
+        ann["ens"] = ann.iloc[:, 0].str.split(".").str[0]
+        sym = ann.set_index("ens").iloc[:, 1].replace(cllmap.ALIASES_SCORING)
+        sg["genes"] = sorted({sym[e] for e in ens if e in sym.index})
+        sg["n_ensembl_ids"], sg["n_symbols_mapped"] = int(len(ens)), len(sg["genes"])
 
 # ---- signature weights
 W = {}

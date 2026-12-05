@@ -128,11 +128,12 @@ Step 18. Published signatures are scored without refitting on any test cohort. �
 | **Model 4 (held-out)** | 0.768 | **0.713** | **0.792** | **1.73** (p 1×10⁻⁶) | **0.674** |
 | Herold PS.8 (2011) | 0.773 † | 0.672 | 0.739 | 1.32 (p 0.008) | 0.607 |
 | CLL15 gene set (2022)* | 0.813 | 0.697 | 0.689 | 1.51 (p 5×10⁻⁶) | 0.659 |
+| Mosquera 290 genes (2019)* | 0.769 | 0.641 † | 0.660 | 1.32 (p 0.001) | 0.644 |
 | CD6 (2025) | 0.592 | 0.557 † | 0.655 | 1.02 (p 0.85) | 0.580 |
 | Bou Samra 20-gene (2014) | 0.745 † | 0.474 | 0.596 | 0.92 (p 0.29) | 0.485 |
 | Model 1 (locked, ours) | 0.722 | 0.602 | 0.688 | 1.17 (p 0.09) | 0.590 |
 
-\*CLL15 coefficients are not public, so its 15 genes were refit on GSE39671: a reconstruction, not the NanoString assay. Gene lists, weights and sources: [`config/published_signatures.json`](config/published_signatures.json).
+\*No weights are published for CLL15 (15 genes) or Mosquera (290 genes, used for clustering), so both gene sets were refit on GSE39671: reconstructions, not the original assays. Gene lists, weights and sources: [`config/published_signatures.json`](config/published_signatures.json).
 
 Herold PS.8 and the CLL15 genes beat random sets of high-variance genes in CLL-map (93rd–100th percentile). The myeloid-heavy Bou Samra signature does not transfer from blood-cell arrays to purified-cell RNA-seq, consistent with the composition finding in section 4.
 
@@ -140,7 +141,8 @@ Herold PS.8 and the CLL15 genes beat random sets of high-variance genes in CLL-m
 
  the locked 30-gene model beats random genome-wide 30-gene sets (p = 0.005) but not random sets drawn from the 100 most variable genes (p = 0.55). The prognostic signal belongs to a broad, high-variance expression program rather than to the specific genes. External calibration slope 2.58 (predictions too compressed, no overfitting). td-AUC 0.78 / 0.77 / 0.79 at 1 / 2 / 3 years. Model 2 is not better than Model 1 in CLL-map (+0.011, −0.006 to +0.029).
 
-- **WP3 (IGHV):** Models 1–2 are only weakly to partly IGHV-linked (AUC 0.69–0.75 for unmutated vs mutated IGHV) and add a little beyond IGHV in CLL-map (+0.03 C; not significant once age is added). Model 4 (post hoc) largely tracks IGHV (AUC 0.95 in independent GSE28654, 0.90 held-out in CLL-map) **and** adds beyond it (HR 1.84 per SD, +0.059 C, 95% CI +0.033 to +0.085). IGHV-surrogate genes in Model 1: LPL, CRY1, NRIP1, LDOC1, TOX2, ZNF804A.
+- **WP2a (31 U133A/B patients, 21 events):** Model 1 C 0.686 (0.526–0.825), Model 2 0.715 (0.551–0.861). These patients were never used to build Models 3–4, so they are an untouched test for them too: Model 4 C 0.645 (0.488–0.802), Model 3 0.674. The cohort is small, so intervals are wide; Model 4 is not better than Model 1 here (−0.041, −0.201 to +0.104).
+- **WP3 (IGHV):** Models 1–2 are only weakly to partly IGHV-linked (AUC 0.59–0.75 for unmutated vs mutated IGHV across GSE28654, GSE51529, GSE9992 and CLL-map) and add a little beyond IGHV in CLL-map (+0.03 C; not significant once age is added). Model 4 (post hoc) largely tracks IGHV (AUC 0.92–0.95 in the three independent GEO cohorts, 0.90 held-out in CLL-map) **and** adds beyond it (HR 1.84 per SD, +0.059 C, 95% CI +0.033 to +0.085). IGHV-surrogate genes in Model 1: LPL, CRY1, NRIP1, LDOC1, TOX2, ZNF804A.
 - **WP5 (fully nested selection):** C 0.664 ± 0.063 in GSE39671 (10 × 5-fold), in line with the earlier 0.662 ± 0.040.
 - **WP6 (published comparator):** Herold PS.8 in GSE39671: C 0.657 (step 18).
 
@@ -149,7 +151,7 @@ Herold PS.8 and the CLL15 genes beat random sets of high-variance genes in CLL-m
 ```
 ├── pipeline/                numbered analysis steps (run in order; each writes results/<step>/)
 │   ├── 00_verify_inputs.py              SHA-256 check of every input
-│   ├── 01–07_*.py                       pre-registered analyses, Models 1–2   (OSF u5fsh, vepmd): WP0–WP5
+│   ├── 01–08_*.py                       pre-registered analyses, Models 1–2   (OSF u5fsh, vepmd): WP0–WP5
 │   ├── 10–18_*.py                       multicohort Models 3–4, added value, cell composition, calibration, published signatures (post hoc, Dec 2026)
 │   │                                    (steps 11–14, 16, 17 run twice: default = Model 3, --variant composition_free = Model 4)
 │   └── 20_readme_figures.py             figures in this README
@@ -186,7 +188,7 @@ All cohorts are public. The patient-level files are **not** redistributed here. 
 ## Reproduce everything
 
 ```bash
-make all      # ~45 min on 2 CPU cores: verify → steps 01–07 → 10–18 (both variants) → figures
+make all      # ~45 min on 2 CPU cores: verify → steps 01–08 → 10–18 (both variants) → figures
 make check    # tests + confirms every result is byte-identical and every figure pixel-identical to the committed versions
 ```
 
@@ -208,14 +210,14 @@ Genes are z-scored within the cohort you supply, so score a batch of patients (n
 
 | Label | Analyses |
 |---|---|
-| **Registered** (OSF u5fsh, Dec 2, 2026; Addendum 1 vepmd) | Steps 01–07: Model 1 sanity gate, Model 2 development and lock, random-signature null (WP1), calibration and td-AUC (WP4), CLL-map validation (WP2b), IGHV dependence (WP3), fully nested ranking (WP5); WP6 inside step 18. Not yet run: WP2a (U133A/B) and the GSE51529/GSE9992 parts of WP3a (inputs pending) |
+| **Registered** (OSF u5fsh, Dec 2, 2026; Addendum 1 vepmd) | Steps 01–08: Model 1 sanity gate, Model 2 development and lock, random-signature null (WP1), calibration and td-AUC (WP4), CLL-map validation (WP2b), IGHV dependence (WP3, all four cohorts), fully nested ranking (WP5), U133A/B validation (WP2a); WP6 inside step 18. All registered analyses are complete |
 | **Post hoc** (Dec 4, 2026; outcomes of all cohorts already seen) | Steps 10–18 (18 = published-signature benchmark): clinical/genomic benchmark, multicohort Models 3 and 4, integration with IGHV + genomics, robustness, cell composition, bootstrap of added value, held-out calibration. Choosing Model 4 as the main model was decided after the step 15 results were seen |
 
 Steps 03–05 were rebuilt on Dec 4, 2026 because the Dec 2 scripts were not committed. They reproduce the recorded results exactly, apart from bootstrap intervals in step 05 (differences ≤ 0.004; see [`docs/ANALYSIS_MAP.md`](docs/ANALYSIS_MAP.md)).
 
 ## Limitations
 
-- **No untouched cohort.** Models 3 and 4 were developed after all four cohorts' outcomes were known. Nested leave-one-cohort-out validation keeps each cohort's outcomes out of its own model, but a new external cohort is still needed.
+- **Little untouched data.** Models 3 and 4 were developed after the four training cohorts' outcomes were known. Nested leave-one-cohort-out validation keeps each cohort's outcomes out of its own model. The only fully untouched test (31 U133A/B patients, same study as GSE22762) is too small to be conclusive (Model 4 C 0.645, 0.488–0.802).
 - **CLL-map ICGC and DFCI** share a processing pipeline and are not fully independent of each other.
 - **Within-cohort standardisation** needs a reference batch; single-patient scoring is not yet supported.
 - **Cell composition** is a major component of the all-gene score (step 15). Model 4 removes composition-linked genes, but residual composition effects cannot be fully excluded. GSE39671 (purified cells) is the weakest cohort, and its held-out predictions are over-dispersed (calibration slope 0.32).

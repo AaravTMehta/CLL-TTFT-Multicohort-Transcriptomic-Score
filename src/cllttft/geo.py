@@ -52,8 +52,9 @@ def _clean_symbol(value):
     return s or None
 
 
-def probe_to_gene(annot_file):
-    """probe_id -> gene symbol from a GEO .annot.gz file."""
+def probe_to_gene(annot_file, all_symbols=False):
+    """probe_id -> gene symbol from a GEO .annot.gz file. all_symbols=True maps a probe annotated "A///B" to
+    both genes (rule used by the registered WP2a on Dec 2); default keeps the first symbol (June 2026 pipeline)."""
     rec, header = {}, None
     with gzip.open(DATA / annot_file, "rt", encoding="utf-8", errors="ignore") as f:
         for line in f:
@@ -63,15 +64,22 @@ def probe_to_gene(annot_file):
                 continue
             parts = line.rstrip("\n").split("\t")
             if len(parts) > gi:
-                sym = _clean_symbol(parts[gi])
-                if sym:
-                    rec[parts[0]] = sym
-    return pd.Series(rec, name="gene_symbol")
+                if all_symbols:
+                    syms = [x.strip() for x in re.split(r"\s*///\s*", parts[gi]) if x.strip() and x.strip() != "---"]
+                    if syms:
+                        rec[parts[0]] = syms
+                else:
+                    sym = _clean_symbol(parts[gi])
+                    if sym:
+                        rec[parts[0]] = sym
+    s = pd.Series(rec, name="gene_symbol")
+    return s.explode() if all_symbols else s
 
 
-def gene_matrix(series_file, annot_file):
+def gene_matrix(series_file, annot_file, all_symbols=False):
     """Patients x genes (median over probes), plus sample characteristics."""
     X, S = read_series_matrix(series_file)
-    m = probe_to_gene(annot_file)
-    Xg = X.loc[X.index.intersection(m.index)].groupby(m).median()
+    m = probe_to_gene(annot_file, all_symbols=all_symbols)
+    m = m[m.index.isin(X.index)]
+    Xg = X.loc[m.index].set_axis(m.values, axis=0).groupby(level=0).median()
     return Xg.T, S

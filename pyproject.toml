@@ -12,7 +12,7 @@ authors = [{ name = "Aarav Mehta" }]
 requires-python = ">=3.11"
 dependencies = [
   "numpy>=2.0", "pandas>=2.2", "scipy>=1.13", "scikit-learn>=1.5",
-  "scikit-survival>=0.23", "lifelines>=0.29", "matplotlib>=3.8", "joblib>=1.4",
+  "scikit-survival>=0.23", "lifelines>=0.29", "matplotlib>=3.8", "joblib>=1.4", "openpyxl>=3.1",
 ]
 
 [project.optional-dependencies]
