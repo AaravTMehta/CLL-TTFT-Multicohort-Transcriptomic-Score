@@ -34,12 +34,13 @@ Main model = **Model 4**: multicohort, composition-free (genes tied to non-tumor
 
 | | |
 |---|---|
-| **Honest cross-cohort accuracy** | C 0.79 / 0.77 / 0.71 in cohorts the model never saw (nested leave-one-cohort-out) |
+| **Honest cross-cohort accuracy** | C 0.64–0.79 across the four cohorts, each scored by a model that never saw it (nested leave-one-cohort-out); 0.645 in a small, fully untouched set (31 patients) |
 | **Beats IGHV + genomics** | +0.049 C over IGHV + TP53/ATM/tri12/del13q/NOTCH1/SF3B1 + age + sex (95% CI +0.022 to +0.081) |
 | **Absorbs the genomic markers** | adding genomics to the expression score adds nothing (−0.009, −0.024 to +0.006) |
 | **Independent prognostic factor** | HR 1.73 per SD (1.39–2.16) after adjusting for IGHV and genomics; 1.61 after also adjusting for cell composition |
 | **Finds high-risk mutated-IGHV patients** | within M-CLL: C 0.674, log-rank p = 2 × 10⁻⁸ |
-| **What the signal is made of** | a broad expression program (random-signature test), a large tumor-burden (cell-composition) component, and a tumor-intrinsic part that Model 4 isolates |
+| **What the signal is made of** | a broad expression program (random-signature test), a large tumor-burden (cell-composition) component, and a part that remains after composition-linked genes are removed (Model 4) |
+| **Main caveats** | post hoc (outcomes of all training cohorts already seen); no large untouched validation cohort; 1,000 genes; scoring needs a batch of samples |
 
 ## How it works
 
@@ -55,7 +56,7 @@ flowchart LR
     H --> F["Remove 378<br/>cell-composition genes"]
     F --> L["Nested leave-one-cohort-out<br/>16 fixed model configurations<br/>config chosen on training cohorts only"]
     L --> V["Held-out C per cohort<br/>(honest estimate)"]
-    L --> M3["Model 4 (main, locked)<br/>1,000 genes · stratified ridge Cox<br/>fit on all 535 patients"]
+    L --> M4["Model 4 (main, locked)<br/>1,000 genes · stratified ridge Cox<br/>fit on all 535 patients"]
     C & D --> G["IGHV + genomics<br/>(CLL-map)"]
     V --> R["Beyond IGHV + genomics?<br/>within-IGHV · multivariable Cox<br/>td-AUC · KM"]
     G --> R
@@ -63,7 +64,7 @@ flowchart LR
 
 1. **Harmonise.** Gene symbols are intersected across platforms. Each gene is z-scored *within* each cohort, which removes platform and batch differences in level and scale.
 2. **Choose and validate honestly.** Each cohort is held out in turn. The remaining cohorts choose among 16 pre-fixed configurations (gene ranking × penalty) by their own leave-one-cohort-out C, and the chosen model scores the held-out cohort once. A cohort's outcomes never touch its own model.
-3. **Remove composition.** 378 genes tied to platelet, myeloid, red-cell or T/NK content (defined from expression alone, step 15) are dropped. The whole procedure is repeated on the remaining 10,290 genes.
+3. **Remove composition.** 378 genes tied to platelet, myeloid, red-cell or T/NK content are dropped. They are defined from expression alone (no outcomes), using all four cohorts (step 15). The whole procedure is repeated on the remaining 10,290 genes.
 4. **Lock.** The final model (Model 4, 1,000 genes) is refitted on all four cohorts with a stratified ridge Cox model (a separate baseline hazard per cohort) and hashed. Model 3 (all genes) is kept as a comparator.
 5. **Test added value.** In CLL-map the score is compared with, and combined with, IGHV, FISH lesions and driver mutations.
 
