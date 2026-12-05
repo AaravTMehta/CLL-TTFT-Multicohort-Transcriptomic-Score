@@ -1,4 +1,6 @@
-# Manuscript → results map (results frozen Dec 4, 2026)
+# Manuscript → results map (results frozen Dec 4, 2026 at commit 2faebd4)
+
+Freeze check: a fresh clone with `results/` and `docs/figures/` deleted, then `make all` and `make check`, regenerated every file in `results/`, `models/` and `docs/figures/` exactly (data byte-identical, PNGs pixel-identical); 101 tests passed with patient data.
 
 Every number in the manuscript must come from one of the files below. Run `make all` to regenerate them, then `make check` to confirm they match the committed versions.
 "Post hoc" = developed after the outcomes of all four training cohorts were known (see `prereg/README.md`).
