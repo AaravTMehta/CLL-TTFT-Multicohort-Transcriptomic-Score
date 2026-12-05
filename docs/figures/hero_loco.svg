@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Animation: each of four cohorts is held out in turn; a model trained on the other three scores it">
+<rect width="640" height="400" rx="18" fill="#140c22"/>
+<style>.flow { stroke-dasharray: 7 7; animation: fl 0.9s linear infinite; } @keyframes fl { to { stroke-dashoffset: -14; } } .ph0 { opacity: 0; animation: p0 12s linear infinite; } @keyframes p0 { 0% { opacity: 1; } 23% { opacity: 1; } 25% { opacity: 0; } 100% { opacity: 0; } } .ph1 { opacity: 0; animation: p1 12s linear infinite; } @keyframes p1 { 0% { opacity: 0; } 25% { opacity: 0; } 27% { opacity: 1; } 48% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 0; } } .ph2 { opacity: 0; animation: p2 12s linear infinite; } @keyframes p2 { 0% { opacity: 0; } 50% { opacity: 0; } 52% { opacity: 1; } 73% { opacity: 1; } 75% { opacity: 0; } 100% { opacity: 0; } } .ph3 { opacity: 0; animation: p3 12s linear infinite; } @keyframes p3 { 0% { opacity: 0; } 75% { opacity: 0; } 77% { opacity: 1; } 98% { opacity: 1; } 100% { opacity: 0; } 100% { opacity: 0; } } @media (prefers-reduced-motion: reduce) { * { animation: none !important; } } .ph0 { opacity: 1; }</style>
+<text x="32" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#ffffff">Leave-one-cohort-out validation</text>
+<text x="32" y="68" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#a996c8">Train on three cohorts · score the fourth · repeat for every cohort</text>
+<rect x="32" y="100" width="206" height="56" rx="10" fill="#1f1533" stroke="#3a2c57"/>
+<text x="48" y="124" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#ffffff">GSE39671</text>
+<text x="48" y="143" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#a996c8">microarray · 130 pts</text>
+<rect x="32" y="170" width="206" height="56" rx="10" fill="#1f1533" stroke="#3a2c57"/>
+<text x="48" y="194" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#ffffff">GSE22762</text>
+<text x="48" y="213" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#a996c8">microarray · 70 pts</text>
+<rect x="32" y="240" width="206" height="56" rx="10" fill="#1f1533" stroke="#3a2c57"/>
+<text x="48" y="264" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#ffffff">CLL-map ICGC</text>
+<text x="48" y="283" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#a996c8">RNA-seq · 240 pts</text>
+<rect x="32" y="310" width="206" height="56" rx="10" fill="#1f1533" stroke="#3a2c57"/>
+<text x="48" y="334" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#ffffff">CLL-map DFCI</text>
+<text x="48" y="353" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#a996c8">RNA-seq · 95 pts</text>
+<rect x="300" y="178" width="132" height="110" rx="12" fill="#1f1533" stroke="#4fd1c5" stroke-width="1.5"/>
+<text x="366.0" y="216" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#ffffff">Ridge Cox</text>
+<text x="366.0" y="238" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e3d6f5">1,000 genes</text>
+<text x="366.0" y="260" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e3d6f5">strata = cohort</text>
+<g class="ph0">
+<rect x="29" y="97" width="212" height="62" rx="12" fill="none" stroke="#ff9f43" stroke-width="2.5"/>
+<text x="226" y="124" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ff9f43">HELD OUT</text>
+<rect x="29" y="167" width="212" height="62" rx="12" fill="none" stroke="#4fd1c5" stroke-width="1.5" opacity="0.8"/>
+<path class="flow" d="M242,198.0 C278,198.0 260,233.0 298,233.0" fill="none" stroke="#4fd1c5" stroke-width="2"/>
+<rect x="29" y="237" width="212" height="62" rx="12" fill="none" stroke="#4fd1c5" stroke-width="1.5" opacity="0.8"/>
+<path class="flow" d="M242,268.0 C278,268.0 260,233.0 298,233.0" fill="none" stroke="#4fd1c5" stroke-width="2"/>
+<rect x="29" y="307" width="212" height="62" rx="12" fill="none" stroke="#4fd1c5" stroke-width="1.5" opacity="0.8"/>
+<path class="flow" d="M242,338.0 C278,338.0 260,233.0 298,233.0" fill="none" stroke="#4fd1c5" stroke-width="2"/>
+<path class="flow" d="M434,233.0 L466,233.0" fill="none" stroke="#ff9f43" stroke-width="2.2"/>
+<rect x="470" y="150" width="142" height="166" rx="12" fill="#1f1533" stroke="#ff9f43" stroke-width="1.5"/>
+<text x="541.0" y="180" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#e3d6f5">scores unseen</text>
+<text x="541.0" y="202" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">GSE39671</text>
+<text x="541.0" y="258" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="800" fill="#ff9f43">0.64</text>
+<text x="541.0" y="284" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#a996c8">held-out C-index</text>
+</g>
+<g class="ph1">
+<rect x="29" y="167" width="212" height="62" rx="12" fill="none" stroke="#ff9f43" stroke-width="2.5"/>
+<text x="226" y="194" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ff9f43">HELD OUT</text>
+<rect x="29" y="97" width="212" height="62" rx="12" fill="none" stroke="#4fd1c5" stroke-width="1.5" opacity="0.8"/>
+<path class="flow" d="M242,128.0 C278,128.0 260,233.0 298,233.0" fill="none" stroke="#4fd1c5" stroke-width="2"/>
+<rect x="29" y="237" width="212" height="62" rx="12" fill="none" stroke="#4fd1c5" stroke-width="1.5" opacity="0.8"/>
+<path class="flow" d="M242,268.0 C278,268.0 260,233.0 298,233.0" fill="none" stroke="#4fd1c5" stroke-width="2"/>
+<rect x="29" y="307" width="212" height="62" rx="12" fill="none" stroke="#4fd1c5" stroke-width="1.5" opacity="0.8"/>
+<path class="flow" d="M242,338.0 C278,338.0 260,233.0 298,233.0" fill="none" stroke="#4fd1c5" stroke-width="2"/>
+<path class="flow" d="M434,233.0 L466,233.0" fill="none" stroke="#ff9f43" stroke-width="2.2"/>
+<rect x="470" y="150" width="142" height="166" rx="12" fill="#1f1533" stroke="#ff9f43" stroke-width="1.5"/>
+<text x="541.0" y="180" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#e3d6f5">scores unseen</text>
+<text x="541.0" y="202" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">GSE22762</text>
+<text x="541.0" y="258" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="800" fill="#ff9f43">0.77</text>
+<text x="541.0" y="284" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#a996c8">held-out C-index</text>
+</g>
+<g class="ph2">
+<rect x="29" y="237" width="212" height="62" rx="12" fill="none" stroke="#ff9f43" stroke-width="2.5"/>
+<text x="226" y="264" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ff9f43">HELD OUT</text>
+<rect x="29" y="97" width="212" height="62" rx="12" fill="none" stroke="#4fd1c5" stroke-width="1.5" opacity="0.8"/>
+<path class="flow" d="M242,128.0 C278,128.0 260,233.0 298,233.0" fill="none" stroke="#4fd1c5" stroke-width="2"/>
+<rect x="29" y="167" width="212" height="62" rx="12" fill="none" stroke="#4fd1c5" stroke-width="1.5" opacity="0.8"/>
+<path class="flow" d="M242,198.0 C278,198.0 260,233.0 298,233.0" fill="none" stroke="#4fd1c5" stroke-width="2"/>
+<rect x="29" y="307" width="212" height="62" rx="12" fill="none" stroke="#4fd1c5" stroke-width="1.5" opacity="0.8"/>
+<path class="flow" d="M242,338.0 C278,338.0 260,233.0 298,233.0" fill="none" stroke="#4fd1c5" stroke-width="2"/>
+<path class="flow" d="M434,233.0 L466,233.0" fill="none" stroke="#ff9f43" stroke-width="2.2"/>
+<rect x="470" y="150" width="142" height="166" rx="12" fill="#1f1533" stroke="#ff9f43" stroke-width="1.5"/>
+<text x="541.0" y="180" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#e3d6f5">scores unseen</text>
+<text x="541.0" y="202" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">CLL-map ICGC</text>
+<text x="541.0" y="258" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="800" fill="#ff9f43">0.71</text>
+<text x="541.0" y="284" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#a996c8">held-out C-index</text>
+</g>
+<g class="ph3">
+<rect x="29" y="307" width="212" height="62" rx="12" fill="none" stroke="#ff9f43" stroke-width="2.5"/>
+<text x="226" y="334" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#ff9f43">HELD OUT</text>
+<rect x="29" y="97" width="212" height="62" rx="12" fill="none" stroke="#4fd1c5" stroke-width="1.5" opacity="0.8"/>
+<path class="flow" d="M242,128.0 C278,128.0 260,233.0 298,233.0" fill="none" stroke="#4fd1c5" stroke-width="2"/>
+<rect x="29" y="167" width="212" height="62" rx="12" fill="none" stroke="#4fd1c5" stroke-width="1.5" opacity="0.8"/>
+<path class="flow" d="M242,198.0 C278,198.0 260,233.0 298,233.0" fill="none" stroke="#4fd1c5" stroke-width="2"/>
+<rect x="29" y="237" width="212" height="62" rx="12" fill="none" stroke="#4fd1c5" stroke-width="1.5" opacity="0.8"/>
+<path class="flow" d="M242,268.0 C278,268.0 260,233.0 298,233.0" fill="none" stroke="#4fd1c5" stroke-width="2"/>
+<path class="flow" d="M434,233.0 L466,233.0" fill="none" stroke="#ff9f43" stroke-width="2.2"/>
+<rect x="470" y="150" width="142" height="166" rx="12" fill="#1f1533" stroke="#ff9f43" stroke-width="1.5"/>
+<text x="541.0" y="180" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" fill="#e3d6f5">scores unseen</text>
+<text x="541.0" y="202" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">CLL-map DFCI</text>
+<text x="541.0" y="258" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="800" fill="#ff9f43">0.79</text>
+<text x="541.0" y="284" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#a996c8">held-out C-index</text>
+</g>
+<text x="32" y="382" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" fill="#a996c8">Model choice also happens inside each rotation (nested). C-index: 0.5 = chance, 1 = perfect ranking.</text>
+</svg>

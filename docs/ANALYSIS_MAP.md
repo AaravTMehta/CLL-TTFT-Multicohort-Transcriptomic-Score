@@ -19,7 +19,7 @@ One row per pipeline step: what it answers, its registration status, outputs, an
 | `10_clinical_genomic_benchmark` | How well do IGHV, FISH lesions and mutations predict TTFT in CLL-map? | Post hoc | `results/10_clinical_genomic_benchmark/` | byte-identical to first run (Dec 4) |
 | `11_multicohort_loco` | Best honest multicohort expression model (nested leave-one-cohort-out) | Post hoc | `results/11_multicohort_loco/` (+ `_microarray_only`) | byte-identical |
 | `12_integrated_cllmap` | Does expression add to IGHV + genomics? | Post hoc | `results/12_integrated_cllmap/` | byte-identical |
-| `13_robustness` | Within-IGHV, adjusted Cox, time from diagnosis, td-AUC, KM | Post hoc | `results/13_robustness/` | byte-identical |
+| `13_robustness` | Within-IGHV, adjusted Cox, time from diagnosis, td-AUC, KM (plus aggregate KM tertile curves for the README animation) | Post hoc | `results/13_robustness/` | byte-identical |
 | `14_lock_multicohort_model` | Lock the multicohort model by the fixed rule (default: Model 3; `--variant composition_free`: Model 4) | Post hoc | `results/14_lock_multicohort_model<_composition_free>/` | regenerated weights = `models/model3_locked` / `models/model4_locked` (max diff 1e-16) |
 | `15_cell_composition` | Is the score driven by non-tumour cell content? (marker sets + rule fixed before analysis) | Post hoc | `results/15_cell_composition/` | new Dec 4 (verdict by rule: major component; tumour-intrinsic signal persists in 3/4 cohorts) |
 | `16_bootstrap_added_value` | Bootstrap CIs for the gain over IGHV / IGHV + genomics (replaces step 12's approximate CIs) | Post hoc | `results/16_bootstrap_added_value/` | new Dec 4 |
@@ -27,7 +27,7 @@ One row per pipeline step: what it answers, its registration status, outputs, an
 | steps 11–14, 16, 17 `--variant composition_free` | **Model 4 (main):** the same steps on the composition-free gene set (step 15's dropped genes removed) | Post hoc; main-model choice made after step 15 | `results/<step>_composition_free/`, `models/model4_locked/` | new Dec 4; lock created by step 14 and re-verified on every run |
 | `18_published_signatures` (WP6 + post hoc) | Model 4 vs Herold PS.8, Bou Samra 20, CD6, CLL15 gene set (refit), Model 1 on the same patients; lenient and strict (WP1-style) random references; CLL-map added value and M-CLL C | Post hoc | `results/18_published_signatures/` | new Dec 4. includes Mosquera Orgueira 2019 (290 genes, refit) |
 | `19_model4_checks` | Model 4 reviewer checks: (A) composition cut-off sensitivity (|r| 0.3 / 0.4 / 0.5, full nested rerun); (B) Schoenfeld PH tests; (C) paired bootstrap, procedure score vs Model 1; (D) gene biology; (E) locked specification uni_1000_p1 in plain LOCO with adjusted HR, cohort-stratified within-IGHV C and paired comparison; (F) random 1,000-gene null; (G) likelihood-ratio tests score vs genomic panel | Post hoc | `results/19_model4_checks/` | added Dec 4 after an independent audit; asserts that cut-off 0.4 reproduces steps 15/11 and that (E) reproduces step 11's plain LOCO |
-| `20_readme_figures` | Summary figures | — | `docs/figures/` | from committed results only |
+| `20_readme_figures` | Summary figures (Fig 1, Fig 2) and the animated README images (`hero_loco.svg`, `hero_km.svg`) | — | `docs/figures/` | from committed results only |
 
 ## Conventions
 

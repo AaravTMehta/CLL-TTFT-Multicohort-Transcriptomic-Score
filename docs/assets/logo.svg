@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 132" width="360" height="132" role="img" aria-label="CLL-TTFT logo">
+<defs>
+<radialGradient id="cy" cx="45%" cy="40%" r="60%"><stop offset="0.7" stop-color="#cdd6f6"/><stop offset="1" stop-color="#9fb0e3"/></radialGradient>
+<radialGradient id="nu" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#8a62c4"/><stop offset="1" stop-color="#4b2a85"/></radialGradient>
+<linearGradient id="wm" x1="0" x2="1"><stop offset="0" stop-color="#5b2a9e"/><stop offset="1" stop-color="#1f6fd1"/></linearGradient>
+</defs>
+<rect width="360" height="132" rx="16" fill="#ffffff"/>
+<circle cx="70" cy="66" r="50" fill="url(#cy)"/>
+<circle cx="72" cy="67" r="41" fill="url(#nu)"/>
+<circle cx="66.1" cy="78.8" r="5.8" fill="#2a1450" opacity="0.55"/>
+<circle cx="94.4" cy="77.9" r="4.8" fill="#2a1450" opacity="0.55"/>
+<circle cx="94.6" cy="75.6" r="3.6" fill="#2a1450" opacity="0.55"/>
+<circle cx="63.8" cy="70.6" r="3.8" fill="#2a1450" opacity="0.55"/>
+<circle cx="44.5" cy="81.1" r="3.9" fill="#2a1450" opacity="0.55"/>
+<circle cx="76.5" cy="93.6" r="6.8" fill="#2a1450" opacity="0.55"/>
+<circle cx="53.1" cy="57.0" r="6.9" fill="#2a1450" opacity="0.55"/>
+<circle cx="102.2" cy="76.1" r="4.5" fill="#2a1450" opacity="0.55"/>
+<circle cx="79.2" cy="76.2" r="4.6" fill="#2a1450" opacity="0.55"/>
+<circle cx="77.8" cy="53.8" r="5.5" fill="#2a1450" opacity="0.55"/>
+<circle cx="58.7" cy="51.1" r="5.4" fill="#2a1450" opacity="0.55"/>
+<circle cx="79.7" cy="70.2" r="4.2" fill="#2a1450" opacity="0.55"/>
+<circle cx="62.6" cy="46.9" r="4.6" fill="#2a1450" opacity="0.55"/>
+<circle cx="52.3" cy="55.3" r="4.5" fill="#2a1450" opacity="0.55"/>
+<circle cx="79.8" cy="39.7" r="4.4" fill="#2a1450" opacity="0.55"/>
+<circle cx="50.0" cy="55.9" r="6.6" fill="#2a1450" opacity="0.55"/>
+<circle cx="58" cy="51" r="10" fill="#ffffff" opacity="0.14"/>
+<path d="M18,30 L40,30 L40,44 L62,44 L62,62 L84,62 L84,84 L104,84 L104,98 L124,98" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<path d="M18,30 L40,30 L40,44 L62,44 L62,62 L84,62 L84,84 L104,84 L104,98 L124,98" fill="none" stroke="#f47230" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="138" y="76" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="44" font-weight="800" fill="url(#wm)" letter-spacing="0.5">CLL-TTFT</text>
+<text x="140" y="100" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#5f5873">time to first treatment in CLL</text>
+</svg>

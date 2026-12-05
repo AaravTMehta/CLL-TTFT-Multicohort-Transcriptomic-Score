@@ -67,9 +67,14 @@ c["tertile"] = c.groupby("cohort").score_z.transform(lambda s: pd.qcut(s, 3, lab
 lr = multivariate_logrank_test(c.time_years, c.tertile, c.event)
 out["km_logrank_p"] = float(lr.p_value)
 fig, ax = plt.subplots(figsize=(5.2, 4.2))
+curves = []
 for lab, col in (("Low", "#2b6cb0"), ("Intermediate", "#718096"), ("High", "#c53030")):
     g = c[c.tertile == lab]
-    KaplanMeierFitter().fit(g.time_years, g.event, label=f"{lab} (n={len(g)})").plot_survival_function(ax=ax, ci_show=False, color=col)
+    kmf = KaplanMeierFitter().fit(g.time_years, g.event, label=f"{lab} (n={len(g)})")
+    kmf.plot_survival_function(ax=ax, ci_show=False, color=col)
+    sf = kmf.survival_function_.iloc[:, 0]
+    curves.append(pd.DataFrame({"tertile": lab, "n": len(g), "events": int(g.event.sum()), "time_years": sf.index, "survival": sf.values}))
+pd.concat(curves).to_csv(FIG / "km_tertile_curves.csv", index=False, float_format="%.6g")   # aggregate curve, no patient rows
 ax.set_xlabel("Years from sample"); ax.set_ylabel("Treatment-free probability"); ax.set_xlim(0, 15)
 ax.set_title("CLL-map held-out expression score (ICGC + DFCI)", fontsize=10)
 ax.text(0.98, 0.95, f"log-rank p = {lr.p_value:.1e}", transform=ax.transAxes, ha="right", va="top", fontsize=9)

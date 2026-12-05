@@ -10,6 +10,22 @@
   <img src="https://img.shields.io/badge/reproducible-make%20all%20%E2%86%92%20make%20check-8250df" alt="Reproducible">
 </p>
 
+<img src="docs/assets/logo.svg" align="right" width="270" alt="CLL-TTFT logo">
+
+# CLL-TTFT
+
+**Transcriptomic prediction of time to first treatment (TTFT) in chronic lymphocytic leukemia.** Manuscript in preparation; preliminary abstract in *American Journal of Hematology* 101(S4), 2026 (LL&M Congress, PO26).
+
+[Model card](docs/MODEL_CARD.md) | [Analysis map](docs/ANALYSIS_MAP.md) | [Manuscript map](docs/MANUSCRIPT_MAP.md) | [Reproduce](#reproduce-everything) | [Cite](CITATION.cff)
+
+***TL;DR:*** *CLL-TTFT is a gene-expression score that ranks untreated CLL patients by how soon they will need treatment. It was built on four public cohorts (535 patients; two microarray platforms and RNA-seq) and tested by holding out each cohort in turn. In cohorts the model never saw, it reaches a C-index of 0.64–0.80; it stays prognostic after IGHV status and the genomic risk panel (HR 1.73 per SD); and it separates high- from low-risk patients within mutated IGHV. Every number regenerates with `make all`.*
+
+<p align="center">
+  <img src="docs/figures/hero_loco.svg" width="49%" alt="Animation: each cohort is held out in turn and scored by a model trained on the other three">
+  <img src="docs/figures/hero_km.svg" width="49%" alt="Animation: treatment-free curves by held-out score tertile in CLL-map">
+</p>
+<p align="center"><sub><b>Left:</b> leave-one-cohort-out validation, with the real held-out C-index of each cohort (nested procedure). <b>Right:</b> real held-out data, CLL-map patients split into thirds by their held-out score within each cohort (step 13). Both images are generated from <code>results/</code> by <code>pipeline/20_readme_figures.py</code>.</sub></p>
+
 <p align="center">
   <a href="#how-it-works">How it works</a> ·
   <a href="#main-results">Results</a> ·
@@ -22,12 +38,10 @@
   <a href="CITATION.cff">Cite</a>
 </p>
 
-# CLL-TTFT
-
-**Transcriptomic prediction of time to first treatment (TTFT) in chronic lymphocytic leukemia.** A gene-expression risk score developed across four public CLL cohorts and evaluated by internal-external (leave-one-cohort-out) validation (535 patients; two microarray platforms and RNA-seq; several centres), tested against IGHV status and the modern genomic risk panel in the same patients, and dissected into its tumor-burden and tumor-intrinsic parts.
+***How does CLL-TTFT work?*** *Each cohort's genes are put on the same scale by z-scoring within that cohort, so microarray and RNA-seq data become comparable. Genes that mainly track non-leukemic blood cells (platelets, myeloid, red and T/NK cells) are removed, so the score reflects the leukemia rather than how much of the sample is leukemia. A ridge Cox model with a separate baseline hazard for each cohort is trained on three cohorts and scores the fourth, rotating through all four; the choice of model settings is also made inside each rotation. The final model (Model 4, 1,000 genes) is refit on all four cohorts and locked with a SHA-256 hash.*
 
 > [!NOTE]
-> Manuscript in preparation. Preliminary version: authors' abstract, *American Journal of Hematology* 101(S4), 2026 (LL&M Congress, PO26). These are research findings, not a clinical tool.
+> These are research findings, not a clinical tool. The model was developed after the outcomes of the training cohorts were known (post hoc); see [what is pre-registered](#what-is-pre-registered-and-what-is-not).
 
 ### Key findings at a glance
 
@@ -214,7 +228,7 @@ Random gene sets do almost as well. The supervised choice of genes helps clearly
 ├── data/README.md           how to obtain the inputs (patient-level data are not in the repository)
 ├── docs/                    analysis map, model card, figures, assets (banner)
 ├── tests/                   pytest suite (locked hashes, Cox fitter, sanity gates)
-├── tools/                   check_reproduction.py (used by make check) · make_banner.py (README banner)
+├── tools/                   check_reproduction.py (used by make check) · make_banner.py (README banner) · make_logo.py (logo)
 ├── legacy/june2026_pipeline original June–September 2026 pipeline (kept unchanged for the AJH abstract)
 ├── legacy/dec2026_model2_development_logs  console logs of the registered Model 2 runs (archival)
 ├── Makefile  pyproject.toml  requirements.txt  CITATION.cff  CHANGELOG.md  LICENSE

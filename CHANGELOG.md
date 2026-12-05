@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 (night) — README front page
+- CLAM-style header: logo (`tools/make_logo.py`), TL;DR, two animated images generated from `results/` by step 20 (leave-one-cohort-out with real held-out C; Kaplan-Meier by held-out score tertile in CLL-map), plain-language "How does it work".
+- Step 13 also writes the aggregate Kaplan-Meier tertile curves (`km_tertile_curves.csv`) used by the animation.
+
 ## 2026-12-04 (late night) — computational close-out
 - Independent audit (fresh reviewer): no outcome leakage; headline numbers recomputed independently and matched. Fixes from it:
   - Held-out "Model 4" numbers relabelled as the nested *procedure* estimate (configuration chosen per fold); step 19 E adds the locked specification refit without each cohort (0.642 / 0.802 / 0.726 / 0.790), with adjusted HR, cohort-stratified within-IGHV C and paired comparison with Model 1.
