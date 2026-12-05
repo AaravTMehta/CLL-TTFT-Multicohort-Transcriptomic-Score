@@ -13,7 +13,7 @@ Format follows Mitchell et al., "Model Cards for Model Reporting" (FAT* 2019), a
 - **Not** for clinical decisions. Not validated prospectively, in a regulated assay, or for single-patient scoring.
 
 ## Training data
-GSE39671 (130 patients, 67 events; purified CLL cells; U133 Plus 2), GSE22762 GPL570 subset (70 / 35; PBMC), CLL-map ICGC (240 / 131; RNA-seq) and CLL-map DFCI (95 / 47; RNA-seq). Endpoint: time from sample to first treatment. All untreated at sampling. 10,290 genes after removing 378 composition-linked genes.
+GSE39671 (130 patients, 67 events; blood samples with >90% CLL cells; U133 Plus 2), GSE22762 GPL570 subset (70 / 35; PBMC), CLL-map ICGC (240 / 131; RNA-seq) and CLL-map DFCI (95 / 47; RNA-seq). Endpoint: time from sample to first treatment. All untreated at sampling. 10,290 genes after removing 378 composition-linked genes.
 
 ## Evaluation (patients scored by models that never saw their outcomes)
 - **Nested leave-one-cohort-out C:** 0.768 (GSE22762), 0.713 (ICGC), 0.792 (DFCI), 0.642 (GSE39671).

@@ -1,7 +1,7 @@
 """Step 15 — Is the multicohort score driven by sample cell composition? (post hoc, Dec 4, 2026)
 
 Why: Model 3's top genes include platelet (PF4, PPBP, RGS18, NRGN) and myeloid genes, and cohorts differ in cell
-source (GSE39671 purified CLL cells; GSE22762 PBMC). Non-tumour content could track leukemic burden.
+source (GSE39671 >90% CLL cells; GSE22762 unselected PBMC). Non-tumour content could track leukemic burden.
 
 Fixed BEFORE looking at any composition result (marker sets from standard blood-cell marker panels):
   platelet  PF4 PPBP GP9 ITGA2B TUBB1 GNG11 CLU SPARC TREML1 GP1BB

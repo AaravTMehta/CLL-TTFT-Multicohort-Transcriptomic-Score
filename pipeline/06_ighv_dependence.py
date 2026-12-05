@@ -35,10 +35,14 @@ require("GSE28654_series_matrix.txt.gz", "GPL570.annot.gz", "GSE51529-GPL6244_se
         "icomut_data.20220413.tsv", "cllmap_rnaseq_tpms_full.tsv.gz")
 SEED, B = 20261202, 2000
 MODELS = {"model1": model1(), "model2": model2(), "model4_main_posthoc": model4()}  # model4: held-out scores in CLL-map
-rng = np.random.default_rng(SEED)
+def rng_for(*keys):
+    """Independent, named random stream per analysis (seed + CRC32 of the keys), so adding or removing a cohort
+    or model never changes the bootstrap of any other analysis."""
+    import zlib
+    return np.random.default_rng([SEED] + [zlib.crc32(k.encode()) for k in keys])
 
 
-def auc_ci(y, s):
+def auc_ci(y, s, rng):
     y, s = np.asarray(y), np.asarray(s)
     a = roc_auc_score(y, s); bs = []
     for _ in range(B):
@@ -53,7 +57,7 @@ def verdict(a):
 
 
 out = {"WP3a": {}, "WP3b": {}, "WP3c": {}}
-# ---- WP3a: GEO cohorts with IGHV labels (purified CLL cells; no time to treatment)
+# ---- WP3a: GEO cohorts with IGHV labels (CLL-enriched samples; no time to treatment)
 def geo_labels():
     Xg, S = gene_matrix("GSE28654_series_matrix.txt.gz", "GPL570.annot.gz")
     yield "GSE28654", Xg, S["igvh mutation status"].map({"IgVHUM": 1, "IgVHMT": 0}), None
@@ -73,7 +77,7 @@ for coh, Xg, lab, note in geo_labels():
     out["WP3a"][coh] = {"n": int(len(keep)), "unmutated": int(lab.loc[keep].sum()), "excluded": int(lab.isna().sum()), "note": note}
     for name, m in MODELS.items():
         s_, n = score(Xg.loc[keep], m, mode="within")
-        r = auc_ci(lab.loc[keep].values, s_.values) | {"genes_measured": n}
+        r = auc_ci(lab.loc[keep].values, s_.values, rng_for("WP3a", coh, name)) | {"genes_measured": n}
         r["verdict"] = verdict(r["auc"]); out["WP3a"][coh][name] = r
         print(f"WP3a {coh:9s} {name:20s} AUC {r['auc']:.3f} ({r['ci'][0]:.3f}-{r['ci'][1]:.3f}) genes {n} {r['verdict']}")
 
@@ -99,7 +103,7 @@ for name in MODELS:
 d = d.dropna(subset=["U_CLL"])
 out["WP3a"]["CLLMAP"] = {"n": int(len(d)), "unmutated": int(d.U_CLL.sum())}
 for name in MODELS:
-    r = auc_ci(d.U_CLL.values, d[name].values); r["verdict"] = verdict(r["auc"]); out["WP3a"]["CLLMAP"][name] = r
+    r = auc_ci(d.U_CLL.values, d[name].values, rng_for("WP3a", "CLLMAP", name)); r["verdict"] = verdict(r["auc"]); out["WP3a"]["CLLMAP"][name] = r
     print(f"WP3a CLL-map  {name:20s} AUC {r['auc']:.3f} ({r['ci'][0]:.3f}-{r['ci'][1]:.3f}) {r['verdict']}")
 
 # ---- WP3b: added value beyond IGHV (Cox stratified by cohort; LRT; delta C with bootstrap)
@@ -123,6 +127,7 @@ for adj, base in (("IGHV", ["U_CLL"]), ("IGHV_age", ["U_CLL", "age"])):
         lp1 = pd.Series(f1.predict_log_partial_hazard(dz[base + ["score"]]).values.ravel(), index=d.index)
         c0, c1 = strat_c(d, lp0), strat_c(d, lp1)
         diffs = []
+        rng = rng_for("WP3b", adj, name)
         for _ in range(B):
             idx = np.concatenate([rng.choice(g, len(g), replace=True) for g in groups.values()])
             db = d.loc[idx].reset_index(drop=True)

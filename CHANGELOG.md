@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2026-12-04 (night) — repository audit
+- Step 00b: both GPL570 inputs (GSE39671, GSE22762) are rebuilt from the raw GEO series matrices and verified (expression to 1e-15 / 1e-6, survival exact). Every input is now traceable to public raw files.
+- GSE39671 described correctly as blood leukemia cells with >90% CD5+CD19+ (GEO: PBMC), not "purified".
+- Step 06: each bootstrap uses its own named random stream, so adding a cohort cannot shift other intervals.
 - New test `tests/test_readme_numbers.py`: every number quoted in the README is checked against `results/` (59 checks). One stale interval fixed (WP3b Model 4: +0.035 to +0.086).
 - `prereg/README.md` now states the status of each file; Addendum 2 was drafted but never registered, and how steps 15–18 differ from it.
 - Step 14 renamed `14_lock_multicohort_model.py` (it locks Models 3 and 4); results folders renamed accordingly.

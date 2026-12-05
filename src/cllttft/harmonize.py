@@ -1,6 +1,6 @@
 """Cross-platform harmonisation of the four TTFT cohorts for multicohort modelling.
 
-Cohorts: GSE39671 (U133 Plus 2, purified CLL, 130/67), GSE22762 (U133 Plus 2, PBMC, 70/35),
+Cohorts: GSE39671 (U133 Plus 2, >90% CLL cells, 130/67), GSE22762 (U133 Plus 2, PBMC, 70/35),
 CLLMAP_ICGC (RNA-seq, 240/131), CLLMAP_DFCI (RNA-seq, 95/47).
 Rule: gene symbols intersected across cohorts (after dropping zero-variance genes and RNA-seq genes with median
 TPM < 1); every gene z-scored WITHIN each cohort, which removes platform and batch differences in location and

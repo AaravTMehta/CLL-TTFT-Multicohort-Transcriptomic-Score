@@ -1,6 +1,6 @@
 """GPL570 microarray cohorts produced by the June 2026 pipeline (legacy/june2026_pipeline, scripts 01-02).
 
-gse39671  development cohort, purified CLL cells, n = 130 (67 treatment events)
+gse39671  development cohort, blood leukemia cells (GEO: PBMC; only samples >90% CD5+CD19+), n = 130 (67 events)
 gse22762  external cohort (Herold et al.), PBMC, GPL570 samples with time to treatment, n = 70 (35 events)
 Values: log2 expression, one column per gene symbol. Survival: time_years, event (1 = treated).
 """

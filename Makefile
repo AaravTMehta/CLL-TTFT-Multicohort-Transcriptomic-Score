@@ -15,6 +15,7 @@ install:
 
 verify:
 	$(PY) pipeline/00_verify_inputs.py
+	$(PY) pipeline/00b_rebuild_microarray_inputs.py
 
 # Pre-registered analyses (OSF u5fsh, vepmd): locked Models 1-2
 core: verify

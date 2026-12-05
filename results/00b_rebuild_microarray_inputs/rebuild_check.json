@@ -1,0 +1,22 @@
+{
+  "gse39671": {
+    "patients_processed": 130,
+    "patients_found_in_geo": 130,
+    "genes_processed": 21755,
+    "genes_found_in_rebuild": 21755,
+    "max_abs_expression_diff": 1.7763568394002505e-15,
+    "max_abs_time_diff_years": 0.0,
+    "event_mismatches": 0,
+    "PASS": true
+  },
+  "gse22762": {
+    "patients_processed": 70,
+    "patients_found_in_geo": 70,
+    "genes_processed": 19174,
+    "genes_found_in_rebuild": 19174,
+    "max_abs_expression_diff": 1.0000000010279564e-06,
+    "max_abs_time_diff_years": 4.440892098500626e-16,
+    "event_mismatches": 0,
+    "PASS": true
+  }
+}
