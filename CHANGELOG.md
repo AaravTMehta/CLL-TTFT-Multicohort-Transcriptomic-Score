@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 (afternoon) — independent rebuild
+- Clean rebuild on a second machine (results and figures deleted, all 20 required inputs hash-verified, `make all` 74 min): all 126 tests pass; locked models regenerate exactly; figures pixel-identical; every number matches (largest difference 1e-9, last printed digit). 32 files differ only in last-digit round-off, so the strict byte check fails off the original environment.
+- New `tools/check_numeric.py` / `make check-numeric`: number-by-number check (tolerance 1e-8) for reruns on other machines.
+
 ## 2026-12-05 — second reviewer pass (step 22)
 - Step 22: held-out Model 4 score beyond the published CLL-map expression clusters (statistically independent, HR 1.39–1.55 per SD, but ΔC only +0.004 to +0.010 with CIs including 0); beyond epitype + epiCMIT (HR 1.39) and all public markers together (attenuated, 1.20–1.32); competing risk of death without treatment (Fine-Gray sHR 1.67, composite HR 1.68; conclusions unchanged); random-effects pooled held-out C 0.729 / 0.741 with I² 76–81%; no patient overlap between GSE22762's GPL570 and U133A/B series.
 - Corrected: Rai stage *is* in the public participants file but recorded for only 21 of 335 patients (README, reviewer issues).

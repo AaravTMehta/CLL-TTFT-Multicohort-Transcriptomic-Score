@@ -2,12 +2,13 @@
 #   make install   create the environment (exact versions)
 #   make all       run the full pipeline (~45 min on 2 CPUs)
 #   make check     tests + confirm outputs match the committed versions (data byte-identical, figures pixel-identical)
+#   make check-numeric  same, allowing last-digit round-off (use on any machine other than the original)
 # Set CLL_DATA if the inputs are not in data/raw.
 
 PY ?= python3
 export CLL_DATA ?= $(CURDIR)/data/raw
 
-.PHONY: install all verify core optimize figures test check clean-cache
+.PHONY: install all verify core optimize figures test check check-numeric clean-cache
 
 install:
 	$(PY) -m pip install -r requirements.txt
@@ -64,6 +65,10 @@ test:
 
 check: test
 	$(PY) tools/check_reproduction.py
+
+# on a machine other than the original: every number must agree to 1e-8, figures pixel-identical
+check-numeric: test
+	$(PY) tools/check_numeric.py
 
 clean-cache:
 	rm -rf data/cache

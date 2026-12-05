@@ -302,7 +302,10 @@ All cohorts are public. The patient-level files are **not** redistributed here. 
 ```bash
 make all      # ~45 min on 2 CPU cores: verify → steps 10–21 (both variants) → steps 01–09 → figures
 make check    # tests + confirms every result is byte-identical and every figure pixel-identical to the committed versions
+make check-numeric   # on any other machine: every number must agree to 1e-8 (last-digit round-off allowed), figures pixel-identical
 ```
+
+Byte-identical results are expected only on the original environment (Python 3.13.18, Linux x86-64, pinned packages). On another machine the maths library can round the last printed digit differently; `make check-numeric` is the check to use there. A clean rebuild on a second machine (Dec 5, 2026: results deleted, `make all`) matched every number (largest absolute difference 1 × 10<sup>-9</sup>), every figure pixel for pixel, and all four locked models exactly.
 
 Every step is deterministic (fixed seeds, no timestamps in outputs, matplotlib defaults pinned). Steps 02 and 14 regenerate the Model 2, 3 and 4 locks and assert that they equal the stored locked files. See [`docs/ANALYSIS_MAP.md`](docs/ANALYSIS_MAP.md) for what each step does, its inputs and outputs, and its status.
 
