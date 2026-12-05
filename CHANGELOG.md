@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04 (late night) — computational close-out
+- Step 09: Table 1 cohort characteristics (n, events, median TTFT, reverse-KM follow-up, platform, sample type; age, sex, IGHV and lesions in CLL-map). README cohort table.
+- Step 19: Model 4 checks — composition cut-off sensitivity (full nested rerun at |r| 0.3 and 0.5), Schoenfeld PH tests, paired bootstrap vs Model 1, gene-biology profile.
+- Step 06: GSE9992 uses all 60 arrays (GEO lists 60 distinct patient codes); deviation from the registered "first array per patient" documented.
+
 ## 2026-12-04 (night) — repository audit
 - Step 00b: both GPL570 inputs (GSE39671, GSE22762) are rebuilt from the raw GEO series matrices and verified (expression to 1e-15 / 1e-6, survival exact). Every input is now traceable to public raw files.
 - GSE39671 described correctly as blood leukemia cells with >90% CD5+CD19+ (GEO: PBMC), not "purified".

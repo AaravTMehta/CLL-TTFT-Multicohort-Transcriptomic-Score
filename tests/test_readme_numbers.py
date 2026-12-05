@@ -81,6 +81,17 @@ def claims():
     b = w3["WP3b"]["IGHV"]["model4_main_posthoc"]
     out.append((f"HR {b['HR_per_SD']:.2f} per SD, {sgn3(b['delta_C'])} C, 95% CI {sgn3(b['delta_C_ci'][0])} to {sgn3(b['delta_C_ci'][1])}", "WP3b m4"))
     out.append((f"C {w5['mean_C']:.3f} ± {w5['sd_C']:.3f}", "WP5"))
+    # step 19
+    s19 = J("19_model4_checks/model4_checks.json")
+    for k, v in s19["A_cutoff_sensitivity"].items():
+        out.append((f"| {k[2:]} | {v['n_genes_dropped']} | " + " | ".join(f3(v["nested"][h]["C"]) for h in ("GSE39671", "GSE22762", "CLLMAP_ICGC", "CLLMAP_DFCI")) + f" | {f3(v['mean_C'])} |", "cut " + k))
+    for h in ("GSE22762", "CLLMAP_ICGC", "CLLMAP_DFCI", "pooled_stratified"):
+        d = s19["C_paired_model4_vs_model1"][h]
+        out.append((f"{sgn3(d['diff'])} ({sgn3(d['ci'][0])} to {sgn3(d['ci'][1])})", "paired " + h))
+    ph = s19["B_proportional_hazards"]
+    out.append((f"p = {ph['cllmap_score_alone']['score_z']['p']:.2f} alone; p = {ph['cllmap_multivariable']['score_z']['p']:.2f} with", "PH"))
+    g = s19["D_gene_biology"]["top50_ighv_associated"]
+    out.append((f"{g['n_q_lt_0.05']} of the {g['n_tested']} highest-weight genes", "IGHV genes"))
     # Table 1 (step 09)
     for r in J("09_cohort_characteristics/cohort_characteristics.json")["ttft_cohorts"]:
         out.append((f"| {r['n']} | {r['events']} | {r['median_ttft_years']:.2f} | {r['median_followup_years']:.2f} |", "T1 " + r["cohort"]))

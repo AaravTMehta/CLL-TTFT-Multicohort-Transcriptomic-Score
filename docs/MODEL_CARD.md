@@ -22,12 +22,14 @@ GSE39671 (130 patients, 67 events; blood samples with >90% CLL cells; U133 Plus 
 - **Subgroups:** mutated IGHV C 0.674 (n 217); unmutated IGHV C 0.551 (n 116).
 - **IGHV:** largely tracks IGHV status (AUC 0.92–0.95 in three independent GEO cohorts), yet adds beyond IGHV in CLL-map (HR 1.84 per SD).
 - **Fully untouched test** (31 GSE22762 U133A/B patients, 21 events, same study as GSE22762): C 0.645 (0.488–0.802). Not better than Model 1 (0.686); too small to be conclusive.
+- **Robustness** (step 19): held-out C is stable across composition cut-offs (mean 0.722 / 0.729 / 0.736 at |r| 0.3 / 0.4 / 0.5); no proportional-hazards departure in CLL-map (p 0.82 adjusted); better than Model 1 on the same patients in CLL-map (pooled +0.106, +0.062 to +0.158).
 - **Calibration slope** (held-out): 1.95 / 1.36 / 1.46 (GSE22762 / ICGC / DFCI; predictions too cautious) and 0.32 (GSE39671; too extreme).
 
 ## Known limitations and risks
 - Developed after the outcomes of all cohorts were known (post hoc), and chosen as the main model after the composition analysis. Needs an untouched external cohort.
 - Needs a batch of samples for within-cohort standardisation, and is sensitive to case mix in that batch.
 - Composition-linked genes were removed by a correlation threshold (|r| ≥ 0.4); weaker composition effects may remain.
+- Much of the score is an IGHV-linked expression program (41 of the top 50 genes differ by IGHV status).
 - 1,000 genes: a research model, not a compact clinical assay.
 - Cohorts differ in time origin, centre, treatment era and follow-up. Absolute-risk calibration is not established.
 - Ethnicity and ancestry were not recorded in the source data, so performance across populations is unknown.

@@ -1,0 +1,683 @@
+{
+  "A_cutoff_sensitivity": {
+    "r_0.3": {
+      "n_genes_dropped": 660,
+      "n_genes_kept": 10008,
+      "nested": {
+        "GSE39671": {
+          "chosen": "uni_1000_p1",
+          "C": 0.628476821192053,
+          "ci": [
+            0.5590059800769733,
+            0.6937505047590454
+          ]
+        },
+        "GSE22762": {
+          "chosen": "all_2000_p10",
+          "C": 0.760287393860222,
+          "ci": [
+            0.6840231332780742,
+            0.834418005753858
+          ]
+        },
+        "CLLMAP_ICGC": {
+          "chosen": "pca_10_p0.1",
+          "C": 0.7141033520873717,
+          "ci": [
+            0.6697089932760115,
+            0.7572849382983826
+          ]
+        },
+        "CLLMAP_DFCI": {
+          "chosen": "all_200_p10",
+          "C": 0.7855200543847722,
+          "ci": [
+            0.7222845821923877,
+            0.8433384010210881
+          ]
+        }
+      },
+      "mean_C": 0.7220969053811047
+    },
+    "r_0.4": {
+      "n_genes_dropped": 378,
+      "n_genes_kept": 10290,
+      "nested": {
+        "GSE39671": {
+          "chosen": "uni_1000_p1",
+          "C": 0.6422185430463576,
+          "ci": [
+            0.5736056448794866,
+            0.7061925574539075
+          ]
+        },
+        "GSE22762": {
+          "chosen": "all_2000_p10",
+          "C": 0.768125408229915,
+          "ci": [
+            0.6944870753459172,
+            0.8425188550900906
+          ]
+        },
+        "CLLMAP_ICGC": {
+          "chosen": "pca_10_p0.1",
+          "C": 0.7134414448489433,
+          "ci": [
+            0.6708566127555059,
+            0.7561969710830159
+          ]
+        },
+        "CLLMAP_DFCI": {
+          "chosen": "all_2000_p10",
+          "C": 0.7919782460910945,
+          "ci": [
+            0.7309179797433003,
+            0.8490393298558198
+          ]
+        }
+      },
+      "mean_C": 0.7289409105540776
+    },
+    "r_0.5": {
+      "n_genes_dropped": 250,
+      "n_genes_kept": 10418,
+      "nested": {
+        "GSE39671": {
+          "chosen": "uni_1000_p1",
+          "C": 0.643046357615894,
+          "ci": [
+            0.5726999326654482,
+            0.707680332634654
+          ]
+        },
+        "GSE22762": {
+          "chosen": "uni_1000_p1",
+          "C": 0.8053559764859569,
+          "ci": [
+            0.7467863721003356,
+            0.862252745494829
+          ]
+        },
+        "CLLMAP_ICGC": {
+          "chosen": "pca_10_p0.1",
+          "C": 0.7093754432414543,
+          "ci": [
+            0.6657091847922324,
+            0.7533772348453596
+          ]
+        },
+        "CLLMAP_DFCI": {
+          "chosen": "all_200_p10",
+          "C": 0.7868796736913665,
+          "ci": [
+            0.726633851411467,
+            0.8446341066159093
+          ]
+        }
+      },
+      "mean_C": 0.7361643627586679
+    }
+  },
+  "B_proportional_hazards": {
+    "cllmap_score_alone": {
+      "score_z": {
+        "chi2": 0.05743139489610638,
+        "p": 0.8106027765753273
+      }
+    },
+    "n_alone": 335,
+    "cllmap_multivariable": {
+      "score_z": {
+        "chi2": 0.05030707072295209,
+        "p": 0.8225298067996264
+      },
+      "U_CLL": {
+        "chi2": 0.6356897509628351,
+        "p": 0.4252759242493751
+      },
+      "TP53_any": {
+        "chi2": 0.06882116124920318,
+        "p": 0.7930609633311719
+      },
+      "ATM_any": {
+        "chi2": 1.0496908841693162,
+        "p": 0.3055782897462275
+      },
+      "tri12": {
+        "chi2": 0.06961962780171851,
+        "p": 0.7918914083754565
+      },
+      "del13q": {
+        "chi2": 2.2300170531303216,
+        "p": 0.1353523537948839
+      },
+      "NOTCH1mut": {
+        "chi2": 0.37914616402130513,
+        "p": 0.5380605494630184
+      },
+      "SF3B1mut": {
+        "chi2": 1.747742521110643,
+        "p": 0.18616078076507137
+      },
+      "age": {
+        "chi2": 0.7341328993188663,
+        "p": 0.39154682638993066
+      },
+      "male": {
+        "chi2": 1.216694218573781,
+        "p": 0.27001038991527926
+      }
+    },
+    "n_multivariable": 333,
+    "GSE39671_score_alone": {
+      "chi2": 0.6111692792338234,
+      "p": 0.43434789524245365
+    },
+    "GSE22762_score_alone": {
+      "chi2": 4.116476962931503,
+      "p": 0.042467428543835284
+    },
+    "CLLMAP_ICGC_score_alone": {
+      "chi2": 2.7757823709112968,
+      "p": 0.09569988380773281
+    },
+    "CLLMAP_DFCI_score_alone": {
+      "chi2": 0.002181154542842052,
+      "p": 0.9627500729790517
+    }
+  },
+  "C_paired_model4_vs_model1": {
+    "GSE22762": {
+      "n": 70,
+      "C_model4_heldout": 0.768125408229915,
+      "C_model1": 0.7217504898758981,
+      "diff": 0.04637491835401697,
+      "ci": [
+        -0.03890603228842642,
+        0.14035822625715358
+      ],
+      "p_two_sided": 0.293,
+      "spearman_m4_m1": 0.6012947248709648
+    },
+    "CLLMAP_ICGC": {
+      "n": 240,
+      "C_model4_heldout": 0.7134414448489433,
+      "C_model1": 0.6023355869698832,
+      "diff": 0.11110585787906013,
+      "ci": [
+        0.05835533085430052,
+        0.17194236086545986
+      ],
+      "p_two_sided": 0.0,
+      "spearman_m4_m1": 0.4190038021493428
+    },
+    "CLLMAP_DFCI": {
+      "n": 95,
+      "C_model4_heldout": 0.7919782460910945,
+      "C_model1": 0.6883072739632903,
+      "diff": 0.10367097212780418,
+      "ci": [
+        0.021669448194011714,
+        0.18628347367847847
+      ],
+      "p_two_sided": 0.014,
+      "spearman_m4_m1": 0.5497760358342665
+    },
+    "pooled_stratified": {
+      "cohorts": [
+        "GSE22762",
+        "CLLMAP_ICGC",
+        "CLLMAP_DFCI"
+      ],
+      "diff": 0.10638463940056198,
+      "ci": [
+        0.06173264714306105,
+        0.15805236611290757
+      ],
+      "p_two_sided": 0.0
+    }
+  },
+  "D_gene_biology": {
+    "n_genes": 1000,
+    "top25": [
+      {
+        "gene": "DOLK",
+        "weight": -0.0518648858403565,
+        "direction": "later treatment"
+      },
+      {
+        "gene": "SCARNA2",
+        "weight": 0.0466763234325623,
+        "direction": "earlier treatment"
+      },
+      {
+        "gene": "PPP1R3B",
+        "weight": -0.0429928143056915,
+        "direction": "later treatment"
+      },
+      {
+        "gene": "CCT8",
+        "weight": 0.0423794332880909,
+        "direction": "earlier treatment"
+      },
+      {
+        "gene": "CYTH4",
+        "weight": -0.0422865433478854,
+        "direction": "later treatment"
+      },
+      {
+        "gene": "PARPBP",
+        "weight": 0.0397224046300168,
+        "direction": "earlier treatment"
+      },
+      {
+        "gene": "ABHD1",
+        "weight": -0.0391674966884744,
+        "direction": "later treatment"
+      },
+      {
+        "gene": "SON",
+        "weight": -0.0388388916658594,
+        "direction": "later treatment"
+      },
+      {
+        "gene": "CALCOCO2",
+        "weight": -0.0387098381239997,
+        "direction": "later treatment"
+      },
+      {
+        "gene": "HSP90B1",
+        "weight": -0.0386079469497811,
+        "direction": "later treatment"
+      },
+      {
+        "gene": "PXN-AS1",
+        "weight": 0.038596214200788,
+        "direction": "earlier treatment"
+      },
+      {
+        "gene": "KHDRBS2",
+        "weight": 0.0373928110114524,
+        "direction": "earlier treatment"
+      },
+      {
+        "gene": "CRIP3",
+        "weight": -0.037195670293703,
+        "direction": "later treatment"
+      },
+      {
+        "gene": "CLIP2",
+        "weight": -0.0368650381376165,
+        "direction": "later treatment"
+      },
+      {
+        "gene": "SERPINF2",
+        "weight": -0.0366507384377884,
+        "direction": "later treatment"
+      },
+      {
+        "gene": "UBE2E2",
+        "weight": -0.0364441452484355,
+        "direction": "later treatment"
+      },
+      {
+        "gene": "CMTM1",
+        "weight": 0.0354966332650777,
+        "direction": "earlier treatment"
+      },
+      {
+        "gene": "TOR2A",
+        "weight": -0.034868288898354,
+        "direction": "later treatment"
+      },
+      {
+        "gene": "EZH2",
+        "weight": 0.0347961109239262,
+        "direction": "earlier treatment"
+      },
+      {
+        "gene": "LTBP4",
+        "weight": 0.0341594442767862,
+        "direction": "earlier treatment"
+      },
+      {
+        "gene": "MAD1L1",
+        "weight": 0.0341111777552267,
+        "direction": "earlier treatment"
+      },
+      {
+        "gene": "TRIB1",
+        "weight": 0.0337451541645895,
+        "direction": "earlier treatment"
+      },
+      {
+        "gene": "TNFRSF13B",
+        "weight": 0.0335610219099245,
+        "direction": "earlier treatment"
+      },
+      {
+        "gene": "DHRSX",
+        "weight": 0.0334466034724359,
+        "direction": "earlier treatment"
+      },
+      {
+        "gene": "CD48",
+        "weight": -0.0334028532327904,
+        "direction": "later treatment"
+      }
+    ],
+    "known_cll_genes": {
+      "ZAP70": {
+        "rank": 840,
+        "weight": -0.002784158474534
+      },
+      "CRY1": {
+        "rank": 415,
+        "weight": 0.010686970251088
+      },
+      "NRIP1": {
+        "rank": 34,
+        "weight": -0.0309856419762951
+      },
+      "TLE1": {
+        "rank": 203,
+        "weight": 0.0170841668044956
+      },
+      "CD6": {
+        "rank": 545,
+        "weight": -0.0080435609083194
+      },
+      "CD38": {
+        "rank": 502,
+        "weight": -0.0088788643487796
+      },
+      "LAG3": {
+        "rank": 710,
+        "weight": -0.0049775502685638
+      },
+      "COBLL1": {
+        "rank": 101,
+        "weight": 0.0225741815360146
+      }
+    },
+    "known_cll_genes_absent": {
+      "LPL": "not in the 10,668 genes shared by all four cohorts",
+      "SEPTIN10": "not in the 10,668 genes shared by all four cohorts",
+      "SEPT10": "not in the 10,668 genes shared by all four cohorts",
+      "ADAM29": "not in the 10,668 genes shared by all four cohorts",
+      "CLLU1": "not in the 10,668 genes shared by all four cohorts",
+      "MYC": "shared, not among the 1,000 selected",
+      "EGR2": "shared, not among the 1,000 selected",
+      "NOTCH1": "shared, not among the 1,000 selected",
+      "BCL2": "shared, not among the 1,000 selected",
+      "IGF1R": "not in the 10,668 genes shared by all four cohorts",
+      "SF3B1": "shared, not among the 1,000 selected",
+      "ATM": "shared, not among the 1,000 selected",
+      "TP53": "shared, not among the 1,000 selected",
+      "KANK2": "not in the 10,668 genes shared by all four cohorts",
+      "ZNF667": "not in the 10,668 genes shared by all four cohorts",
+      "FMOD": "shared, not among the 1,000 selected",
+      "CHST2": "shared, not among the 1,000 selected",
+      "SOWAHC": "not in the 10,668 genes shared by all four cohorts"
+    },
+    "overlap_published": {
+      "Herold_PS8": {
+        "n_signature": 8,
+        "in_model4": [
+          "MSI2",
+          "MZB1",
+          "NRIP1",
+          "PDE8A",
+          "PLEKHA1",
+          "SFTPB"
+        ],
+        "in_model4_top100": [
+          "NRIP1"
+        ]
+      },
+      "BouSamra_20": {
+        "n_signature": 20,
+        "in_model4": [
+          "WASF2"
+        ],
+        "in_model4_top100": []
+      },
+      "CD6": {
+        "n_signature": 1,
+        "in_model4": [
+          "CD6"
+        ],
+        "in_model4_top100": []
+      },
+      "CLL15_geneset": {
+        "n_signature": 14,
+        "in_model4": [
+          "CNR1",
+          "LTK",
+          "ZAP70"
+        ],
+        "in_model4_top100": []
+      },
+      "Mosquera_290_geneset": {
+        "n_signature": 238,
+        "in_model4": [
+          "ABCA6",
+          "ABCA9",
+          "ABLIM1",
+          "AGPAT2",
+          "AHDC1",
+          "ANTXR2",
+          "APBB2",
+          "ARHGAP44",
+          "ASPSCR1",
+          "AVEN",
+          "BCL7A",
+          "BMP2K",
+          "BRPF3",
+          "C1orf122",
+          "CAMKK2",
+          "CCDC167",
+          "CD22",
+          "CEP70",
+          "CHMP5",
+          "CHST11",
+          "CLEC2B",
+          "CMTM3",
+          "COPE",
+          "COX5A",
+          "COX5B",
+          "CPSF4",
+          "CREB3L2",
+          "CRIP1",
+          "CRIP3",
+          "CRY1",
+          "CYP2U1",
+          "DDHD2",
+          "DNAAF2",
+          "DPYSL2",
+          "ECI1",
+          "FAM126A",
+          "FBXL14",
+          "FBXW11",
+          "FCRL2",
+          "FER1L4",
+          "FKBP5",
+          "GAB1",
+          "GALNT2",
+          "GLCCI1",
+          "GMDS",
+          "GMIP",
+          "GNG2",
+          "GPN3",
+          "GRN",
+          "GSTP1",
+          "HOMER2",
+          "IFT88",
+          "IGSF3",
+          "IRF2BPL",
+          "KHDRBS2",
+          "LRCH1",
+          "LRP5L",
+          "LSM1",
+          "LTK",
+          "MAPK13",
+          "MAST2",
+          "ME2",
+          "METAP1D",
+          "MID1IP1",
+          "MIIP",
+          "MMP14",
+          "MORC3",
+          "MPC1",
+          "MPG",
+          "MRPL15",
+          "MSI2",
+          "MTCH2",
+          "NDUFAB1",
+          "NPLOC4",
+          "NUDCD3",
+          "NUDT3",
+          "ODF3B",
+          "ORAI2",
+          "OSBPL5",
+          "P2RX1",
+          "PAIP2",
+          "PARD6A",
+          "PBX3",
+          "PBXIP1",
+          "PEBP1",
+          "PHEX",
+          "PHTF1",
+          "PMS2P4",
+          "PNMA2",
+          "PYHIN1",
+          "RAD17",
+          "RANBP10",
+          "RBM42",
+          "RBPMS",
+          "REV3L",
+          "RHBDD1",
+          "RIMKLB",
+          "RNF130",
+          "ROGDI",
+          "RPL30",
+          "RTN4",
+          "SEC24D",
+          "SEMA4F",
+          "SERPINF2",
+          "SETD4",
+          "SFT2D1",
+          "SLAMF1",
+          "SLC23A1",
+          "SLC25A1",
+          "SNAP47",
+          "SNX18",
+          "SPAG1",
+          "SPPL2A",
+          "SSSCA1",
+          "ST3GAL1",
+          "ST6GALNAC4",
+          "STT3B",
+          "TBC1D2B",
+          "TGFBR3",
+          "TLE1",
+          "TLK1",
+          "TLR7",
+          "TNFRSF10D",
+          "TNK1",
+          "TRPV2",
+          "TSPO",
+          "TTL",
+          "TULP4",
+          "TWSG1",
+          "UBE2E3",
+          "USP28",
+          "VAMP5",
+          "VPS37A",
+          "VSIG10",
+          "WHSC1L1",
+          "YIF1A",
+          "YPEL1",
+          "ZAP70",
+          "ZBTB34",
+          "ZFAND3",
+          "ZNF236"
+        ],
+        "in_model4_top100": [
+          "BRPF3",
+          "CAMKK2",
+          "CRIP3",
+          "FAM126A",
+          "HOMER2",
+          "KHDRBS2",
+          "MAST2",
+          "ODF3B",
+          "SEC24D",
+          "SERPINF2",
+          "ST6GALNAC4",
+          "VSIG10"
+        ]
+      },
+      "Model1_locked": {
+        "n_signature": 30,
+        "in_model4": [
+          "CRY1",
+          "NRIP1",
+          "SGCE",
+          "TOX2"
+        ],
+        "in_model4_top100": [
+          "NRIP1"
+        ]
+      }
+    },
+    "top50_ighv_associated": {
+      "n_tested": 50,
+      "n_q_lt_0.05": 41,
+      "genes": [
+        "ABHD1",
+        "ARSD",
+        "ARSG",
+        "CALCOCO2",
+        "CASS4",
+        "CD48",
+        "CLIP2",
+        "CMTM1",
+        "CNN3",
+        "CRIP3",
+        "CYTH4",
+        "DGKQ",
+        "DHRSX",
+        "ELMO1",
+        "EZH2",
+        "FAM126A",
+        "GAS8",
+        "HMGN2",
+        "HOMER2",
+        "HSP90B1",
+        "INPP5B",
+        "KHDRBS2",
+        "LMO7",
+        "LTBP4",
+        "MAD1L1",
+        "MAST2",
+        "MPST",
+        "NRIP1",
+        "ODF3B",
+        "PAFAH2",
+        "PXN-AS1",
+        "RPS29",
+        "SCARNA2",
+        "SEC24D",
+        "SERPINF2",
+        "TICAM1",
+        "TIPRL",
+        "TM7SF2",
+        "TNFRSF13B",
+        "TRIB1",
+        "UBE2E2"
+      ]
+    },
+    "weight_share_top100": 0.271178768577186
+  }
+}

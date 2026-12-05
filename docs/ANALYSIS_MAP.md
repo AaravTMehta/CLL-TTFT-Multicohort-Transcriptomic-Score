@@ -26,11 +26,12 @@ One row per pipeline step: what it answers, its registration status, outputs, an
 | `17_heldout_calibration_tdauc` | Calibration slope, td-AUC, KM in every held-out cohort | Post hoc | `results/17_heldout_calibration_tdauc/` | new Dec 4. A second td-AUC condition (≥ 10 event-free patients after the horizon) was added after the first run gave AUC 1.000 at 5 y in GSE22762 (1 control) |
 | steps 11–14, 16, 17 `--variant composition_free` | **Model 4 (main):** the same steps on the composition-free gene set (step 15's dropped genes removed) | Post hoc; main-model choice made after step 15 | `results/<step>_composition_free/`, `models/model4_locked/` | new Dec 4; lock created by step 14 and re-verified on every run |
 | `18_published_signatures` (WP6 + post hoc) | Model 4 vs Herold PS.8, Bou Samra 20, CD6, CLL15 gene set (refit), Model 1 on the same patients; lenient and strict (WP1-style) random references; CLL-map added value and M-CLL C | Post hoc | `results/18_published_signatures/` | new Dec 4. includes Mosquera Orgueira 2019 (290 genes, refit) |
+| `19_model4_checks` | Model 4 reviewer checks: composition cut-off sensitivity (|r| 0.3 / 0.4 / 0.5, full nested rerun), Schoenfeld PH tests, paired bootstrap Model 4 (held-out) vs Model 1 (locked), gene biology (top genes, known CLL genes, IGHV association, overlap with published signatures) | Post hoc | `results/19_model4_checks/` | added Dec 4; cut-off 0.4 asserted to reproduce step 15/11 exactly |
 | `20_readme_figures` | Summary figures | — | `docs/figures/` | from committed results only |
 
 ## Conventions
 
-- **Harrell's C.** Steps 01–04, 07 and 08 use lifelines (as in the locked June pipeline and the registered WP analyses). Steps 05, 06 and 10–18 use scikit-survival. The two differ only in how pairs tied on time are counted (4th decimal).
+- **Harrell's C.** Steps 01–04, 07 and 08 use lifelines (as in the locked June pipeline and the registered WP analyses). Steps 05, 06 and 10–19 use scikit-survival. The two differ only in how pairs tied on time are counted (4th decimal).
 - **Addendum 2** (`prereg/ADDENDUM2.md`) was drafted and committed on Dec 3, 2026 but **never registered** on OSF, and its analyses were not run as written. Steps 15–18 cover related questions but are post hoc and differ from it (marker lists, model analysed, no multicohort random-null equivalence test). See `prereg/README.md`.
 - **CV summaries.** "Fold mean" = mean C over the 50 test folds of 10 × 5-fold CV, and this is what the README figures show. Step 10 also reports a pooled out-of-fold C per repeat (`oof_mean`). The two measures are not interchangeable, so compare models on the same one.
 - **Penalties** are on lifelines' scale (mean partial log-likelihood, features standardised).

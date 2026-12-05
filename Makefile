@@ -48,6 +48,7 @@ optimize: verify
 	$(PY) pipeline/16_bootstrap_added_value.py --variant composition_free
 	$(PY) pipeline/17_heldout_calibration_tdauc.py --variant composition_free
 	$(PY) pipeline/18_published_signatures.py
+	$(PY) pipeline/19_model4_checks.py
 
 # README / docs figures, drawn from results/ only
 figures:
