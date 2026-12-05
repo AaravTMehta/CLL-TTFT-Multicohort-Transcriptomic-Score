@@ -7,7 +7,7 @@
 | Training data | GSE39671 (130/67), GSE22762 GPL570 (70/35), CLL-map ICGC (240/131), CLL-map DFCI (95/47) — 535 patients, 280 treatment events |
 | Genes | 200, ranked by average within-cohort variance (unsupervised; no outcome used for gene choice) |
 | Model | Ridge Cox, penalizer 1 (mean log-likelihood scale), Breslow ties, baseline hazard stratified by cohort |
-| Selection rule | best mean LOCO C over 16 fixed configurations; within 0.005 → fewer genes (`pipeline/14_lock_model3.py`) |
+| Selection rule | best mean LOCO C over 16 fixed configurations; within 0.005 → fewer genes (`pipeline/14_lock_multicohort_model.py`) |
 | Scoring a new cohort | z-score each model gene within the cohort; risk = Σ weight × z (higher = earlier treatment). Needs a batch of samples. |
 
 Files: `model3_locked_weights.csv` (gene, weight), `model3_locked_meta.json`, `SHA256SUMS`. Verify with `sha256sum -c SHA256SUMS`.

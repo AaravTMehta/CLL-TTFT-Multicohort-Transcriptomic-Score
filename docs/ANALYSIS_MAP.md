@@ -19,7 +19,7 @@ One row per pipeline step: what it answers, its registration status, outputs, an
 | `11_multicohort_loco` | Best honest multicohort expression model (nested leave-one-cohort-out) | Post hoc | `results/11_multicohort_loco/` (+ `_microarray_only`) | byte-identical |
 | `12_integrated_cllmap` | Does expression add to IGHV + genomics? | Post hoc | `results/12_integrated_cllmap/` | byte-identical |
 | `13_robustness` | Within-IGHV, adjusted Cox, time from diagnosis, td-AUC, KM | Post hoc | `results/13_robustness/` | byte-identical |
-| `14_lock_model3` | Lock Model 3 by the fixed rule | Post hoc | `results/14_lock_model3/` | regenerated weights = `models/model3_locked` (max diff 1e-16) |
+| `14_lock_multicohort_model` | Lock the multicohort model by the fixed rule (default: Model 3; `--variant composition_free`: Model 4) | Post hoc | `results/14_lock_multicohort_model<_composition_free>/` | regenerated weights = `models/model3_locked` / `models/model4_locked` (max diff 1e-16) |
 | `15_cell_composition` | Is the score driven by non-tumour cell content? (marker sets + rule fixed before analysis) | Post hoc | `results/15_cell_composition/` | new Dec 4 (verdict by rule: major component; tumour-intrinsic signal persists in 3/4 cohorts) |
 | `16_bootstrap_added_value` | Bootstrap CIs for the gain over IGHV / IGHV + genomics (replaces step 12's approximate CIs) | Post hoc | `results/16_bootstrap_added_value/` | new Dec 4 |
 | `17_heldout_calibration_tdauc` | Calibration slope, td-AUC, KM in every held-out cohort | Post hoc | `results/17_heldout_calibration_tdauc/` | new Dec 4. A second td-AUC condition (≥ 10 event-free patients after the horizon) was added after the first run gave AUC 1.000 at 5 y in GSE22762 (1 control) |
@@ -29,7 +29,8 @@ One row per pipeline step: what it answers, its registration status, outputs, an
 
 ## Conventions
 
-- **Harrell's C.** Steps 01–04 use lifelines (as in the locked June pipeline). Steps 05 and 10–14 use scikit-survival. The two differ only in how pairs tied on time are counted (4th decimal).
+- **Harrell's C.** Steps 01–04, 07 and 08 use lifelines (as in the locked June pipeline and the registered WP analyses). Steps 05, 06 and 10–18 use scikit-survival. The two differ only in how pairs tied on time are counted (4th decimal).
+- **Addendum 2** (`prereg/ADDENDUM2.md`) was drafted and committed on Dec 3, 2026 but **never registered** on OSF, and its analyses were not run as written. Steps 15–18 cover related questions but are post hoc and differ from it (marker lists, model analysed, no multicohort random-null equivalence test). See `prereg/README.md`.
 - **CV summaries.** "Fold mean" = mean C over the 50 test folds of 10 × 5-fold CV, and this is what the README figures show. Step 10 also reports a pooled out-of-fold C per repeat (`oof_mean`). The two measures are not interchangeable, so compare models on the same one.
 - **Penalties** are on lifelines' scale (mean partial log-likelihood, features standardised).
 - **Seeds:** 20261202 (registered steps), 20261204 (post hoc steps).

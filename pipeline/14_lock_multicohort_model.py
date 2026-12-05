@@ -8,7 +8,7 @@ Final fit: all four cohorts pooled (535 patients, 280 events), genes z-scored wi
 Every configuration is linear in the z-scored genes, so the lock is a gene -> weight table.
 
 If the model folder does not exist yet, this step creates the lock (weights, meta, SHA256SUMS). Otherwise it
-regenerates the weights into results/14_lock_model3<_variant>/ and asserts they equal the locked ones.
+regenerates the weights into results/14_lock_multicohort_model<_variant>/ and asserts they equal the locked ones.
 Honest performance is the nested estimate from step 11, not the apparent C stored here.
 """
 import hashlib
@@ -49,8 +49,8 @@ else:                 # any other configuration: read the linear weights off the
     nz = np.abs(full_w) > 0
     genes, weights = [g for g, k in zip(GENES, nz) if k], full_w[nz]
 w = pd.DataFrame({"gene": genes, "weight": weights}).sort_values("weight", key=np.abs, ascending=False)
-out = step_dir("14_lock_model3" + A.sfx)
-w.to_csv(out / ("model3_weights_regenerated.csv" if A.variant == "full" else "model_weights_regenerated.csv"), index=False)
+out = step_dir("14_lock_multicohort_model" + A.sfx)
+w.to_csv(out / "weights_regenerated.csv", index=False)
 apparent = {n: cindex(DATA[n][1].time_years.values, DATA[n][1].event.values, DATA[n][0][genes].values @ w.set_index("gene").loc[genes, "weight"].values)
             for n in names}
 

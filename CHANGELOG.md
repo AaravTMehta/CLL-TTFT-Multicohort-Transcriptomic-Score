@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-04 (night) — repository audit
+- New test `tests/test_readme_numbers.py`: every number quoted in the README is checked against `results/` (59 checks). One stale interval fixed (WP3b Model 4: +0.035 to +0.086).
+- `prereg/README.md` now states the status of each file; Addendum 2 was drafted but never registered, and how steps 15–18 differ from it.
+- Step 14 renamed `14_lock_multicohort_model.py` (it locks Models 3 and 4); results folders renamed accordingly.
+- Data guide, analysis map (C-index conventions), model card (untouched-cohort result) and package docs updated.
+
 ## 2026-12-04 (evening) — Model 4 becomes the main model
 - Steps 15–17 added: cell composition (pre-specified markers and decision rule), bootstrap CIs for the gain over IGHV + genomics, held-out calibration / td-AUC / KM.
 - `--variant composition_free` for steps 11–14, 16, 17; **Model 4** locked (`models/model4_locked/`, 1,000 genes). Chosen as main after step 15 because it holds up better after adjustment (HR 1.73 vs 1.49; within M-CLL C 0.674 vs 0.644) at the same held-out accuracy.

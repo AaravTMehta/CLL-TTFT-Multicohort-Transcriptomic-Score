@@ -20,6 +20,8 @@ GSE39671 (130 patients, 67 events; purified CLL cells; U133 Plus 2), GSE22762 GP
 - **CLL-map:** HR 1.73 per SD (1.39–2.16) adjusted for IGHV, TP53, ATM, trisomy 12, del13q, NOTCH1, SF3B1, age and sex; 1.61 (1.27–2.04) when cell-composition scores are added as well. td-AUC 0.81 (2 y), 0.84 (5 y).
 - **Added value (bootstrap 95% CI):** +0.049 C over IGHV + genomics (+0.022 to +0.081).
 - **Subgroups:** mutated IGHV C 0.674 (n 217); unmutated IGHV C 0.551 (n 116).
+- **IGHV:** largely tracks IGHV status (AUC 0.92–0.95 in three independent GEO cohorts), yet adds beyond IGHV in CLL-map (HR 1.84 per SD).
+- **Fully untouched test** (31 GSE22762 U133A/B patients, 21 events, same study as GSE22762): C 0.645 (0.488–0.802). Not better than Model 1 (0.686); too small to be conclusive.
 - **Calibration slope** (held-out): 1.95 / 1.36 / 1.46 (GSE22762 / ICGC / DFCI; predictions too cautious) and 0.32 (GSE39671; too extreme).
 
 ## Known limitations and risks

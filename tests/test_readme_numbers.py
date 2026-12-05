@@ -1,0 +1,89 @@
+"""Every number quoted in README.md must match the committed results (no patient data needed).
+Each entry: (README text that must appear, value computed from results/ formatted the same way)."""
+import json
+from pathlib import Path
+import pytest
+from cllttft.paths import RESULTS, REPO
+
+README = (REPO / "README.md").read_text()
+J = lambda p: json.loads((RESULTS / p).read_text())
+f3 = lambda x: f"{x:.3f}"
+f2 = lambda x: f"{x:.2f}"
+
+
+def ci3(lo, hi):
+    return f"{lo:.3f}–{hi:.3f}"
+
+
+def sgn3(x):
+    return ("+" if x >= 0 else "−") + f"{abs(x):.3f}"
+
+
+def claims():
+    m4 = J("11_multicohort_loco_composition_free/multicohort_loco.json")["nested_loco"]
+    m3 = J("11_multicohort_loco/multicohort_loco.json")["nested_loco"]
+    b4 = J("16_bootstrap_added_value_composition_free/bootstrap_added_value.json")["cv_differences"]
+    r4 = J("13_robustness_composition_free/robustness.json")
+    c15 = J("15_cell_composition/cell_composition.json")
+    s17 = J("17_heldout_calibration_tdauc_composition_free/heldout_calibration_tdauc.json")
+    s18 = J("18_published_signatures/published_signatures.json")
+    w1 = J("03_random_signature_null/random_signature_null.json")
+    w4 = J("04_calibration_tdauc/calibration_tdauc.json")
+    w2b = J("05_cllmap_external_validation/cllmap_external_validation.json")
+    w2a = J("08_u133ab_external_validation/u133ab_external_validation.json")
+    w3 = J("06_ighv_dependence/ighv_dependence.json")
+    w5 = J("07_nested_ranking/nested_ranking.json")
+    out = []
+    # section 1 table: Model 4 and Model 3 nested held-out C with CI
+    for k in ("GSE22762", "CLLMAP_ICGC", "CLLMAP_DFCI", "GSE39671"):
+        out.append((f"{f3(m4[k]['C'])}** ({ci3(*m4[k]['ci'])})", "m4 " + k))
+        out.append((f"{f3(m3[k]['C'])} ({ci3(*m3[k]['ci'])})", "m3 " + k))
+    # Model 1 external C in CLL-map (WP2b)
+    for k in ("ICGC", "DFCI"):
+        out.append((f"{f3(w2b['model1']['by_cohort'][k]['C'])} ({ci3(*w2b['model1']['by_cohort'][k]['ci'])})", "m1 " + k))
+    # added value (bootstrap)
+    for key, txt in (("X-G", "expression score alone"), ("GX-G", "expression added to IGHV + genomics"), ("X-I", "gain over IGHV alone")):
+        d = b4[key]
+        out.append((f"{sgn3(d['diff'])} ({sgn3(d['ci'][0])} to {sgn3(d['ci'][1])})", key))
+    d = b4["GX-X"]
+    out.append((f"{sgn3(d['diff'])}, {sgn3(d['ci'][0])} to {sgn3(d['ci'][1])}", "GX-X"))
+    # adjusted HR, td-AUC, within IGHV
+    hr = r4["cox_multivariable"]["rows"]["score_z"]
+    out.append((f"HR {hr['HR']:.2f} per SD ({hr['lo']:.2f}–{hr['hi']:.2f})", "HR adj"))
+    out.append((f"{r4['td_auc']['2y']:.2f} at 2 years, {r4['td_auc']['5y']:.2f} at 5 years", "tdAUC"))
+    out.append((f"C {f3(r4['C_within_mutated']['C'])}", "C M-CLL"))
+    out.append((f"C {f3(r4['C_within_unmutated']['C'])}", "C U-CLL"))
+    # composition (step 15)
+    fr = c15["filtered_rerun"]["nested"]
+    out.append((" / ".join(f3(fr[k]["C"]) for k in ("GSE39671", "GSE22762", "CLLMAP_ICGC", "CLLMAP_DFCI")), "filtered rerun"))
+    out.append((f"{c15['cllmap_adjusted']['filtered_score__genomics_plus_composition']['HR']:.2f}, p = 7", "HR filtered+comp"))
+    for k, lab in (("GSE22762", "GSE22762 (HR "), ("CLLMAP_ICGC", "ICGC ("), ("CLLMAP_DFCI", "DFCI (")):
+        out.append((f"{lab}{c15['per_cohort'][k]['HR_per_SD_adjusted'][0]:.2f}", "adj HR " + k))
+    out.append((f"{c15['filtered_rerun']['n_genes_dropped']} composition-linked genes", "n dropped"))
+    # calibration table (Model 4)
+    for k, lab in (("GSE22762", "| GSE22762 |"), ("CLLMAP_ICGC", "| CLL-map ICGC |"), ("CLLMAP_DFCI", "| CLL-map DFCI |")):
+        cs = s17[k]["calibration_slope"]
+        out.append((f"{lab} {cs['estimate']:.2f} ({cs['bootstrap_ci'][0]:.2f}–{cs['bootstrap_ci'][1]:.2f})", "slope " + k))
+    # published signatures table (step 18)
+    pc, adj = s18["per_cohort"], s18["cllmap_adjusted"]
+    for name in ("Herold_PS8", "CLL15_geneset", "Mosquera_290_geneset", "CD6", "BouSamra_20", "Model1_locked"):
+        out.append((f"{f3(pc['CLLMAP_ICGC'][name]['C'])}", name + " ICGC"))
+        out.append((f"{f3(pc['CLLMAP_DFCI'][name]['C'])}", name + " DFCI"))
+        out.append((f"{adj[name]['HR_per_SD_adj_IGHV_genomics']:.2f} (p", name + " HR"))
+        out.append((f"{f3(adj[name]['C_within_M_CLL'])}", name + " M-CLL"))
+    # pre-registered
+    out.append((f"p = {w1['nulls']['A_genome_wide']['empirical_p']:.3f}", "WP1 A"))
+    out.append((f"p = {w1['nulls']['B_top100_variance']['empirical_p']:.2f}", "WP1 B"))
+    out.append((f"calibration slope {w4['calibration_slope']['estimate']:.2f}", "WP4 slope"))
+    out.append((f"Model 1 C {f3(w2a['models']['model1']['C'])} ({ci3(*w2a['models']['model1']['ci'])})", "WP2a m1"))
+    out.append((f"Model 2 {f3(w2a['models']['model2']['C'])} ({ci3(*w2a['models']['model2']['ci'])})", "WP2a m2"))
+    out.append((f"Model 4 C {f3(w2a['models']['model4_main']['C'])} ({ci3(*w2a['models']['model4_main']['ci'])})", "WP2a m4"))
+    b = w3["WP3b"]["IGHV"]["model4_main_posthoc"]
+    out.append((f"HR {b['HR_per_SD']:.2f} per SD, {sgn3(b['delta_C'])} C, 95% CI {sgn3(b['delta_C_ci'][0])} to {sgn3(b['delta_C_ci'][1])}", "WP3b m4"))
+    out.append((f"C {w5['mean_C']:.3f} ± {w5['sd_C']:.3f}", "WP5"))
+    return out
+
+
+@pytest.mark.parametrize("text,label", claims())
+def test_readme_number(text, label):
+    assert text in README, f"README is out of date for {label}: expected to find '{text}'"

@@ -34,13 +34,13 @@ optimize: verify
 	$(PY) pipeline/11_multicohort_loco.py --microarray-only
 	$(PY) pipeline/12_integrated_cllmap.py
 	$(PY) pipeline/13_robustness.py
-	$(PY) pipeline/14_lock_model3.py
+	$(PY) pipeline/14_lock_multicohort_model.py
 	$(PY) pipeline/15_cell_composition.py
 	$(PY) pipeline/16_bootstrap_added_value.py
 	$(PY) pipeline/17_heldout_calibration_tdauc.py
 	# main model (Model 4): same steps on the composition-free gene set defined in step 15
 	$(PY) pipeline/11_multicohort_loco.py --variant composition_free
-	$(PY) pipeline/14_lock_model3.py --variant composition_free
+	$(PY) pipeline/14_lock_multicohort_model.py --variant composition_free
 	$(PY) pipeline/12_integrated_cllmap.py --variant composition_free
 	$(PY) pipeline/13_robustness.py --variant composition_free
 	$(PY) pipeline/16_bootstrap_added_value.py --variant composition_free

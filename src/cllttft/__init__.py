@@ -10,6 +10,10 @@ harmonize   cross-platform expression harmonisation for multicohort models
 cox         stratified ridge Cox and univariate score statistics
 metrics     concordance, bootstrap intervals
 validation  repeated cross-validation helpers
-models      locked Model 1 / 2 / 3 loaders and scoring
+loco        multicohort model family and (nested) leave-one-cohort-out validation
+geo         GEO series-matrix reader and probe -> gene collapse
+models      locked Model 1 / 2 / 3 / 4 loaders and scoring
+cli         --variant option shared by the multicohort steps
+plotting    deterministic figure style
 """
 __version__ = "1.0.0"

@@ -1,5 +1,11 @@
 # Pre-registration
 
+| File | Status |
+|---|---|
+| `PREREGISTRATION.md` | **Registered** on OSF: https://osf.io/u5fsh (exact registered text) |
+| `ADDENDUM1.md` | **Registered** on OSF: https://osf.io/vepmd (Model 2) |
+| `ADDENDUM2.md` | **Drafted only, never registered.** Committed Dec 3, 2026 before any of its analyses ran. On Dec 4 the author decided not to register further addenda; its analyses were not run as written. The post hoc steps 15–18 address related questions but differ from it: step 15 uses its own marker lists (fixed in that script before analysis) and analyses the multicohort score rather than Model 1; the multicohort random-null and equivalence tests (A2-2) were not run; step 18 includes signatures refit on GSE39671. Everything from Dec 4 onward is reported as post hoc. |
+
 `PREREGISTRATION.md` is the exact text registered on OSF (Open-Ended Registration, embargoed until submission).
 
 - OSF registration: https://osf.io/u5fsh (Open-Ended Registration; embargoed until 2027-06-02)

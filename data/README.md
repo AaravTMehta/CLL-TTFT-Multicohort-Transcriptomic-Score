@@ -16,13 +16,19 @@ make verify        # checks every file against config/data_manifest.tsv (SHA-256
 
 The two processed GEO files are outputs of the June 2026 pipeline. Their hashes were recorded on Dec 3, 2026, and every analysis checks them before running. Re-running the legacy scripts from the raw GEO series matrices regenerates them.
 
-Also required: `GSE28654_series_matrix.txt.gz` (GEO GSE28654, purified CD19+ CLL cells with IGHV status) and `GPL570.annot.gz` (GEO platform annotation, probe → gene) for step 06.
+Also required (all from GEO; hashes in the manifest):
+
+| File | Used by |
+|---|---|
+| `GSE28654_series_matrix.txt.gz`, `GSE51529-GPL6244_series_matrix.txt.gz`, `GSE9992_series_matrix.txt.gz` | step 06 (WP3a: IGHV-labelled cohorts, no time to treatment) |
+| `GSE22762-GPL96_series_matrix.txt.gz`, `GSE22762-GPL97_series_matrix.txt.gz` | step 08 (WP2a: 31 U133A/B patients) |
+| `GPL570.annot.gz`, `GPL6244.annot.gz`, `GPL96.annot.gz`, `GPL97.annot.gz` | probe → gene annotation for the above |
+| `Mosquera2019_Table_2.xlsx` | step 18 (Mosquera Orgueira 2019, Front Oncol, Supplementary Table 2) |
 
 ## Optional
 
 | File | Used by |
 |---|---|
-| `GSE22762-GPL96_series_matrix.txt.gz`, `GSE22762-GPL97_series_matrix.txt.gz` | WP2a (U133A/B, 31 patients). Script not yet rebuilt, see `docs/ANALYSIS_MAP.md` |
 | `GSE51529-GPL6244_series_matrix.txt.gz` + `GPL6244.annot.gz`, `GSE9992_series_matrix.txt.gz` | remaining WP3a cohorts (IGHV association; no time to treatment) |
 | `GSE22762-GPL570_series_matrix.txt.gz` | regenerates the processed GSE22762 gene matrix with `src/cllttft/geo.py` (verified identical) |
 | `NIHMS1882834-supplement-Knisbacher_SuppTable.xlsx`, `samples.byli0k.tsv`, `scll_icgc_to_cllmap_converter_20220217.tsv` | reference only |
