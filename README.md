@@ -216,6 +216,7 @@ Random gene sets do almost as well. The supervised choice of genes helps clearly
 ├── tests/                   pytest suite (locked hashes, Cox fitter, sanity gates)
 ├── tools/                   check_reproduction.py (used by make check) · make_banner.py (README banner)
 ├── legacy/june2026_pipeline original June–September 2026 pipeline (kept unchanged for the AJH abstract)
+├── legacy/dec2026_model2_development_logs  console logs of the registered Model 2 runs (archival)
 ├── Makefile  pyproject.toml  requirements.txt  CITATION.cff  CHANGELOG.md  LICENSE
 ```
 

@@ -7,6 +7,7 @@
   - Step 19 G: likelihood-ratio tests; genomics is not absorbed by the score (wording fixed). Section 2 now says its expression score is a 200-gene CLL-map CV model and lists the full genomic panel.
   - Composition section labelled as Model 3 (ΔC 0.026–0.098); "fixed before analysis" reworded; CI limitation, step 08 outcome-matched probe rule, Model 1 two values, broken WP1 bullet, 92nd percentile fixed.
   - Makefile: `make all` runs the post hoc block before the registered block (step 06 needs step 11's held-out risks); found by a clean rebuild with results deleted.
+  - Archival Model 2 run logs moved from results/ to legacy/dec2026_model2_development_logs (they are not pipeline outputs; found by the clean rebuild).
   - CLL-map caches keyed by the input's SHA-256; `tests/conftest.py` pins tests to this checkout; manifest `used_by` regenerated from the code.
 - Step 09: Table 1 cohort characteristics (n, events, median TTFT, reverse-KM follow-up, platform, sample type; age, sex, IGHV and lesions in CLL-map). README cohort table.
 - Step 19: Model 4 checks — composition cut-off sensitivity (full nested rerun at |r| 0.3 and 0.5), Schoenfeld PH tests, paired bootstrap vs Model 1, gene-biology profile.
