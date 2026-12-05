@@ -40,7 +40,7 @@ optimize: verify
 	$(PY) pipeline/15_cell_composition.py
 	$(PY) pipeline/16_bootstrap_added_value.py
 	$(PY) pipeline/17_heldout_calibration_tdauc.py
-	# main model (Model 4): same steps on the composition-free gene set defined in step 15
+	# main model (Model 4): same steps on the composition-filtered gene set defined in step 15 (identifier: composition_free)
 	$(PY) pipeline/11_multicohort_loco.py --variant composition_free
 	$(PY) pipeline/14_lock_multicohort_model.py --variant composition_free
 	$(PY) pipeline/12_integrated_cllmap.py --variant composition_free
@@ -49,6 +49,7 @@ optimize: verify
 	$(PY) pipeline/17_heldout_calibration_tdauc.py --variant composition_free
 	$(PY) pipeline/18_published_signatures.py
 	$(PY) pipeline/19_model4_checks.py
+	$(PY) pipeline/21_reviewer_checks.py
 
 # README / docs figures, drawn from results/ only
 figures:

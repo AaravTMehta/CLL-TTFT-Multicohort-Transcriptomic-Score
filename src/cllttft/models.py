@@ -3,7 +3,7 @@
 Model 1  30-gene ridge Cox, GSE39671 only (locked June 2026; hashed Dec 2, 2026; OSF u5fsh)
 Model 2  50-gene ridge Cox, top-50-variance genes, GSE39671 only (locked Dec 2, 2026; OSF vepmd)
 Model 3  200-gene ridge Cox, four cohorts pooled with cohort strata (locked Dec 4, 2026; not pre-registered)
-Model 4  MAIN MODEL. 1,000-gene ridge Cox on the composition-free gene set, four cohorts, cohort strata
+Model 4  MAIN MODEL. 1,000-gene ridge Cox on the composition-filtered gene set, four cohorts, cohort strata
          (locked Dec 4, 2026; not pre-registered)
 Each loader returns a DataFrame indexed by gene with a 'weight' column (and dev_mean / dev_sd where defined).
 """

@@ -24,14 +24,15 @@ One row per pipeline step: what it answers, its registration status, outputs, an
 | `15_cell_composition` | Is the score driven by non-tumour cell content? (marker sets + rule fixed before analysis) | Post hoc | `results/15_cell_composition/` | new Dec 4 (verdict by rule: major component; tumour-intrinsic signal persists in 3/4 cohorts) |
 | `16_bootstrap_added_value` | Bootstrap CIs for the gain over IGHV / IGHV + genomics (replaces step 12's approximate CIs) | Post hoc | `results/16_bootstrap_added_value/` | new Dec 4 |
 | `17_heldout_calibration_tdauc` | Calibration slope, td-AUC, KM in every held-out cohort | Post hoc | `results/17_heldout_calibration_tdauc/` | new Dec 4. A second td-AUC condition (≥ 10 event-free patients after the horizon) was added after the first run gave AUC 1.000 at 5 y in GSE22762 (1 control) |
-| steps 11–14, 16, 17 `--variant composition_free` | **Model 4 (main):** the same steps on the composition-free gene set (step 15's dropped genes removed) | Post hoc; main-model choice made after step 15 | `results/<step>_composition_free/`, `models/model4_locked/` | new Dec 4; lock created by step 14 and re-verified on every run |
+| steps 11–14, 16, 17 `--variant composition_free` | **Model 4 (main):** the same steps on the composition-filtered gene set (step 15's dropped genes removed) | Post hoc; main-model choice made after step 15 | `results/<step>_composition_free/`, `models/model4_locked/` | new Dec 4; lock created by step 14 and re-verified on every run |
 | `18_published_signatures` (WP6 + post hoc) | Model 4 vs Herold PS.8, Bou Samra 20, CD6, CLL15 gene set (refit), Model 1 on the same patients; lenient and strict (WP1-style) random references; CLL-map added value and M-CLL C | Post hoc | `results/18_published_signatures/` | new Dec 4. includes Mosquera Orgueira 2019 (290 genes, refit) |
 | `19_model4_checks` | Model 4 reviewer checks: (A) composition cut-off sensitivity (|r| 0.3 / 0.4 / 0.5, full nested rerun); (B) Schoenfeld PH tests; (C) paired bootstrap, procedure score vs Model 1; (D) gene biology; (E) locked specification uni_1000_p1 in plain LOCO with adjusted HR, cohort-stratified within-IGHV C and paired comparison; (F) random 1,000-gene null; (G) likelihood-ratio tests score vs genomic panel | Post hoc | `results/19_model4_checks/` | added Dec 4 after an independent audit; asserts that cut-off 0.4 reproduces steps 15/11 and that (E) reproduces step 11's plain LOCO |
+| `21_reviewer_checks` | (A) composition filter chosen from training cohorts only, inside every fold (nested procedure + locked specification); (B) single-patient scoring against a fixed same-platform reference cohort; (C) partial CLL-IPI (TP53 4, IGHV 2, age > 65 1; stage and β2-microglobulin unavailable) | Post hoc | `results/21_reviewer_checks/` | added Dec 4 in response to an external review |
 | `20_readme_figures` | Summary figures (Fig 1, Fig 2) and the animated README images (`hero_loco.svg`, `hero_km.svg`) | — | `docs/figures/` | from committed results only |
 
 ## Conventions
 
-- **Harrell's C.** Steps 01–04, 07 and 08 use lifelines (as in the locked June pipeline and the registered WP analyses). Steps 05, 06 and 10–19 use scikit-survival. The two differ only in how pairs tied on time are counted (4th decimal).
+- **Harrell's C.** Steps 01–04, 07 and 08 use lifelines (as in the locked June pipeline and the registered WP analyses). Steps 05, 06 and 10–21 use scikit-survival. The two differ only in how pairs tied on time are counted (4th decimal).
 - **Addendum 2** (`prereg/ADDENDUM2.md`) was drafted and committed on Dec 3, 2026 but **never registered** on OSF, and its analyses were not run as written. Steps 15–18 cover related questions but are post hoc and differ from it (marker lists, model analysed, no multicohort random-null equivalence test). See `prereg/README.md`.
 - **CV summaries.** "Fold mean" = mean C over the 50 test folds of 10 × 5-fold CV, and this is what the README figures show. Step 10 also reports a pooled out-of-fold C per repeat (`oof_mean`). The two measures are not interchangeable, so compare models on the same one.
 - **Penalties** are on lifelines' scale (mean partial log-likelihood, features standardised).
@@ -54,3 +55,7 @@ The pre-move layout is preserved at commit `79a77b0`. Locked files were moved wi
 ## Two kinds of held-out estimate (Models 3 and 4)
 - **Procedure (nested LOCO, step 11):** the training cohorts choose among 16 configurations, so a held-out cohort may be scored by a different configuration from the locked model (Model 4: uni_1000_p1 for GSE39671; all_2000_p10 for GSE22762 and DFCI; pca_10_p0.1 for ICGC). Honest estimate of the method. Used by steps 12–13 and 15–18.
 - **Locked specification (plain LOCO of uni_1000_p1, step 19 E):** describes the published model; slightly optimistic because the configuration was chosen with all four cohorts.
+
+
+## Naming
+The method is called **composition-filtered** in all text. The internal identifier `composition_free` (variant name, results folders, locked-model metadata) is historical and kept unchanged because the locked Model 4 files are hashed.

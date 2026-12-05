@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04 (late) — answers to an external critique
+- Step 21: composition filter chosen from training cohorts only (same accuracy), single-patient scoring against a fixed same-platform reference, partial CLL-IPI comparison.
+- "Composition-free" renamed "composition-filtered" in all text (identifier `composition_free` kept; locked files are hashed). Genomic panel described as IGHV + 12 lesions/mutations + age + sex.
+- Limitations rewritten around six reviewer issues; `docs/REVIEWER_ISSUES.md`; `prereg/ADDENDUM3_DRAFT.md` (prospective validation plan for the locked Model 4, not registered).
+
 ## 2026-12-04 (night) — README front page
 - Final title: "A multicohort transcriptomic score predicts time to first treatment in chronic lymphocytic leukemia independently of IGHV status and genomic risk". Repository renamed to `CLL-TTFT-Multicohort-Transcriptomic-Score` (old URLs redirect); README, CITATION.cff, package metadata and banner updated.
 - Banner now uses two real CLL blood-smear photos from Wikimedia Commons (M. A. Thompson, CC BY-SA 3.0; E. Uthman, CC BY-SA 2.0), slowly panning, zooming and cross-fading (`tools/make_photo_banner.py`; credits and license in `docs/assets/photos/ATTRIBUTION.md`). The drawn illustration and `tools/make_banner.py` were removed.

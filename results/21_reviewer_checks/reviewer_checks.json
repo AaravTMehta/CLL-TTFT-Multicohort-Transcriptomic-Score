@@ -1,0 +1,161 @@
+{
+  "A_training_only_composition_filter": {
+    "GSE39671": {
+      "n_genes_dropped": 438,
+      "overlap_with_global_filter": 363,
+      "procedure": {
+        "chosen": "uni_1000_p1",
+        "C": 0.6379139072847683,
+        "ci": [
+          0.5674040113320741,
+          0.7017079830746118
+        ],
+        "C_global_filter_step11": 0.6422185430463576
+      },
+      "locked_spec": {
+        "C": 0.6379139072847683,
+        "ci": [
+          0.5674040113320741,
+          0.7017079830746118
+        ],
+        "C_global_filter_step19": 0.6422185430463576
+      }
+    },
+    "GSE22762": {
+      "n_genes_dropped": 331,
+      "overlap_with_global_filter": 321,
+      "procedure": {
+        "chosen": "uni_1000_p1",
+        "C": 0.8047028086218158,
+        "ci": [
+          0.7481822760883206,
+          0.8618207965636456
+        ],
+        "C_global_filter_step11": 0.768125408229915
+      },
+      "locked_spec": {
+        "C": 0.8047028086218158,
+        "ci": [
+          0.7481822760883206,
+          0.8618207965636456
+        ],
+        "C_global_filter_step19": 0.8020901371652515
+      }
+    },
+    "CLLMAP_ICGC": {
+      "n_genes_dropped": 496,
+      "overlap_with_global_filter": 376,
+      "procedure": {
+        "chosen": "pca_10_p0.1",
+        "C": 0.7156635620065245,
+        "ci": [
+          0.6713684796806044,
+          0.7585072555825966
+        ],
+        "C_global_filter_step11": 0.7134414448489433
+      },
+      "locked_spec": {
+        "C": 0.7238901233984208,
+        "ci": [
+          0.6818680815988722,
+          0.764796108367968
+        ],
+        "C_global_filter_step19": 0.7264431941752163
+      }
+    },
+    "CLLMAP_DFCI": {
+      "n_genes_dropped": 329,
+      "overlap_with_global_filter": 317,
+      "procedure": {
+        "chosen": "all_200_p10",
+        "C": 0.7848402447314752,
+        "ci": [
+          0.7222836095764272,
+          0.8406910604396155
+        ],
+        "C_global_filter_step11": 0.7919782460910945
+      },
+      "locked_spec": {
+        "C": 0.7895989123045547,
+        "ci": [
+          0.7160118128943366,
+          0.8515953177223151
+        ],
+        "C_global_filter_step19": 0.7902787219578518
+      }
+    },
+    "mean_C_procedure": 0.7357801306611459,
+    "mean_C_locked_spec": 0.7390264379023899
+  },
+  "B_single_patient_fixed_reference": {
+    "CLLMAP_DFCI": {
+      "reference_cohort": "CLLMAP_ICGC",
+      "C_within_batch": 0.7902787219578518,
+      "C_fixed_reference": 0.791638341264446,
+      "ci_fixed_reference": [
+        0.7181360103731531,
+        0.8539487253236052
+      ],
+      "spearman_scores": 0.9942749160134379,
+      "mean_shift_in_SD_of_within_batch_score": 0.06186250891032707
+    },
+    "CLLMAP_ICGC": {
+      "reference_cohort": "CLLMAP_DFCI",
+      "C_within_batch": 0.7264431941752163,
+      "C_fixed_reference": 0.7223771925677273,
+      "ci_fixed_reference": [
+        0.6812614113809011,
+        0.7619209997077062
+      ],
+      "spearman_scores": 0.9934764492439102,
+      "mean_shift_in_SD_of_within_batch_score": 0.23757353023595762
+    },
+    "GSE22762": {
+      "reference_cohort": "GSE39671",
+      "C_within_batch": 0.8020901371652515,
+      "C_fixed_reference": 0.8007838014369693,
+      "ci_fixed_reference": [
+        0.7452863366640522,
+        0.8593929248020121
+      ],
+      "spearman_scores": 0.8745166652086431,
+      "mean_shift_in_SD_of_within_batch_score": -2.7578354797252276
+    },
+    "GSE39671": {
+      "reference_cohort": "GSE22762",
+      "C_within_batch": 0.6422185430463576,
+      "C_fixed_reference": 0.648841059602649,
+      "ci_fixed_reference": [
+        0.5804117386807242,
+        0.7124810416814579
+      ],
+      "spearman_scores": 0.9839790247033278,
+      "mean_shift_in_SD_of_within_batch_score": 0.36564721336793743
+    }
+  },
+  "C_partial_CLL_IPI": {
+    "n": 333,
+    "events": 176,
+    "points": "TP53 aberration 4, unmutated IGHV 2, age > 65 y 1",
+    "unavailable": "clinical stage (Binet/Rai), beta2-microglobulin; IPS-E also needs lymphocyte count and palpable nodes",
+    "C_partial_IPI_stratified": 0.6579281183932346,
+    "C_score_stratified": 0.7342071881606765,
+    "HR_score_adj_partial_IPI": [
+      2.1320473496388463,
+      1.8050778795672116,
+      2.518243646192094
+    ],
+    "p_score_adj": 4.959539878302415e-19,
+    "LR_score_given_partial_IPI": {
+      "chi2": 77.65220663164564,
+      "df": 1,
+      "p": 1.2287894830950383e-18
+    },
+    "risk_groups_n": {
+      "low": 206,
+      "intermediate": 107,
+      "high": 17,
+      "very_high": 3
+    }
+  }
+}

@@ -16,10 +16,10 @@ E  Locked specification. The nested procedure (A-C, steps 11-18) lets the traini
    uni_1000_p1 itself is fit on three cohorts and scores the fourth (plain LOCO of the locked specification;
    slightly optimistic because the specification was chosen with all four cohorts). Held-out C, CLL-map adjusted
    HR, within-IGHV C (cohort-stratified) and the paired comparison with Model 1 are repeated on these scores.
-F  Random-gene null for the multicohort fit: 1,000 random sets of 1,000 composition-free genes, each fit (ridge
+F  Random-gene null for the multicohort fit: 1,000 random sets of 1,000 composition-filtered genes, each fit (ridge
    Cox, penalizer 1, cohort strata) on three cohorts and scored on the fourth. Percentile of the locked
    specification's held-out C.
-G  Likelihood-ratio tests in CLL-map (strata = cohort): the full genomic panel (IGHV, 11 lesions/mutations, age,
+G  Likelihood-ratio tests in CLL-map (strata = cohort): the full genomic panel (IGHV, 12 lesions/mutations, age,
    sex) added to the held-out score, and the held-out score added to the panel.
 """
 import json

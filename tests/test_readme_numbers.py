@@ -104,6 +104,18 @@ def claims():
         out.append((f"| {f3(v['C_locked_spec'])} | {f3(v['null_mean'])} | {f3(v['null_p95'])} | {v['percentile']:.1f} |", "null " + h))
     g = s19["D_gene_biology"]["top50_ighv_associated"]
     out.append((f"{g['n_q_lt_0.05']} of the {g['n_tested']} highest-weight genes", "IGHV genes"))
+    # step 21
+    s21 = J("21_reviewer_checks/reviewer_checks.json")
+    A = s21["A_training_only_composition_filter"]
+    for h in ("GSE39671", "GSE22762", "CLLMAP_ICGC", "CLLMAP_DFCI"):
+        out.append((f"| {A[h]['n_genes_dropped']} | {f3(A[h]['procedure']['C'])} | {f3(A[h]['procedure']['C_global_filter_step11'])} | "
+                    f"{f3(A[h]['locked_spec']['C'])} | {f3(A[h]['locked_spec']['C_global_filter_step19'])} |", "A21 " + h))
+        b21 = s21["B_single_patient_fixed_reference"][h]
+        out.append((f"| {f3(b21['C_within_batch'])} | {f3(b21['C_fixed_reference'])} | {f3(b21['spearman_scores'])} |", "B21 " + h))
+    out.append((f"procedure {f3(A['mean_C_procedure'])} (all-cohort filter", "A21 mean"))
+    c21 = s21["C_partial_CLL_IPI"]
+    out.append((f"C {f3(c21['C_partial_IPI_stratified'])} for the partial CLL-IPI vs {f3(c21['C_score_stratified'])}", "C21 C"))
+    out.append((f"HR {c21['HR_score_adj_partial_IPI'][0]:.2f} per SD ({c21['HR_score_adj_partial_IPI'][1]:.2f}–{c21['HR_score_adj_partial_IPI'][2]:.2f})", "C21 HR"))
     # Table 1 (step 09)
     for r in J("09_cohort_characteristics/cohort_characteristics.json")["ttft_cohorts"]:
         out.append((f"| {r['n']} | {r['events']} | {r['median_ttft_years']:.2f} | {r['median_followup_years']:.2f} |", "T1 " + r["cohort"]))

@@ -17,7 +17,7 @@ Every number in the manuscript must come from one of the files below. Run `make 
 | Table 2 | Multivariable Cox HR (IGHV, TP53, ATM, tri12, del13q, NOTCH1, SF3B1, age, sex) | `results/13_robustness_composition_free/robustness.json` (`cox_multivariable`) | 13 | post hoc |
 | Table 3 | Head-to-head with published signatures | `results/18_published_signatures/published_signatures.json` (`per_cohort`, `cllmap_adjusted`) | 18 | post hoc |
 | Text | Untouched test (31 U133A/B patients) | `results/08_u133ab_external_validation/u133ab_external_validation.json` (`models`) | 08 | registered (Models 1–2); Model 4 post hoc |
-| Text | Cell composition (all-gene score) and the composition-free rerun | `results/15_cell_composition/cell_composition.json` | 15 | post hoc |
+| Text | Cell composition (all-gene score) and the composition-filtered rerun | `results/15_cell_composition/cell_composition.json` | 15 | post hoc |
 | Text | Within-IGHV C, td-AUC, log-rank | `results/13_robustness_composition_free/robustness.json` | 13 | post hoc |
 
 ## Supplement
@@ -31,6 +31,9 @@ Every number in the manuscript must come from one of the files below. Run `make 
 | Main/S | Locked specification held-out C, HR, within-IGHV C, paired vs Model 1 | `results/19_model4_checks/model4_checks.json` (`E_locked_specification`) | 19 | post hoc |
 | Main/S | Random 1,000-gene null | `model4_checks.json` (`F_random_gene_null`) | 19 | post hoc |
 | Text | Likelihood-ratio: score vs genomic panel | `model4_checks.json` (`E_locked_specification.cllmap_*.LR_*`) | 19 | post hoc |
+| S-Table | Training-only composition filter | `results/21_reviewer_checks/reviewer_checks.json` (`A_training_only_composition_filter`) | 21 | post hoc |
+| S-Table | Single-patient scoring with a fixed reference | `reviewer_checks.json` (`B_single_patient_fixed_reference`) | 21 | post hoc |
+| Text | Partial CLL-IPI comparison | `reviewer_checks.json` (`C_partial_CLL_IPI`) | 21 | post hoc |
 | S-Table | Paired Model 4 vs Model 1 | `results/19_model4_checks/model4_checks.json` (`C_paired_model4_vs_model1`) | 19 | post hoc |
 | S-Table | Model 4 genes (ranked) and biology | `results/19_model4_checks/model4_genes_ranked.csv`, `model4_checks.json` (`D_gene_biology`) | 19 | post hoc |
 | S-Table | Clinical/genomic benchmark | `results/10_clinical_genomic_benchmark/` | 10 | post hoc |
@@ -46,6 +49,8 @@ Every number in the manuscript must come from one of the files below. Run `make 
 
 ## Rules for writing
 - Quote held-out numbers for Models 3–4, never the locked model scored on its own training cohorts. Call the nested numbers the *procedure* estimate and the step 19 E numbers the *locked specification*; never call nested numbers "the locked Model 4".
+- Say "composition-filtered", never "composition-free". Say "IGHV + 12 genomic lesions/mutations + age + sex" for the full panel.
+- Disclose that the main gene filter used all four cohorts' expression (transductive, outcome-free) and give the step 21 training-only result.
 - The section 2 added-value numbers (step 12/16) are from a 200-gene score fitted inside CLL-map, not Model 4; say so.
 - State that random 1,000-gene sets come close (step 19 F): claim a multicohort expression score, not a gene signature.
 - Label every post hoc result as post hoc; state that Model 4 was chosen after step 15.

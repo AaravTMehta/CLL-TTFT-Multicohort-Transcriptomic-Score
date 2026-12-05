@@ -1,4 +1,4 @@
-# Model 4 (locked Dec 4, 2026) — MAIN MODEL: composition-free multicohort expression score
+# Model 4 (locked Dec 4, 2026) — MAIN MODEL: composition-filtered multicohort expression score
 
 **Not pre-registered.** Choosing this as the main model was decided on Dec 4, 2026, after the cell-composition analysis (step 15) had been run. Honest performance comes from nested leave-one-cohort-out validation (`pipeline/11_multicohort_loco.py --variant composition_free`), in which each cohort's outcomes never influenced its own model or configuration.
 
