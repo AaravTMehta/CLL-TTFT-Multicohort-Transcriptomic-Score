@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-04 (night) — README front page
+- Final title: "A multicohort transcriptomic score predicts time to first treatment in chronic lymphocytic leukemia independently of IGHV status and genomic risk". Repository renamed to `CLL-TTFT-Multicohort-Transcriptomic-Score` (old URLs redirect); README, CITATION.cff, package metadata and banner updated.
 - Banner now uses two real CLL blood-smear photos from Wikimedia Commons (M. A. Thompson, CC BY-SA 3.0; E. Uthman, CC BY-SA 2.0), slowly panning, zooming and cross-fading (`tools/make_photo_banner.py`; credits and license in `docs/assets/photos/ATTRIBUTION.md`). The drawn illustration and `tools/make_banner.py` were removed.
 - CLAM-style header: logo (`tools/make_logo.py`), TL;DR, two animated images generated from `results/` by step 20 (leave-one-cohort-out with real held-out C; Kaplan-Meier by held-out score tertile in CLL-map), plain-language "How does it work".
 - Step 13 also writes the aggregate Kaplan-Meier tertile curves (`km_tertile_curves.csv`) used by the animation.

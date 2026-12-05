@@ -59,8 +59,8 @@ s = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/19
      f'<rect class="sc" width="180" height="{H}" fill="url(#scan)"/>',
      f'<rect width="{W}" height="{H}" fill="url(#fade)"/>',
      f'<text x="56" y="132" {FONT} font-size="64" font-weight="700" fill="#ffffff" letter-spacing="1">CLL-TTFT</text>',
-     f'<text x="58" y="176" {FONT} font-size="22" fill="#e9dcf7">Transcriptomic prediction of time to first treatment</text>',
-     f'<text x="58" y="204" {FONT} font-size="22" fill="#e9dcf7">in chronic lymphocytic leukemia</text>',
+     f'<text x="58" y="176" {FONT} font-size="22" fill="#e9dcf7">A multicohort transcriptomic score for time to first treatment</text>',
+     f'<text x="58" y="204" {FONT} font-size="22" fill="#e9dcf7">in CLL, independent of IGHV and genomic risk</text>',
      f'<text x="58" y="252" {FONT} font-size="15" fill="#cdbbe8">4 cohorts · 535 patients · microarray + RNA-seq · leave-one-cohort-out validation</text>',
      f'<rect x="{W - 482}" y="{H - 30}" width="470" height="20" rx="4" fill="#140c22" fill-opacity="0.55"/>',
      f'<text x="{W - 20}" y="{H - 16}" text-anchor="end" {FONT} font-size="11" fill="#ffffff">'

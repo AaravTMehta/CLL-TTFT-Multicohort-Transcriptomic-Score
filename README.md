@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AaravTMehta/CLL-TTFT-Transcriptomic-Survival-Model/actions/workflows/tests.yml"><img src="https://github.com/AaravTMehta/CLL-TTFT-Transcriptomic-Survival-Model/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <a href="https://github.com/AaravTMehta/CLL-TTFT-Multicohort-Transcriptomic-Score/actions/workflows/tests.yml"><img src="https://github.com/AaravTMehta/CLL-TTFT-Multicohort-Transcriptomic-Score/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3776AB" alt="Python 3.11+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="MIT license"></a>
   <a href="https://osf.io/u5fsh"><img src="https://img.shields.io/badge/pre--registered-OSF%20u5fsh-0d6efd" alt="Pre-registered on OSF"></a>
@@ -15,7 +15,7 @@
 
 # CLL-TTFT
 
-**Transcriptomic prediction of time to first treatment (TTFT) in chronic lymphocytic leukemia.** Manuscript in preparation; preliminary abstract in *American Journal of Hematology* 101(S4), 2026 (LL&M Congress, PO26).
+**A multicohort transcriptomic score predicts time to first treatment in chronic lymphocytic leukemia independently of IGHV status and genomic risk.** Manuscript in preparation; preliminary abstract in *American Journal of Hematology* 101(S4), 2026 (LL&M Congress, PO26).
 
 [Model card](docs/MODEL_CARD.md) | [Analysis map](docs/ANALYSIS_MAP.md) | [Manuscript map](docs/MANUSCRIPT_MAP.md) | [Reproduce](#reproduce-everything) | [Cite](CITATION.cff)
 
@@ -240,8 +240,8 @@ Random gene sets do almost as well. The supervised choice of genes helps clearly
 Python ≥ 3.11 (results were produced with 3.13.18 on Linux x86-64). Runs on a laptop CPU; no GPU needed.
 
 ```bash
-git clone https://github.com/AaravTMehta/CLL-TTFT-Transcriptomic-Survival-Model.git
-cd CLL-TTFT-Transcriptomic-Survival-Model
+git clone https://github.com/AaravTMehta/CLL-TTFT-Multicohort-Transcriptomic-Score.git
+cd CLL-TTFT-Multicohort-Transcriptomic-Score
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 make install          # = pip install -r requirements.txt && pip install -e . --no-deps
 make test             # runs without patient data (data-dependent tests are skipped)

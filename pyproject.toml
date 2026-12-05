@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cllttft"
 version = "1.0.0"
-description = "Transcriptomic prediction of time to first treatment in chronic lymphocytic leukemia"
+description = "A multicohort transcriptomic score for time to first treatment (TTFT) in chronic lymphocytic leukemia, independent of IGHV status and genomic risk"
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "Aarav Mehta" }]

@@ -1,4 +1,4 @@
-"""cllttft — transcriptomic prediction of time to first treatment (TTFT) in chronic lymphocytic leukemia.
+"""cllttft — a multicohort transcriptomic score for time to first treatment (TTFT) in chronic lymphocytic leukemia.
 
 Modules
 -------
