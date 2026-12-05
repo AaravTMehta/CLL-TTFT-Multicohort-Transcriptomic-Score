@@ -1,6 +1,6 @@
 # Reproduce every result in results/ from the input files listed in config/data_manifest.tsv.
 #   make install   create the environment (exact versions)
-#   make all       run the full pipeline (~35 min on 2 CPUs)
+#   make all       run the full pipeline (~45 min on 2 CPUs)
 #   make check     tests + confirm outputs match the committed versions (data byte-identical, figures pixel-identical)
 # Set CLL_DATA if the inputs are not in data/raw.
 
@@ -23,6 +23,8 @@ core: verify
 	$(PY) pipeline/03_random_signature_null.py
 	$(PY) pipeline/04_calibration_tdauc.py
 	$(PY) pipeline/05_cllmap_external_validation.py
+	$(PY) pipeline/06_ighv_dependence.py
+	$(PY) pipeline/07_nested_ranking.py
 
 # Post hoc multicohort optimisation (Dec 4, 2026): benchmark, Model 3
 optimize: verify

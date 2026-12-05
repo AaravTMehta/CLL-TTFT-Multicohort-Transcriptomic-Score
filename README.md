@@ -140,12 +140,16 @@ Herold PS.8 and the CLL15 genes beat random sets of high-variance genes in CLL-m
 
  the locked 30-gene model beats random genome-wide 30-gene sets (p = 0.005) but not random sets drawn from the 100 most variable genes (p = 0.55). The prognostic signal belongs to a broad, high-variance expression program rather than to the specific genes. External calibration slope 2.58 (predictions too compressed, no overfitting). td-AUC 0.78 / 0.77 / 0.79 at 1 / 2 / 3 years. Model 2 is not better than Model 1 in CLL-map (+0.011, −0.006 to +0.029).
 
+- **WP3 (IGHV):** Models 1–2 are only weakly to partly IGHV-linked (AUC 0.69–0.75 for unmutated vs mutated IGHV) and add a little beyond IGHV in CLL-map (+0.03 C; not significant once age is added). Model 4 (post hoc) largely tracks IGHV (AUC 0.95 in independent GSE28654, 0.90 held-out in CLL-map) **and** adds beyond it (HR 1.84 per SD, +0.059 C, 95% CI +0.033 to +0.085). IGHV-surrogate genes in Model 1: LPL, CRY1, NRIP1, LDOC1, TOX2, ZNF804A.
+- **WP5 (fully nested selection):** C 0.664 ± 0.063 in GSE39671 (10 × 5-fold), in line with the earlier 0.662 ± 0.040.
+- **WP6 (published comparator):** Herold PS.8 in GSE39671: C 0.657 (step 18).
+
 ## Repository layout
 
 ```
 ├── pipeline/                numbered analysis steps (run in order; each writes results/<step>/)
 │   ├── 00_verify_inputs.py              SHA-256 check of every input
-│   ├── 01–05_*.py                       pre-registered analyses, Models 1–2   (OSF u5fsh, vepmd)
+│   ├── 01–07_*.py                       pre-registered analyses, Models 1–2   (OSF u5fsh, vepmd): WP0–WP5
 │   ├── 10–18_*.py                       multicohort Models 3–4, added value, cell composition, calibration, published signatures (post hoc, Dec 2026)
 │   │                                    (steps 11–14, 16, 17 run twice: default = Model 3, --variant composition_free = Model 4)
 │   └── 20_readme_figures.py             figures in this README
@@ -182,7 +186,7 @@ All cohorts are public. The patient-level files are **not** redistributed here. 
 ## Reproduce everything
 
 ```bash
-make all      # ~35 min on 2 CPU cores: verify → steps 01–05 → 10–17 (both variants) → figures
+make all      # ~45 min on 2 CPU cores: verify → steps 01–07 → 10–18 (both variants) → figures
 make check    # tests + confirms every result is byte-identical and every figure pixel-identical to the committed versions
 ```
 
@@ -204,7 +208,7 @@ Genes are z-scored within the cohort you supply, so score a batch of patients (n
 
 | Label | Analyses |
 |---|---|
-| **Registered** (OSF u5fsh, Dec 2, 2026; Addendum 1 vepmd) | Steps 01–05: Model 1 sanity gate, Model 2 development and lock, random-signature null (WP1), calibration and td-AUC (WP4), CLL-map validation (WP2b) |
+| **Registered** (OSF u5fsh, Dec 2, 2026; Addendum 1 vepmd) | Steps 01–07: Model 1 sanity gate, Model 2 development and lock, random-signature null (WP1), calibration and td-AUC (WP4), CLL-map validation (WP2b), IGHV dependence (WP3), fully nested ranking (WP5); WP6 inside step 18. Not yet run: WP2a (U133A/B) and the GSE51529/GSE9992 parts of WP3a (inputs pending) |
 | **Post hoc** (Dec 4, 2026; outcomes of all cohorts already seen) | Steps 10–18 (18 = published-signature benchmark): clinical/genomic benchmark, multicohort Models 3 and 4, integration with IGHV + genomics, robustness, cell composition, bootstrap of added value, held-out calibration. Choosing Model 4 as the main model was decided after the step 15 results were seen |
 
 Steps 03–05 were rebuilt on Dec 4, 2026 because the Dec 2 scripts were not committed. They reproduce the recorded results exactly, apart from bootstrap intervals in step 05 (differences ≤ 0.004; see [`docs/ANALYSIS_MAP.md`](docs/ANALYSIS_MAP.md)).

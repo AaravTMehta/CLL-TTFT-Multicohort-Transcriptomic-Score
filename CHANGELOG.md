@@ -3,6 +3,7 @@
 ## 2026-12-04 (evening) — Model 4 becomes the main model
 - Steps 15–17 added: cell composition (pre-specified markers and decision rule), bootstrap CIs for the gain over IGHV + genomics, held-out calibration / td-AUC / KM.
 - `--variant composition_free` for steps 11–14, 16, 17; **Model 4** locked (`models/model4_locked/`, 1,000 genes). Chosen as main after step 15 because it holds up better after adjustment (HR 1.73 vs 1.49; within M-CLL C 0.674 vs 0.644) at the same held-out accuracy.
+- Steps 06 (WP3, IGHV dependence) and 07 (WP5, fully nested ranking) run as registered; `src/cllttft/geo.py` (series-matrix reader, verified to regenerate the GSE22762 gene matrix).
 - Step 18: head-to-head with published CLL signatures (`config/published_signatures.json`).
 - Shared LOCO code moved to `cllttft.loco`; step 12 saves out-of-fold risks; README banner (original illustration, `tools/make_banner.py`), badges, key-findings table.
 
