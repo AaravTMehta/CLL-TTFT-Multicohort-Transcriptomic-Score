@@ -116,6 +116,25 @@ def claims():
     c21 = s21["C_partial_CLL_IPI"]
     out.append((f"C {f3(c21['C_partial_IPI_stratified'])} for the partial CLL-IPI vs {f3(c21['C_score_stratified'])}", "C21 C"))
     out.append((f"HR {c21['HR_score_adj_partial_IPI'][0]:.2f} per SD ({c21['HR_score_adj_partial_IPI'][1]:.2f}–{c21['HR_score_adj_partial_IPI'][2]:.2f})", "C21 HR"))
+    # step 22
+    s22 = J("22_reviewer_checks_2/reviewer_checks_2.json")
+    h = lambda v: f"{v[0]:.2f} ({v[1]:.2f}–{v[2]:.2f})"
+    A22 = s22["A_expression_clusters"]
+    for sc, k in (("score_z", "IGHV_plus_cluster"), ("lock_z", "IGHV_plus_cluster"), ("score_z", "IGHV_genomics_age_sex_plus_cluster"), ("lock_z", "IGHV_genomics_age_sex_plus_cluster")):
+        out.append((h(A22[sc][k]["HR_per_SD"]), f"A22 {sc} {k}"))
+    for sc in ("score_z", "lock_z"):
+        for k, v in s22["B_epigenetics"][sc].items():
+            out.append((h(v["HR_per_SD"]), f"B22 {sc} {k}"))
+    cv = A22["cv_C"]; d = A22["cv_differences"]
+    out.append((f"IGHV + cluster {f3(cv['I_EC'])} → + score {f3(cv['I_EC_X'])} (ΔC {sgn3(d['I_EC_X-I_EC']['dC'])}, {sgn3(d['I_EC_X-I_EC']['ci'][0])} to {sgn3(d['I_EC_X-I_EC']['ci'][1])})".replace("+−", "−"), "A22 dC I"))
+    C22 = s22["C_competing_risk"]
+    out.append((h(C22["fine_gray_treatment_adj_IGHV_genomics_age_sex"]["sHR"]), "C22 FG"))
+    out.append((h(C22["composite_treatment_or_death_adj_score_z"]["HR"]), "C22 composite"))
+    out.append((f"{C22['died_untreated']} of the {C22['died_untreated'] + C22['censored_alive']} censored", "C22 deaths"))
+    D22 = s22["D_random_effects"]
+    for k, lab in (("procedure", "procedure"), ("locked_specification", "locked specification")):
+        v = D22[k]
+        out.append((f"{lab} {f3(v['pooled_C'])} ({f3(v['ci'][0])}–{f3(v['ci'][1])}), I² {v['I2_percent']:.0f}%", "D22 " + k))
     # Table 1 (step 09)
     for r in J("09_cohort_characteristics/cohort_characteristics.json")["ttft_cohorts"]:
         out.append((f"| {r['n']} | {r['events']} | {r['median_ttft_years']:.2f} | {r['median_followup_years']:.2f} |", "T1 " + r["cohort"]))

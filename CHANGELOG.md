@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05 — second reviewer pass (step 22)
+- Step 22: held-out Model 4 score beyond the published CLL-map expression clusters (statistically independent, HR 1.39–1.55 per SD, but ΔC only +0.004 to +0.010 with CIs including 0); beyond epitype + epiCMIT (HR 1.39) and all public markers together (attenuated, 1.20–1.32); competing risk of death without treatment (Fine-Gray sHR 1.67, composite HR 1.68; conclusions unchanged); random-effects pooled held-out C 0.729 / 0.741 with I² 76–81%; no patient overlap between GSE22762's GPL570 and U133A/B series.
+- Corrected: Rai stage *is* in the public participants file but recorded for only 21 of 335 patients (README, reviewer issues).
+- README section 8 (new), limitations 7–8; reviewer issues 7–13 (13 = Chapaprieta 2025 balance score, open); manuscript and analysis maps; README-number tests for step 22.
+
 ## 2026-12-04 (late) — answers to an external critique
 - Step 21: composition filter chosen from training cohorts only (same accuracy), single-patient scoring against a fixed same-platform reference, partial CLL-IPI comparison.
 - "Composition-free" renamed "composition-filtered" in all text (identifier `composition_free` kept; locked files are hashed). Genomic panel described as IGHV + 12 lesions/mutations + age + sex.

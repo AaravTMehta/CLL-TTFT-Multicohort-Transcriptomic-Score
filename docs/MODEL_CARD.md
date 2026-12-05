@@ -26,6 +26,8 @@ GSE39671 (130 patients, 67 events; blood samples with >90% CLL cells; U133 Plus 
 - **Fully untouched test** (31 GSE22762 U133A/B patients, 21 events, same study as GSE22762): C 0.645 (0.488–0.802). Not better than Model 1 (0.686); too small to be conclusive.
 - **Robustness** (step 19): held-out C is stable across composition cut-offs (mean 0.722 / 0.729 / 0.736 at |r| 0.3 / 0.4 / 0.5); no proportional-hazards departure in CLL-map (p 0.82 adjusted); better than Model 1 on the same patients in CLL-map (pooled +0.106, +0.062 to +0.158).
 - **Training-only composition filter** (step 21): choosing the composition-linked genes from the training cohorts only gives the same held-out accuracy (mean C 0.736 procedure, 0.739 locked specification).
+- **Beyond published expression clusters** (step 22): independent of IGHV + CLL-map expression clusters (HR 1.44 per SD) but adds little discrimination beyond them (ΔC +0.010, CI includes 0).
+- **Competing risk** (step 22): Fine-Gray subdistribution HR 1.67 adjusted for IGHV + genomics; conclusions unchanged.
 - **Single-patient scoring** (step 21): standardising each patient with a fixed same-platform reference cohort keeps C (DFCI 0.792, ICGC 0.722, GSE22762 0.801, GSE39671 0.649), but absolute levels shift when the reference differs in sample type.
 - **Partial CLL-IPI** (TP53, IGHV, age; stage and β2-microglobulin unavailable): C 0.658 vs 0.734 for the score; score HR 2.13 per SD after adjustment (p 5 × 10⁻¹⁹). Not compared with the complete CLL-IPI or IPS-E.
 - **Calibration slope** (held-out): 1.95 / 1.36 / 1.46 (GSE22762 / ICGC / DFCI; predictions too cautious) and 0.32 (GSE39671; too extreme).

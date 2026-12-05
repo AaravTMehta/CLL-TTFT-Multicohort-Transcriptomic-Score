@@ -34,6 +34,11 @@ Every number in the manuscript must come from one of the files below. Run `make 
 | S-Table | Training-only composition filter | `results/21_reviewer_checks/reviewer_checks.json` (`A_training_only_composition_filter`) | 21 | post hoc |
 | S-Table | Single-patient scoring with a fixed reference | `reviewer_checks.json` (`B_single_patient_fixed_reference`) | 21 | post hoc |
 | Text | Partial CLL-IPI comparison | `reviewer_checks.json` (`C_partial_CLL_IPI`) | 21 | post hoc |
+| Main/Table 2 | Score beyond published CLL-map expression clusters (Cox, CV ΔC) | `results/22_reviewer_checks_2/reviewer_checks_2.json` (`A_expression_clusters`) | 22 | post hoc |
+| S-Table | Score beyond epitype / epiCMIT ("everything public" stress test) | `reviewer_checks_2.json` (`B_epigenetics`) | 22 | post hoc |
+| S-Table | Competing risk (Fine-Gray, composite, cumulative incidence) | `reviewer_checks_2.json` (`C_competing_risk`) | 22 | post hoc |
+| Main text | Random-effects pooled held-out C, I², prediction interval | `reviewer_checks_2.json` (`D_random_effects`) | 22 | post hoc |
+| Methods | No patient overlap between GSE22762 platforms | `reviewer_checks_2.json` (`E_gse22762_patient_overlap`) | 22 | descriptive |
 | S-Table | Paired Model 4 vs Model 1 | `results/19_model4_checks/model4_checks.json` (`C_paired_model4_vs_model1`) | 19 | post hoc |
 | S-Table | Model 4 genes (ranked) and biology | `results/19_model4_checks/model4_genes_ranked.csv`, `model4_checks.json` (`D_gene_biology`) | 19 | post hoc |
 | S-Table | Clinical/genomic benchmark | `results/10_clinical_genomic_benchmark/` | 10 | post hoc |
@@ -48,6 +53,7 @@ Every number in the manuscript must come from one of the files below. Run `make 
 | S-Methods | Input provenance (raw GEO rebuild) | `results/00b_rebuild_microarray_inputs/`, `config/data_manifest.tsv` | 00, 00b | — |
 
 ## Rules for writing
+- Do not claim the score is better than, or adds clear discrimination beyond, the CLL-map expression clusters (step 22 A): say it is statistically independent of them but largely recaptures their information.
 - Quote held-out numbers for Models 3–4, never the locked model scored on its own training cohorts. Call the nested numbers the *procedure* estimate and the step 19 E numbers the *locked specification*; never call nested numbers "the locked Model 4".
 - Say "composition-filtered", never "composition-free". Say "IGHV + 12 genomic lesions/mutations + age + sex" for the full panel.
 - Disclose that the main gene filter used all four cohorts' expression (transductive, outcome-free) and give the step 21 training-only result.
