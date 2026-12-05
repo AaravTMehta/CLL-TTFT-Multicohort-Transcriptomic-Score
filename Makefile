@@ -27,6 +27,7 @@ core: verify
 	$(PY) pipeline/06_ighv_dependence.py
 	$(PY) pipeline/07_nested_ranking.py
 	$(PY) pipeline/08_u133ab_external_validation.py
+	$(PY) pipeline/09_cohort_characteristics.py
 
 # Post hoc multicohort optimisation (Dec 4, 2026): benchmark, Model 3
 optimize: verify

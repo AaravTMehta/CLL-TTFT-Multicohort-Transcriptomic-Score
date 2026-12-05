@@ -1,0 +1,6 @@
+cohort,platform,sample,centre,time_origin,n,events,events_pct,median_ttft_years,median_ttft_95ci,median_followup_years,role,age_median,age_iqr,male_pct,IGHV_unmutated_pct,IGHV_known,genomic_lesion_pct
+GSE39671,Affymetrix U133 Plus 2.0,"blood leukemia cells, >90% CD5+CD19+",UCSD (MILE study),sample date,130,67,51.5,4.91,"[2.87, 7.17]",4.88,development (Models 1-2); training/held-out (Models 3-4),,,,,,
+GSE22762 (GPL570),Affymetrix U133 Plus 2.0,PBMC,Munich (Herold et al.),sample date,70,35,50.0,2.25,"[1.33, 5.45]",3.14,external (Model 1); training/held-out (Models 3-4),,,,,,
+GSE22762 (U133A+B),Affymetrix U133A + U133B,PBMC,Munich (Herold et al.),sample date,31,21,67.7,1.56,"[0.63, 4.16]",2.95,external (WP2a); untouched for Models 3-4,,,,,,
+CLL-map ICGC,RNA-seq (TPM),CLL cells (CLL-map),ICGC Spain,sample date,240,131,54.6,3.74,"[2.38, 7.23]",7.19,external (Models 1-2); training/held-out (Models 3-4),67.5,"[59.75, 75.0]",64.6,36.1,238.0,"{'TP53_any': 4.6, 'ATM_any': 8.0, 'tri12': 13.0, 'del13q': 49.6, 'NOTCH1mut': 11.8, 'SF3B1mut': 11.3}"
+CLL-map DFCI,RNA-seq (TPM),CLL cells (CLL-map),Dana-Farber,sample date,95,47,49.5,10.74,"[4.73, 12.37]",9.88,external (Models 1-2); training/held-out (Models 3-4),60.0,"[51.0, 67.0]",54.7,31.6,95.0,"{'TP53_any': 9.5, 'ATM_any': 6.3, 'tri12': 12.6, 'del13q': 52.6, 'NOTCH1mut': 9.5, 'SF3B1mut': 9.5}"

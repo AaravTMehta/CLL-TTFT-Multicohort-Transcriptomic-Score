@@ -1,0 +1,141 @@
+{
+  "ttft_cohorts": [
+    {
+      "cohort": "GSE39671",
+      "platform": "Affymetrix U133 Plus 2.0",
+      "sample": "blood leukemia cells, >90% CD5+CD19+",
+      "centre": "UCSD (MILE study)",
+      "time_origin": "sample date",
+      "n": 130,
+      "events": 67,
+      "events_pct": 51.5,
+      "median_ttft_years": 4.91,
+      "median_ttft_95ci": [
+        2.87,
+        7.17
+      ],
+      "median_followup_years": 4.88,
+      "role": "development (Models 1-2); training/held-out (Models 3-4)"
+    },
+    {
+      "cohort": "GSE22762 (GPL570)",
+      "platform": "Affymetrix U133 Plus 2.0",
+      "sample": "PBMC",
+      "centre": "Munich (Herold et al.)",
+      "time_origin": "sample date",
+      "n": 70,
+      "events": 35,
+      "events_pct": 50.0,
+      "median_ttft_years": 2.25,
+      "median_ttft_95ci": [
+        1.33,
+        5.45
+      ],
+      "median_followup_years": 3.14,
+      "role": "external (Model 1); training/held-out (Models 3-4)"
+    },
+    {
+      "cohort": "GSE22762 (U133A+B)",
+      "platform": "Affymetrix U133A + U133B",
+      "sample": "PBMC",
+      "centre": "Munich (Herold et al.)",
+      "time_origin": "sample date",
+      "n": 31,
+      "events": 21,
+      "events_pct": 67.7,
+      "median_ttft_years": 1.56,
+      "median_ttft_95ci": [
+        0.63,
+        4.16
+      ],
+      "median_followup_years": 2.95,
+      "role": "external (WP2a); untouched for Models 3-4"
+    },
+    {
+      "cohort": "CLL-map ICGC",
+      "platform": "RNA-seq (TPM)",
+      "sample": "CLL cells (CLL-map)",
+      "centre": "ICGC Spain",
+      "time_origin": "sample date",
+      "n": 240,
+      "events": 131,
+      "events_pct": 54.6,
+      "median_ttft_years": 3.74,
+      "median_ttft_95ci": [
+        2.38,
+        7.23
+      ],
+      "median_followup_years": 7.19,
+      "role": "external (Models 1-2); training/held-out (Models 3-4)",
+      "age_median": 67.5,
+      "age_iqr": [
+        59.75,
+        75.0
+      ],
+      "male_pct": 64.6,
+      "IGHV_unmutated_pct": 36.1,
+      "IGHV_known": 238,
+      "genomic_lesion_pct": {
+        "TP53_any": 4.6,
+        "ATM_any": 8.0,
+        "tri12": 13.0,
+        "del13q": 49.6,
+        "NOTCH1mut": 11.8,
+        "SF3B1mut": 11.3
+      }
+    },
+    {
+      "cohort": "CLL-map DFCI",
+      "platform": "RNA-seq (TPM)",
+      "sample": "CLL cells (CLL-map)",
+      "centre": "Dana-Farber",
+      "time_origin": "sample date",
+      "n": 95,
+      "events": 47,
+      "events_pct": 49.5,
+      "median_ttft_years": 10.74,
+      "median_ttft_95ci": [
+        4.73,
+        12.37
+      ],
+      "median_followup_years": 9.88,
+      "role": "external (Models 1-2); training/held-out (Models 3-4)",
+      "age_median": 60.0,
+      "age_iqr": [
+        51.0,
+        67.0
+      ],
+      "male_pct": 54.7,
+      "IGHV_unmutated_pct": 31.6,
+      "IGHV_known": 95,
+      "genomic_lesion_pct": {
+        "TP53_any": 9.5,
+        "ATM_any": 6.3,
+        "tri12": 12.6,
+        "del13q": 52.6,
+        "NOTCH1mut": 9.5,
+        "SF3B1mut": 9.5
+      }
+    }
+  ],
+  "ighv_cohorts_step06": [
+    {
+      "cohort": "GSE28654",
+      "platform": "U133 Plus 2.0",
+      "sample": "CD19+ purified",
+      "n_with_IGHV": 89
+    },
+    {
+      "cohort": "GSE51529",
+      "platform": "HuGene 1.0 ST",
+      "sample": "CLL cells",
+      "n_with_IGHV": 216
+    },
+    {
+      "cohort": "GSE9992",
+      "platform": "U133A",
+      "sample": "CLL cells",
+      "n_with_IGHV": 60
+    }
+  ]
+}

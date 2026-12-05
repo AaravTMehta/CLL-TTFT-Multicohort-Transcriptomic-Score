@@ -81,6 +81,9 @@ def claims():
     b = w3["WP3b"]["IGHV"]["model4_main_posthoc"]
     out.append((f"HR {b['HR_per_SD']:.2f} per SD, {sgn3(b['delta_C'])} C, 95% CI {sgn3(b['delta_C_ci'][0])} to {sgn3(b['delta_C_ci'][1])}", "WP3b m4"))
     out.append((f"C {w5['mean_C']:.3f} ± {w5['sd_C']:.3f}", "WP5"))
+    # Table 1 (step 09)
+    for r in J("09_cohort_characteristics/cohort_characteristics.json")["ttft_cohorts"]:
+        out.append((f"| {r['n']} | {r['events']} | {r['median_ttft_years']:.2f} | {r['median_followup_years']:.2f} |", "T1 " + r["cohort"]))
     return out
 
 

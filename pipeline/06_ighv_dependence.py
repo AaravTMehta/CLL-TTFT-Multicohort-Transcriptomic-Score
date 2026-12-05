@@ -69,7 +69,9 @@ def geo_labels():
     pid, rep = S.title.str.split("_").str[0], S.title.str.split("_").str[-1]
     first = ~pid.duplicated(keep="first")
     lab = S["sex"].str.extract(r"VH status: (\w+)")[0].map({"unmut": 1, "mut": 0}).where(first)
-    yield "GSE9992", Xg, lab, "first array per patient; possible patient overlap with GSE51529 (same group) not checkable"
+    yield "GSE9992", Xg, lab, ("GEO lists 60 distinct patient codes, so all 60 arrays are used (the WP0 note of 51 patients / 60 arrays "
+                               "could not be confirmed from GEO; deviation from the registered 'first array per patient'); possible "
+                               "patient overlap with GSE51529 (same group) not checkable")
 
 
 for coh, Xg, lab, note in geo_labels():

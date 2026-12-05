@@ -70,7 +70,7 @@
       "n": 60,
       "unmutated": 36,
       "excluded": 0,
-      "note": "first array per patient; possible patient overlap with GSE51529 (same group) not checkable",
+      "note": "GEO lists 60 distinct patient codes, so all 60 arrays are used (the WP0 note of 51 patients / 60 arrays could not be confirmed from GEO; deviation from the registered 'first array per patient'); possible patient overlap with GSE51529 (same group) not checkable",
       "model1": {
         "auc": 0.59375,
         "ci": [

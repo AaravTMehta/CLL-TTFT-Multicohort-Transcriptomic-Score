@@ -68,6 +68,20 @@ flowchart LR
 4. **Lock.** The final model (Model 4, 1,000 genes) is refitted on all four cohorts with a stratified ridge Cox model (a separate baseline hazard per cohort) and hashed. Model 3 (all genes) is kept as a comparator.
 5. **Test added value.** In CLL-map the score is compared with, and combined with, IGHV, FISH lesions and driver mutations.
 
+## Cohorts
+
+Five time-to-first-treatment cohorts (Table 1; step 09). Time runs from the sample date. Follow-up is the reverse Kaplan-Meier median.
+
+| Cohort | Platform · sample | n | Events | Median TTFT (y) | Median follow-up (y) | Use |
+|---|---|---|---|---|---|---|
+| GSE39671 | U133 Plus 2 · >90% CLL cells | 130 | 67 | 4.91 | 4.88 | training / held-out |
+| GSE22762 | U133 Plus 2 · PBMC | 70 | 35 | 2.25 | 3.14 | training / held-out |
+| CLL-map ICGC | RNA-seq · CLL cells | 240 | 131 | 3.74 | 7.19 | training / held-out |
+| CLL-map DFCI | RNA-seq · CLL cells | 95 | 47 | 10.74 | 9.88 | training / held-out |
+| GSE22762 U133A+B | U133A + B · PBMC | 31 | 21 | 1.56 | 2.95 | untouched by Models 3–4 |
+
+Age, sex, IGHV status and genomic lesions are recorded only in CLL-map (IGHV unmutated: ICGC 36.1%, DFCI 31.6%); the GEO cohorts have none of them. Full table: [`results/09_cohort_characteristics/`](results/09_cohort_characteristics).
+
 ## Main results
 
 All numbers are produced by `make all` and stored in [`results/`](results); each one maps to a pipeline step in the [analysis map](docs/ANALYSIS_MAP.md).
@@ -211,7 +225,7 @@ Genes are z-scored within the cohort you supply, so score a batch of patients (n
 
 | Label | Analyses |
 |---|---|
-| **Registered** (OSF u5fsh, Dec 2, 2026; Addendum 1 vepmd) | Steps 01–08: Model 1 sanity gate, Model 2 development and lock, random-signature null (WP1), calibration and td-AUC (WP4), CLL-map validation (WP2b), IGHV dependence (WP3, all four cohorts), fully nested ranking (WP5), U133A/B validation (WP2a); WP6 inside step 18. All registered analyses are complete |
+| **Registered** (OSF u5fsh, Dec 2, 2026; Addendum 1 vepmd) | Steps 01–08 (09 = descriptive Table 1): Model 1 sanity gate, Model 2 development and lock, random-signature null (WP1), calibration and td-AUC (WP4), CLL-map validation (WP2b), IGHV dependence (WP3, all four cohorts), fully nested ranking (WP5), U133A/B validation (WP2a); WP6 inside step 18. All registered analyses are complete |
 | **Post hoc** (Dec 4, 2026; outcomes of all cohorts already seen) | Steps 10–18 (18 = published-signature benchmark): clinical/genomic benchmark, multicohort Models 3 and 4, integration with IGHV + genomics, robustness, cell composition, bootstrap of added value, held-out calibration. Choosing Model 4 as the main model was decided after the step 15 results were seen |
 
 Steps 03–05 were rebuilt on Dec 4, 2026 because the Dec 2 scripts were not committed. They reproduce the recorded results exactly, apart from bootstrap intervals in step 05 (differences ≤ 0.004; see [`docs/ANALYSIS_MAP.md`](docs/ANALYSIS_MAP.md)).
