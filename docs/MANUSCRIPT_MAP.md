@@ -62,6 +62,7 @@ Every number in the manuscript must come from one of the files below. Run `make 
 | S-Methods | Input provenance (raw GEO rebuild) | `results/00b_rebuild_microarray_inputs/`, `config/data_manifest.tsv` | 00, 00b | — |
 
 ## Rules for writing
+- Pitch, title, abstract draft, Results order and reviewer answers: see `FRAMING.md`.
 - Lead with the cohort-level held-out C values, then the pooled estimate with I² and the prediction interval. Say that bootstrap intervals condition on the fitted scores.
 - Keep the three evaluations of Model 4 apart in the abstract and Fig 1: nested procedure (0.642–0.792), locked specification refit (optimistic: configuration chosen with all cohorts), final locked weights (31 same-study patients, C 0.645, 0.488–0.802). State that Model 4 was developed post hoc, that the OSF registrations cover Models 1–2 only, and that the Model 4 addenda are drafts.
 - Added value over the strongest comparators comes from step 24 (fully nested). Say that the nested score is trained partly on same-cohort patients and that a transported score adds about +0.01 beyond IGHV + clusters (exploratory). Never present the step 22 A(2) or step 23 F ΔC as confirmatory.
