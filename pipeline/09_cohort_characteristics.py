@@ -1,5 +1,7 @@
 """Step 09 — Cohort characteristics (manuscript Table 1). Descriptive only.
 
+Includes, per cohort, the time origin (and how it is known), event, censoring and treatment status at sampling.
+
 Per time-to-first-treatment cohort: platform, sample type, centre, time origin, n, treatment events, median TTFT
 (Kaplan-Meier, with 95% CI), median follow-up (reverse Kaplan-Meier), and, where recorded, age, sex, IGHV status and
 genomic lesions. GEO microarray cohorts carry no IGHV, age or sex. Also listed: the IGHV-labelled cohorts used in
@@ -29,9 +31,24 @@ def km(t, e):
 
 
 rows = []
+# Endpoint definitions per cohort (added Dec 6, 2026 after external review): time origin and how it is known,
+# event, censoring, and treatment status at sampling.
+DEF = {
+    "GSE39671": {"time_origin": "sample date", "time_origin_source": "GEO field 'sampling time to first treatment (years)'; GEO summary: 'from the time of sample collection'",
+                 "event": "first treatment (GEO 'treatment event')", "censoring": "last follow-up without treatment (GEO)",
+                 "untreated_at_sampling": "yes: 'had not received prior therapy for CLL' (GEO overall design)"},
+    "GSE22762": {"time_origin": "assumed sample date (NOT stated)", "time_origin_source": "GEO gives 'time to treatment (days)' and 'overall survival (days)' without an origin; source methods (Herold 2011) not accessible; internal checks consistent with sampling (step 25)",
+                 "event": "treatment (GEO 'treatment status'); first vs next treatment not stated", "censoring": "last follow-up without treatment (GEO)",
+                 "untreated_at_sampling": "not stated in GEO; Herold's array cohort was 83% treatment-naive and 17% pretreated (Haematologica 2021, doi 10.3324/haematol.2020.251561); 37 of 107 GPL570 patients have no time to treatment"},
+    "CLL-map": {"time_origin": "sample date", "time_origin_source": "CLL-map treatment start days are recorded relative to the sample (start_days_from_samp)",
+                "event": "first treatment starting > 0 days after the sample", "censoring": "last follow-up (os_days) without treatment; deaths without treatment censored (competing-risk check in step 22)",
+                "untreated_at_sampling": "yes: treatment_status_at_samp = Untreated and no treatment on or before the sample day"}}
+
+
 def add(name, platform, sample, centre, t, e, extra=None):
     med, ci, fu = km(t, e)
-    r = {"cohort": name, "platform": platform, "sample": sample, "centre": centre, "time_origin": "sample date",
+    key = "CLL-map" if name.startswith("CLL-map") else name.split(" ")[0]
+    r = {"cohort": name, "platform": platform, "sample": sample, "centre": centre, **DEF[key],
          "n": int(len(t)), "events": int(np.sum(e)), "events_pct": round(100 * float(np.mean(e)), 1),
          "median_ttft_years": med, "median_ttft_95ci": ci, "median_followup_years": fu}
     r.update(extra or {}); rows.append(r)

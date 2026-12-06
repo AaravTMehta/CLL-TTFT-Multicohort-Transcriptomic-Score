@@ -1,4 +1,4 @@
-# Manuscript → results map (results frozen Dec 4, 2026 at commit 2faebd4)
+# Manuscript → results map (results frozen Dec 4, 2026 at commit 2faebd4; steps 24–26 and the Table 1 definitions added Dec 6, 2026 in answer to an external referee)
 
 Freeze check: a fresh clone with `results/` and `docs/figures/` deleted, then `make all` and `make check`, regenerated every file in `results/`, `models/` and `docs/figures/` exactly (data byte-identical, PNGs pixel-identical); 101 tests passed with patient data.
 
@@ -9,11 +9,16 @@ Every number in the manuscript must come from one of the files below. Run `make 
 
 | Item | Content | Source file (key) | Step | Status |
 |---|---|---|---|---|
-| Table 1 | Cohort characteristics | `results/09_cohort_characteristics/table1_cohorts.csv`, `cohort_characteristics.json` | 09 | descriptive |
-| Fig 1 | Held-out C per cohort: Model 4 locked specification (step 19 E), Model 4 and Model 3 procedures (nested), locked Model 1 (Model 1 in GSE22762 from the Sept 2026 revision; see step 20) | `docs/figures/fig1_heldout_discrimination.png`; numbers in `results/11_multicohort_loco_composition_free/multicohort_loco.json` (`nested_loco`) | 11, 20 | post hoc |
+| Table 1 | Cohort characteristics, with each cohort's time origin (and how it is known), event and censoring definitions, treatment status at sampling, sample type and follow-up | `results/09_cohort_characteristics/table1_cohorts.csv`, `cohort_characteristics.json` | 09 | descriptive |
+| Fig 1 | Held-out C per cohort, **cohort-level estimates first** (pooled C with I² second), with the three evaluations labelled separately — (1) nested procedure, (2) locked specification refit, (3) final locked weights in the 31 U133A/B patients: Model 4 locked specification (step 19 E), Model 4 and Model 3 procedures (nested), locked Model 1 (Model 1 in GSE22762 from the Sept 2026 revision; see step 20) | `docs/figures/fig1_heldout_discrimination.png`; numbers in `results/11_multicohort_loco_composition_free/multicohort_loco.json` (`nested_loco`) | 11, 20 | post hoc |
 | Fig 2 | CLL-map: expression score vs IGHV, genomics and their combinations (10 × 5-fold CV) | `docs/figures/fig2_cllmap_benchmark.png`; `results/12_integrated_cllmap_composition_free/integrated_cllmap.json` | 12, 20 | post hoc |
 | Fig 3 | Kaplan-Meier by held-out tertile, per cohort and within IGHV | `results/17_heldout_calibration_tdauc_composition_free/km_heldout_by_cohort.png`, `results/13_robustness_composition_free/km_within_ighv.png` | 13, 17 | post hoc |
-| Table 2 | Added value over IGHV and genomics (ΔC, bootstrap CI) | `results/16_bootstrap_added_value_composition_free/bootstrap_added_value.json` (`cv_differences`: X-G, GX-G, X-I, GX-X) | 16 | post hoc |
+| Table 2 | **Strongest comparators, fully nested:** Model 4 recipe vs IGHV, IGHV + CLL-map expression clusters, IGHV + genomics, IGHV + genomics + clusters (ΔC, bootstrap CI) | `results/24_nested_added_value/nested_added_value.json` (`C_mean_over_repeats`, `differences`) | 24 | post hoc |
+| Table 2 | Single gene LPL vs Model 4 (per cohort and pooled) | `results/23_technical_qc/technical_qc.json` (`A_single_genes`) | 23 | post hoc |
+| Table 2 / text | Random 1,000-gene null | `results/19_model4_checks/model4_checks.json` (`F_random_gene_null`) | 19 | post hoc |
+| S-Table | Separate 200-gene score vs IGHV + genomics (label as a separate 200-gene score, not Model 4) | `results/16_bootstrap_added_value_composition_free/bootstrap_added_value.json` (`cv_differences`: X-G, GX-G, X-I, GX-X) | 16 | post hoc |
+| Text / S-Table | GSE22762 time-origin checks; headline results without GSE22762; U133A/B test with a specification trained without GSE22762 | `results/25_gse22762_time_origin/gse22762_time_origin.json` | 25 | post hoc |
+| Text | Attempted independent test (GSE123075): plan and failed annotation gate | `prereg/ADDENDUM4_GSE123075_PLAN.md`, `results/26_gse123075_independent_test/feasibility.json` | 26 | planned before outcome access; not registered |
 | Table 2 | Multivariable Cox HR (IGHV, TP53, ATM, tri12, del13q, NOTCH1, SF3B1, age, sex) | `results/13_robustness_composition_free/robustness.json` (`cox_multivariable`) | 13 | post hoc |
 | Table 3 | Head-to-head with published signatures | `results/18_published_signatures/published_signatures.json` (`per_cohort`, `cllmap_adjusted`) | 18 | post hoc |
 | Text | Untouched test (31 U133A/B patients) | `results/08_u133ab_external_validation/u133ab_external_validation.json` (`models`) | 08 | registered (Models 1–2); Model 4 post hoc |
@@ -34,7 +39,7 @@ Every number in the manuscript must come from one of the files below. Run `make 
 | S-Table | Training-only composition filter | `results/21_reviewer_checks/reviewer_checks.json` (`A_training_only_composition_filter`) | 21 | post hoc |
 | S-Table | Single-patient scoring with a fixed reference | `reviewer_checks.json` (`B_single_patient_fixed_reference`) | 21 | post hoc |
 | Text | Partial CLL-IPI comparison | `reviewer_checks.json` (`C_partial_CLL_IPI`) | 21 | post hoc |
-| Main/Table 2 | Score beyond published CLL-map expression clusters (Cox, CV ΔC) | `results/22_reviewer_checks_2/reviewer_checks_2.json` (`A_expression_clusters`) | 22 | post hoc |
+| Main/Table 2 | Score beyond published CLL-map expression clusters (Cox HRs; the CV ΔC here is **exploratory** — scores generated before the splits; use step 24 for ΔC) | `results/22_reviewer_checks_2/reviewer_checks_2.json` (`A_expression_clusters`) | 22 | post hoc |
 | S-Table | Score beyond epitype / epiCMIT ("everything public" stress test) | `reviewer_checks_2.json` (`B_epigenetics`) | 22 | post hoc |
 | S-Table | Competing risk (Fine-Gray, composite, cumulative incidence) | `reviewer_checks_2.json` (`C_competing_risk`) | 22 | post hoc |
 | Main text | Random-effects pooled held-out C, I², prediction interval | `reviewer_checks_2.json` (`D_random_effects`) | 22 | post hoc |
@@ -42,7 +47,7 @@ Every number in the manuscript must come from one of the files below. Run `make 
 | Table 2 / text | Single known genes (LPL etc.) vs Model 4 | `results/23_technical_qc/technical_qc.json` (`A_single_genes`) | 23 | post hoc |
 | S-Table | Uno's C and truncated Harrell's C at 3 / 5 y | `technical_qc.json` (`B_censoring_robust_C`) | 23 | post hoc |
 | Methods | Sex QC, duplicate-profile QC, missing data | `technical_qc.json` (`C_sex_qc`, `D_duplicate_profiles`, `E_missing_data`) | 23 | QC |
-| Text | Seed stability of CV ΔC | `technical_qc.json` (`F_seed_stability`) | 23 | post hoc |
+| Text | Seed stability of CV ΔC (exploratory; same dependency as step 22 A) | `technical_qc.json` (`F_seed_stability`) | 23 | post hoc |
 | S-Table | Paired Model 4 vs Model 1 | `results/19_model4_checks/model4_checks.json` (`C_paired_model4_vs_model1`) | 19 | post hoc |
 | S-Table | Model 4 genes (ranked) and biology | `results/19_model4_checks/model4_genes_ranked.csv`, `model4_checks.json` (`D_gene_biology`) | 19 | post hoc |
 | S-Table | Clinical/genomic benchmark | `results/10_clinical_genomic_benchmark/` | 10 | post hoc |
@@ -57,6 +62,14 @@ Every number in the manuscript must come from one of the files below. Run `make 
 | S-Methods | Input provenance (raw GEO rebuild) | `results/00b_rebuild_microarray_inputs/`, `config/data_manifest.tsv` | 00, 00b | — |
 
 ## Rules for writing
+- Lead with the cohort-level held-out C values, then the pooled estimate with I² and the prediction interval. Say that bootstrap intervals condition on the fitted scores.
+- Keep the three evaluations of Model 4 apart in the abstract and Fig 1: nested procedure (0.642–0.792), locked specification refit (optimistic: configuration chosen with all cohorts), final locked weights (31 same-study patients, C 0.645, 0.488–0.802). State that Model 4 was developed post hoc, that the OSF registrations cover Models 1–2 only, and that the Model 4 addenda are drafts.
+- Added value over the strongest comparators comes from step 24 (fully nested). Say that the nested score is trained partly on same-cohort patients and that a transported score adds about +0.01 beyond IGHV + clusters (exploratory). Never present the step 22 A(2) or step 23 F ΔC as confirmatory.
+- Label the +0.049 result as "a separate 200-gene score vs IGHV + genomics + age + sex", never as Model 4.
+- GSE22762: state that its time origin and pre-treatment status are not stated by the source, give the step 25 internal checks, and give the results without GSE22762. Qualify the U133A/B test as same-study and dependent on GSE22762-trained information.
+- Say "IGHV + genomics" results apply to ranking; no absolute treatment probabilities. Name IPS-E as the missing benchmark for early, asymptomatic CLL.
+- Report the mutated-IGHV result as exploratory and always next to the unmutated-IGHV result.
+- The README's development cohorts are one microarray platform (U133 Plus 2.0, two cohorts) and RNA-seq (two cohorts); U133A/B is the separate test platform.
 - Do not claim the score is better than, or adds clear discrimination beyond, the CLL-map expression clusters (step 22 A): say it is statistically independent of them but largely recaptures their information.
 - Quote held-out numbers for Models 3–4, never the locked model scored on its own training cohorts. Call the nested numbers the *procedure* estimate and the step 19 E numbers the *locked specification*; never call nested numbers "the locked Model 4".
 - Say "composition-filtered", never "composition-free". Say "IGHV + 12 genomic lesions/mutations + age + sex" for the full panel.

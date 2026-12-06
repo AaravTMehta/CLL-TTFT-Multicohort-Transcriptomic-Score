@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-06 — answers to an external referee (major revision, on commit 51353ed)
+- Full rebuild before changes: every committed number reproduced (largest relative difference 1.4e-13).
+- Step 24 (new): fully nested added value of Model 4's recipe in CLL-map; replaces the non-nested step 22 A(2) CV comparison and step 23 F seed stability (both now labelled exploratory). Nested ΔC +0.025 to +0.10 over IGHV, clusters and genomics; microarray-only score adds nothing (C 0.589).
+- Step 25 (new): GSE22762 time-origin checks (consistent with sampling) and a stress test without GSE22762 (headline results unchanged; U133A/B test depends on GSE22762-trained information, C 0.590 without it).
+- Step 26 (new) and `prereg/ADDENDUM4_GSE123075_PLAN.md`: independent test in GSE123075 planned and committed before outcome access; annotation gate failed, not scored. GSE123075 files added to the manifest.
+- Step 09: Table 1 now lists time origin (and its source), event, censoring and treatment status at sampling per cohort; GSE22762 array cohort was 83% treatment-naive / 17% pretreated (Haematologica 2021).
+- README, model card, manuscript and analysis maps, reviewer issues 20–26: three Model 4 evaluations labelled separately; cohort-level results first; "one microarray platform" (not two) in development; calibration = scale, not absolute risk; IPS-E named as the missing benchmark; mutated-IGHV result exploratory and reported with unmutated; README-number tests for steps 24–26.
+
 ## 2026-12-05 (evening) — technical audit (step 23)
 - Step 23: single known genes vs Model 4 (LPL best; Model 4 +0.038 pooled, 0.011–0.069); Uno's IPCW C at 3/5 y; sex QC (2 of 335 mismatches, no effect); duplicate-profile QC (none); missing data (complete case 333/335); seed stability of step 22 A (ΔC 0.013–0.017 over 20 seed sets).
 - SEPTIN10 dropped from the single-gene comparators before the final run (direction not confirmable from a source; test run gave C < 0.5); documented in the script.

@@ -1,6 +1,6 @@
 # Reproduce every result in results/ from the input files listed in config/data_manifest.tsv.
 #   make install   create the environment (exact versions)
-#   make all       run the full pipeline (~45 min on 2 CPUs)
+#   make all       run the full pipeline (~65 min on 2 CPUs)
 #   make check     tests + confirm outputs match the committed versions (data byte-identical, figures pixel-identical)
 #   make check-numeric  same, allowing last-digit round-off (use on any machine other than the original)
 # Set CLL_DATA if the inputs are not in data/raw.
@@ -53,6 +53,10 @@ optimize: verify
 	$(PY) pipeline/21_reviewer_checks.py
 	$(PY) pipeline/22_reviewer_checks_2.py
 	$(PY) pipeline/23_technical_qc.py
+	# answers to the external referee (Dec 6, 2026)
+	$(PY) pipeline/24_nested_added_value.py
+	$(PY) pipeline/25_gse22762_time_origin.py
+	$(PY) pipeline/26_gse123075_independent_test.py
 
 # README / docs figures, drawn from results/ only
 figures:

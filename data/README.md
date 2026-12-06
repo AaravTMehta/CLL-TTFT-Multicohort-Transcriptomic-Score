@@ -24,6 +24,7 @@ Also required (all from GEO; hashes in the manifest):
 | `GSE22762-GPL96_series_matrix.txt.gz`, `GSE22762-GPL97_series_matrix.txt.gz` | step 08 (WP2a: 31 U133A/B patients) |
 | `GPL570.annot.gz`, `GPL6244.annot.gz`, `GPL96.annot.gz`, `GPL97.annot.gz` | probe → gene annotation for the above |
 | `Mosquera2019_Table_2.xlsx` | step 18 (Mosquera Orgueira 2019, Front Oncol, Supplementary Table 2) |
+| `GSE123075_series_matrix.txt.gz`, `GSE123075_foldchange.txt.gz` (GEO series matrix and supplementary file of GSE123075) | step 26 (feasibility gate of the independent test planned in `prereg/ADDENDUM4_GSE123075_PLAN.md`; only probe-ID, transcript-type and gene-symbol columns of the supplementary file are read) |
 
 ## Optional
 

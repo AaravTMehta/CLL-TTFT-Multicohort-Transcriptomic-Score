@@ -149,6 +149,33 @@ def claims():
     out.append((f"({c23['without_mismatches']['HR'][0]:.2f} vs {c23['all_patients']['HR'][0]:.2f} per SD)", "C23 HR"))
     f23 = s23["F_seed_stability"]["dC_IGHV_cluster"]
     out.append((f"{f3(f23['min'])} to {f3(f23['max'])}", "F23 seeds"))
+    # step 24 (fully nested added value)
+    s24 = J("24_nested_added_value/nested_added_value.json")
+    C24, d24 = s24["C_mean_over_repeats"], s24["differences"]
+    for k in ("I", "I_EC", "G", "G_EC"):
+        d = d24[f"{k}_X-{k}"]
+        out.append((f"| {f3(C24[k])} | {f3(C24[k + '_X'])} | {sgn3(d['dC'])} ({sgn3(d['ci'][0])} to {sgn3(d['ci'][1])}) |", "24 " + k))
+    d = d24["X-I_EC"]
+    out.append((f"| Expression score alone | {f3(C24['X'])} | — | vs IGHV + clusters {sgn3(d['dC'])} ({sgn3(d['ci'][0])} to {sgn3(d['ci'][1])}) |", "24 X"))
+    out.append((f"C {f3(C24['XA'])} in CLL-map", "24 XA"))
+    # step 25 (GSE22762 time origin)
+    s25 = J("25_gse22762_time_origin/gse22762_time_origin.json")
+    A25 = s25["A_internal_consistency"]
+    out.append((f"U133A/B median {A25['GPL96']['alive_followup_median_years']:.2f} y, minimum {A25['GPL96']['alive_followup_min_years']:.2f} y", "25 A96"))
+    out.append((f"U133 Plus 2.0 (median {A25['GPL570']['alive_followup_median_years']:.2f} y", "25 A570"))
+    for k, lab in (("GSE39671", "GSE39671"), ("CLLMAP_ICGC", "CLL-map ICGC"), ("CLLMAP_DFCI", "CLL-map DFCI")):
+        b, c_ = s25["B_nested_procedure_no_gse22762"][k], s25["C_locked_spec_no_gse22762"][k]
+        out.append((f"| {lab} | {f3(b['C'])} ({ci3(*b['ci'])}) | {f3(b['C_with_GSE22762_in_training'])} | {f3(c_['C'])} | {f3(c_['C_with_GSE22762_in_training'])} |", "25 " + k))
+    D25 = s25["D_pooled_three_cohorts"]
+    out.append((f"{f3(D25['nested_no_gse22762']['pooled_C'])} ({ci3(*D25['nested_no_gse22762']['ci'])}) without GSE22762 vs {f3(D25['nested_with_gse22762_in_training']['pooled_C'])}", "25 D"))
+    E25 = s25["E_cllmap_adjusted_no_gse22762"]
+    e = E25["nested"]["IGHV_genomics_age_sex"]["HR_per_SD"]
+    out.append((f"(HR {e[0]:.2f} per SD, {e[1]:.2f}–{e[2]:.2f}", "25 E"))
+    F25 = s25["F_u133ab_no_gse22762_outcomes"]
+    out.append((f"C {f3(F25['C_three_cohort_spec'])} ({ci3(*F25['ci'])}) on the 31 U133A/B patients vs {f3(F25['C_model4_locked'])}", "25 F"))
+    # step 26
+    s26 = J("26_gse123075_independent_test/feasibility.json")
+    out.append((f"only {s26['annotation_rows']:,} differentially expressed non-coding probes ({100 * s26['fraction_of_probes_annotated']:.1f}% of probes", "26"))
     # Table 1 (step 09)
     for r in J("09_cohort_characteristics/cohort_characteristics.json")["ttft_cohorts"]:
         out.append((f"| {r['n']} | {r['events']} | {r['median_ttft_years']:.2f} | {r['median_followup_years']:.2f} |", "T1 " + r["cohort"]))

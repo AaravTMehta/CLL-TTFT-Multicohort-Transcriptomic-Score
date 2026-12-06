@@ -1,0 +1,11 @@
+{
+  "plan": "prereg/ADDENDUM4_GSE123075_PLAN.md (commit f2a4b94)",
+  "series_matrix_probes": 47641,
+  "annotation_rows": 1330,
+  "annotation_transcript_types": {
+    "noncoding": 1330
+  },
+  "fraction_of_probes_annotated": 0.02791713020297643,
+  "annotation_gate_90pct_passed": false,
+  "decision": "NOT FEASIBLE with public annotation: the supplementary file is a filtered list of differentially expressed non-coding probes (outcome-selected), and GPL21827 on GEO has no gene symbols. No score was computed and no outcome was linked to expression. Next step: obtain the full GPL21827 (Arraystar Human LncRNA v4) probe annotation from the manufacturer, amend the plan before use, then score."
+}

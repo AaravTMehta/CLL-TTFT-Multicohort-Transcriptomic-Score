@@ -9,6 +9,9 @@ A  Beyond the published CLL-map expression clusters (Knisbacher 2022; 8 clusters
    (2) Discrimination: IGHV + cluster vs IGHV + cluster + score, each a ridge Cox (penalty 0.1, as step 10) fitted
        by 10 x 5-fold CV stratified by cohort x event; pooled cohort-stratified out-of-fold C; 95% CI of the
        difference by resampling patients within cohort (2,000 draws, as step 16).
+       EXPLORATORY (external referee, Dec 5, 2026): the held-out scores were generated before these splits, and an
+       ICGC patient's score came from a model trained with DFCI outcomes (and vice versa), so test-fold outcomes can
+       inform training-fold scores. The fully nested replacement is step 24.
    (3) Mean score by cluster.
 B  Beyond epigenetics: epitype (n-/i-/m-CLL) and epiCMIT (methylation clock), n with both = 298 minus unclassified.
    Cox with cohort strata, score adjusted for IGHV + genomics + age + sex + epitype + epiCMIT (+ expression cluster

@@ -24,3 +24,5 @@ GPL96.annot.gz	88e0b22362bac779eb220b3b185c80faa6510a92b9358eaad159a561ab4351c4	
 GPL97.annot.gz	57f68da95e962424620581ba7d9615fce57452770726d49c4266a621ac8d07f5	GEO platform annotation GPL97 (U133B)	08	yes
 Mosquera2019_Table_2.xlsx	b0afe601ef9bdbd6c8a2740bd1e93110eade215750607f78d7c24d227c132b58	Mosquera Orgueira 2019 Front Oncol Suppl. Table 2 (290 Ensembl IDs)	18	yes
 GSE39671_series_matrix.txt.gz	6ab18d87dd407906a0281e8cf1d16f0f00b816e87fa48ad2a633f7b7e52c9e0a	GEO GSE39671 (raw series matrix; rebuilt into gse39671_* by step 00b)	00b	yes
+GSE123075_series_matrix.txt.gz	37ec36f239fd3f37239d2f6da464266e813fb79b76bdf77ec5c9869d8c85db3e	GEO GSE123075 (Rai 0/I U-CLL, PD vs indolent; independent test, Addendum 4)	26	yes
+GSE123075_foldchange.txt.gz	e641b75c9aefb79d5b5808c05ccf02bff988be411b181e6b6101ab207d4955f6	GEO GSE123075 supplementary file (submitter annotation; only probe/type/symbol columns read)	26	yes

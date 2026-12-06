@@ -21,7 +21,8 @@ D  Duplicate-profile QC. Pairwise Pearson r over the 2,000 most variable shared 
    cohort, and between the two U133 Plus 2 cohorts (GSE39671, GSE22762) to look for patients in both.
 E  Missing-data accounting for the CLL-map multivariable models (complete-case analysis).
 F  Seed stability of the CV comparisons in step 22 A (IGHV + expression cluster with vs without the score):
-   20 different seed sets for the 10 x 5-fold CV, point estimates of delta C.
+   20 different seed sets for the 10 x 5-fold CV, point estimates of delta C. EXPLORATORY: more seeds leave step 22 A's
+   dependency (scores generated before the splits) in place; see the fully nested step 24.
 """
 import json
 import warnings
