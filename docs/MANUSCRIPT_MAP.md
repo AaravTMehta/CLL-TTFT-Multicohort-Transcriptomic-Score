@@ -39,6 +39,10 @@ Every number in the manuscript must come from one of the files below. Run `make 
 | S-Table | Competing risk (Fine-Gray, composite, cumulative incidence) | `reviewer_checks_2.json` (`C_competing_risk`) | 22 | post hoc |
 | Main text | Random-effects pooled held-out C, I², prediction interval | `reviewer_checks_2.json` (`D_random_effects`) | 22 | post hoc |
 | Methods | No patient overlap between GSE22762 platforms | `reviewer_checks_2.json` (`E_gse22762_patient_overlap`) | 22 | descriptive |
+| Table 2 / text | Single known genes (LPL etc.) vs Model 4 | `results/23_technical_qc/technical_qc.json` (`A_single_genes`) | 23 | post hoc |
+| S-Table | Uno's C and truncated Harrell's C at 3 / 5 y | `technical_qc.json` (`B_censoring_robust_C`) | 23 | post hoc |
+| Methods | Sex QC, duplicate-profile QC, missing data | `technical_qc.json` (`C_sex_qc`, `D_duplicate_profiles`, `E_missing_data`) | 23 | QC |
+| Text | Seed stability of CV ΔC | `technical_qc.json` (`F_seed_stability`) | 23 | post hoc |
 | S-Table | Paired Model 4 vs Model 1 | `results/19_model4_checks/model4_checks.json` (`C_paired_model4_vs_model1`) | 19 | post hoc |
 | S-Table | Model 4 genes (ranked) and biology | `results/19_model4_checks/model4_genes_ranked.csv`, `model4_checks.json` (`D_gene_biology`) | 19 | post hoc |
 | S-Table | Clinical/genomic benchmark | `results/10_clinical_genomic_benchmark/` | 10 | post hoc |

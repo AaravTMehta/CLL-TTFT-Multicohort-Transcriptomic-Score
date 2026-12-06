@@ -52,6 +52,7 @@ optimize: verify
 	$(PY) pipeline/19_model4_checks.py
 	$(PY) pipeline/21_reviewer_checks.py
 	$(PY) pipeline/22_reviewer_checks_2.py
+	$(PY) pipeline/23_technical_qc.py
 
 # README / docs figures, drawn from results/ only
 figures:

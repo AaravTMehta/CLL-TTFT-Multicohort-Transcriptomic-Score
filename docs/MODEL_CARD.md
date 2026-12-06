@@ -41,7 +41,8 @@ GSE39671 (130 patients, 67 events; blood samples with >90% CLL cells; U133 Plus 
 - Confidence intervals leave out model-selection and fitting uncertainty.
 - Much of the score is an IGHV-linked expression program (41 of the top 50 genes differ by IGHV status).
 - 1,000 genes: a research model, not a compact clinical assay.
-- Cohorts differ in time origin, centre, treatment era and follow-up. Absolute-risk calibration is not established.
+- Time runs from sampling in every cohort (for GSE22762, GEO does not state the origin of "time to treatment"; taken as sampling). Cohorts differ in centre, treatment era and follow-up. Absolute-risk calibration is not established.
+- A single IGHV-associated gene (LPL) reaches C 0.63–0.78; Model 4 is better pooled (+0.038, 0.011–0.069) but not clearly within each cohort (step 23).
 - Ethnicity and ancestry were not recorded in the source data, so performance across populations is unknown.
 
 ## Ethical considerations

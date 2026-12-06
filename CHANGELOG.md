@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-05 (evening) — technical audit (step 23)
+- Step 23: single known genes vs Model 4 (LPL best; Model 4 +0.038 pooled, 0.011–0.069); Uno's IPCW C at 3/5 y; sex QC (2 of 335 mismatches, no effect); duplicate-profile QC (none); missing data (complete case 333/335); seed stability of step 22 A (ΔC 0.013–0.017 over 20 seed sets).
+- SEPTIN10 dropped from the single-gene comparators before the final run (direction not confirmable from a source; test run gave C < 0.5); documented in the script.
+- Model card: time-origin wording corrected (all cohorts from sampling; GSE22762 origin not stated in GEO).
+- Chapaprieta 2025 (Blood): closed as cite-only (full text unobtainable; chromatin-based, not computable on our cohorts).
+
 ## 2026-12-05 (afternoon) — independent rebuild
 - Clean rebuild on a second machine (results and figures deleted, all 20 required inputs hash-verified, `make all` 74 min): all 126 tests pass; locked models regenerate exactly; figures pixel-identical; every number matches (largest difference 1e-9, last printed digit). 32 files differ only in last-digit round-off, so the strict byte check fails off the original environment.
 - New `tools/check_numeric.py` / `make check-numeric`: number-by-number check (tolerance 1e-8) for reruns on other machines.

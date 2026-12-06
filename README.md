@@ -57,7 +57,7 @@ Main model = **Model 4**: multicohort, composition-filtered (genes tied to non-t
 | **Independent prognostic factor** | HR 1.73 per SD (1.39–2.16) after adjusting for IGHV and genomics (same with the locked specification: 1.73, 1.42–2.11); 1.61 after also adjusting for cell composition |
 | **Finds high-risk mutated-IGHV patients** | within M-CLL: C 0.674, log-rank p = 2 × 10⁻⁸ |
 | **What the signal is made of** | a broad expression program: random 1,000-gene sets fitted the same way come close (locked Model 4 at the 39th–99th percentile of them across cohorts); a large tumor-burden (cell-composition) component; and an IGHV-linked program (41 of the top 50 genes) that still adds beyond IGHV |
-| **Main caveats** | post hoc (outcomes of all training cohorts already seen); no large untouched validation cohort; adds little discrimination beyond CLL-map's published expression clusters (section 8); specific genes matter little beyond a broad program; 1,000 genes; scoring needs a batch of samples |
+| **Main caveats** | post hoc (outcomes of all training cohorts already seen); no large untouched validation cohort; adds little discrimination beyond CLL-map's published expression clusters (section 8) and only modestly beyond the single gene LPL (section 8b); specific genes matter little beyond a broad program; 1,000 genes; scoring needs a batch of samples |
 
 ## How it works
 
@@ -247,6 +247,16 @@ The score stays statistically independent of the clusters, but it adds little di
 
 **Patient overlap.** GSE22762's GPL570 (107 patients) and U133A/B (44 patients) series share no patient codes, so the untouched U133A/B test uses different patients.
 
+### 8b. Technical QC and sensitivity (step 23, post hoc)
+
+**Single known genes.** With fixed literature directions and no fitting, the best single comparator is LPL (C 0.627 / 0.712 / 0.666 / 0.775 in GSE39671 / GSE22762 / ICGC / DFCI). Model 4 is better pooled across cohorts (ΔC +0.038, 0.011 to 0.069) but the per-cohort differences are significant only in ICGC (+0.047, 0.009 to 0.088). ZAP70, CD38, CLLU1, ADAM29 and LPL + ZAP70 are weaker than LPL.
+
+**Censoring-robust C.** Uno's IPCW C at 5 years (procedure): GSE39671 0.645, GSE22762 0.790, ICGC 0.712, DFCI 0.819 — the same picture as Harrell's C.
+
+**Sample QC.** Recorded sex agrees with XIST / Y-gene expression in 333 of 335 CLL-map patients; dropping the 2 mismatches leaves the adjusted HR unchanged (1.72 vs 1.74 per SD). No duplicate profiles (no pair with r > 0.9) within any cohort or between GSE39671 and GSE22762.
+
+**Other.** Complete-case analysis (IGHV and genomics missing for 2 of 335 patients). Over 20 different CV seed sets, the score's ΔC beyond IGHV + expression clusters is 0.013 to 0.017 (step 22's 0.010 is at the low end of this range).
+
 ### 9. Pre-registered findings for the first-generation models (OSF u5fsh / vepmd)
 
 - **WP1, WP4, WP2b (Models 1–2):** the locked 30-gene model beats random genome-wide 30-gene sets (p = 0.005) but not random sets drawn from the 100 most variable genes (p = 0.55). The prognostic signal belongs to a broad, high-variance expression program rather than to the specific genes. External calibration slope 2.58 (predictions too compressed, no overfitting). td-AUC 0.78 / 0.77 / 0.79 at 1 / 2 / 3 years. Model 2 is not better than Model 1 in CLL-map (+0.011, −0.006 to +0.029).
@@ -263,7 +273,7 @@ The score stays statistically independent of the clusters, but it adds little di
 │   ├── 00_verify_inputs.py              SHA-256 check of every input
 │   ├── 01–08_*.py                       pre-registered analyses, Models 1–2   (OSF u5fsh, vepmd): WP0–WP5
 │   ├── 09_cohort_characteristics.py     Table 1 (descriptive)
-│   ├── 10–22_*.py                       multicohort Models 3–4, added value, cell composition, calibration, published signatures, Model 4 and reviewer checks (post hoc, Dec 2026)
+│   ├── 10–23_*.py                       multicohort Models 3–4, added value, cell composition, calibration, published signatures, Model 4 and reviewer checks (post hoc, Dec 2026)
 │   │                                    (steps 11–14, 16, 17 run twice: default = Model 3, --variant composition_free = Model 4)
 │   └── 20_readme_figures.py             figures in this README
 ├── src/cllttft/             shared package: data loaders, Cox fitter, metrics, locked-model scoring
@@ -326,7 +336,7 @@ Genes are z-scored within the cohort you supply, so score a batch of patients an
 | Label | Analyses |
 |---|---|
 | **Registered** (OSF u5fsh, Dec 2, 2026; Addendum 1 vepmd) | Steps 01–08 (09 = descriptive Table 1): Model 1 sanity gate, Model 2 development and lock, random-signature null (WP1), calibration and td-AUC (WP4), CLL-map validation (WP2b), IGHV dependence (WP3, all four cohorts), fully nested ranking (WP5), U133A/B validation (WP2a); WP6 inside step 18. All registered analyses are complete |
-| **Post hoc** (Dec 4–5, 2026; outcomes of all cohorts already seen) | Steps 10–22 (18 = published-signature benchmark; 19 = cut-off sensitivity, proportional hazards, paired comparison with Model 1, gene biology, random-gene null; 21 = training-only composition filter, single-patient scoring, partial CLL-IPI; 22 = expression clusters, epigenetic markers, competing risk, random-effects pooling, GSE22762 patient overlap): clinical/genomic benchmark, multicohort Models 3 and 4, integration with IGHV + genomics, robustness, cell composition, bootstrap of added value, held-out calibration. Choosing Model 4 as the main model was decided after the step 15 results were seen |
+| **Post hoc** (Dec 4–5, 2026; outcomes of all cohorts already seen) | Steps 10–23 (18 = published-signature benchmark; 19 = cut-off sensitivity, proportional hazards, paired comparison with Model 1, gene biology, random-gene null; 21 = training-only composition filter, single-patient scoring, partial CLL-IPI; 22 = expression clusters, epigenetic markers, competing risk, random-effects pooling, GSE22762 patient overlap; 23 = single-gene comparators, Uno's C, sample QC, seed stability): clinical/genomic benchmark, multicohort Models 3 and 4, integration with IGHV + genomics, robustness, cell composition, bootstrap of added value, held-out calibration. Choosing Model 4 as the main model was decided after the step 15 results were seen |
 
 Steps 03–05 and 08 were rebuilt on Dec 4, 2026 because the Dec 2 scripts were not committed. Steps 03–05 reproduce the recorded results exactly, apart from bootstrap intervals in step 05 (differences ≤ 0.004). For step 08 the probe-mapping rule (pooled U133A+B probes, all gene symbols) was chosen because it reproduced the recorded Model 1 C, so that preprocessing choice was matched to an outcome result; the outcomes of these 31 patients had been analysed for Models 1–2 on Dec 2, but Model 4 was locked before it was scored on them. See [`docs/ANALYSIS_MAP.md`](docs/ANALYSIS_MAP.md).
 
@@ -343,6 +353,8 @@ These are the points a reviewer will raise, and how far the repository answers e
 
 7. **Little added discrimination beyond known transcriptional subtypes.** In CLL-map the score is statistically independent of the published CLL-map expression clusters (HR 1.39–1.55 per SD) but adds only ΔC +0.004 to +0.010 (confidence intervals include 0) beyond them; adjusted for every public molecular marker (genomics, clusters, epitype, epiCMIT, IGLV3-21 R110) its effect is attenuated (HR 1.20–1.32, borderline). Comparison with the chromatin-activation balance score (Chapaprieta 2025) has not been made.
 8. **Heterogeneity between cohorts.** I² 76–81%; GSE39671 is consistently weakest (C 0.64, calibration slope 0.32).
+9. **A single gene captures much of the signal.** LPL alone reaches C 0.63–0.78; Model 4 is better pooled (+0.038) but not clearly within each cohort.
+10. **GSE22762 time origin** is not stated in GEO; it is treated as time from sampling, like the other cohorts.
 
 Also: CLL-map ICGC and DFCI share a processing pipeline; time runs from sampling, not diagnosis, and cohorts differ in case mix and follow-up; deaths before treatment are censored in the main analysis (a Fine-Gray analysis gives the same conclusion, section 8); confidence intervals fix the fitted model, so they leave out model-selection and fitting uncertainty; Model 1 in GSE22762 is 0.720 with its development scaler (Fig 1) and 0.722 with within-cohort scaling (sections 5–6).
 

@@ -1,0 +1,357 @@
+{
+  "A_single_genes": {
+    "directions": {
+      "LPL": 1,
+      "ZAP70": 1,
+      "CLLU1": 1,
+      "CD38": 1,
+      "ADAM29": -1
+    },
+    "per_cohort": {
+      "GSE39671": {
+        "LPL": 0.6274834437086093,
+        "ZAP70": 0.5054635761589404,
+        "CD38": 0.5183774834437086,
+        "LPL+ZAP70": 0.5524834437086092,
+        "Model4_procedure": 0.6422185430463576,
+        "Model4_locked": 0.6422185430463576
+      },
+      "GSE22762": {
+        "LPL": 0.7122795558458523,
+        "ZAP70": 0.5862181580666231,
+        "CD38": 0.6143043762246897,
+        "LPL+ZAP70": 0.6864794252122796,
+        "Model4_procedure": 0.768125408229915,
+        "Model4_locked": 0.8020901371652515
+      },
+      "CLLMAP_ICGC": {
+        "LPL": 0.6664696704647535,
+        "ZAP70": 0.6779348494161033,
+        "CLLU1": 0.5291475580350811,
+        "CD38": 0.615526452649993,
+        "ADAM29": 0.6303248073377146,
+        "LPL+ZAP70": 0.6886199234078767,
+        "Model4_procedure": 0.7134414448489433,
+        "Model4_locked": 0.7264431941752163
+      },
+      "CLLMAP_DFCI": {
+        "LPL": 0.7749830047586675,
+        "ZAP70": 0.589055064581917,
+        "CLLU1": 0.5975526852481305,
+        "CD38": 0.6091094493541809,
+        "ADAM29": 0.7080217539089055,
+        "LPL+ZAP70": 0.7229775662814412,
+        "Model4_procedure": 0.7919782460910945,
+        "Model4_locked": 0.7902787219578518
+      }
+    },
+    "genes_missing": {
+      "GSE39671": [
+        "CLLU1",
+        "ADAM29"
+      ],
+      "GSE22762": [
+        "CLLU1",
+        "ADAM29"
+      ],
+      "CLLMAP_ICGC": [],
+      "CLLMAP_DFCI": []
+    },
+    "best_single_by_mean_C": {
+      "comparator": "LPL",
+      "mean_C": 0.6953039186944706
+    },
+    "model4_minus_best_single": {
+      "GSE39671": {
+        "diff": 0.014735099337748303,
+        "ci": [
+          -0.0343300159734173,
+          0.06490079773181585
+        ]
+      },
+      "GSE22762": {
+        "diff": 0.0558458523840627,
+        "ci": [
+          -0.0037381238032914333,
+          0.11820483039995232
+        ]
+      },
+      "CLLMAP_ICGC": {
+        "diff": 0.04697177438418987,
+        "ci": [
+          0.009278224397754978,
+          0.08763320062525981
+        ]
+      },
+      "CLLMAP_DFCI": {
+        "diff": 0.016995241332426914,
+        "ci": [
+          -0.046942589289911706,
+          0.08722342713421288
+        ]
+      },
+      "pooled_stratified": {
+        "diff": 0.0384663971702881,
+        "ci": [
+          0.011353992944544991,
+          0.06884969497724681
+        ],
+        "p_two_sided": 0.006
+      }
+    },
+    "cllmap_IGHV_alone_C": {
+      "CLLMAP_ICGC": 0.6687627062550234,
+      "CLLMAP_DFCI": 0.7087015635622026
+    }
+  },
+  "B_censoring_robust_C": {
+    "GSE39671": {
+      "median_followup_y": null,
+      "max_time_y": 10.95068493,
+      "tau_3": {
+        "events_before_tau": 55,
+        "Model4_procedure": {
+          "uno": 0.6468445094604481,
+          "harrell_truncated": 0.6478066248880932
+        },
+        "Model4_locked": {
+          "uno": 0.6468445094604481,
+          "harrell_truncated": 0.6478066248880932
+        },
+        "LPL": {
+          "uno": 0.626676433498211,
+          "harrell_truncated": 0.6275738585496866
+        }
+      },
+      "tau_5": {
+        "events_before_tau": 62,
+        "Model4_procedure": {
+          "uno": 0.6449307937754454,
+          "harrell_truncated": 0.64630657916877
+        },
+        "Model4_locked": {
+          "uno": 0.6449307937754454,
+          "harrell_truncated": 0.64630657916877
+        },
+        "LPL": {
+          "uno": 0.6333957525008179,
+          "harrell_truncated": 0.629984856133266
+        }
+      }
+    },
+    "GSE22762": {
+      "median_followup_y": null,
+      "max_time_y": 5.44558521560575,
+      "tau_3": {
+        "events_before_tau": 31,
+        "Model4_procedure": {
+          "uno": 0.7755083392224901,
+          "harrell_truncated": 0.7652173913043478
+        },
+        "Model4_locked": {
+          "uno": 0.8013546099981967,
+          "harrell_truncated": 0.8020066889632107
+        },
+        "LPL": {
+          "uno": 0.7123066599544039,
+          "harrell_truncated": 0.7060200668896321
+        }
+      },
+      "tau_5": {
+        "events_before_tau": 34,
+        "Model4_procedure": {
+          "uno": 0.7896185914452524,
+          "harrell_truncated": 0.768125408229915
+        },
+        "Model4_locked": {
+          "uno": 0.8049230769684654,
+          "harrell_truncated": 0.8020901371652515
+        },
+        "LPL": {
+          "uno": 0.7410217888729688,
+          "harrell_truncated": 0.7122795558458523
+        }
+      }
+    },
+    "CLLMAP_ICGC": {
+      "median_followup_y": null,
+      "max_time_y": 18.34633812457221,
+      "tau_3": {
+        "events_before_tau": 108,
+        "Model4_procedure": {
+          "uno": 0.7263808474230782,
+          "harrell_truncated": 0.7242186281137865
+        },
+        "Model4_locked": {
+          "uno": 0.738314247961631,
+          "harrell_truncated": 0.7374278433615893
+        },
+        "LPL": {
+          "uno": 0.6780641639037183,
+          "harrell_truncated": 0.6764262312132716
+        }
+      },
+      "tau_5": {
+        "events_before_tau": 121,
+        "Model4_procedure": {
+          "uno": 0.7118098807804852,
+          "harrell_truncated": 0.7126459143968872
+        },
+        "Model4_locked": {
+          "uno": 0.7224791710752105,
+          "harrell_truncated": 0.7245136186770428
+        },
+        "LPL": {
+          "uno": 0.664762140111248,
+          "harrell_truncated": 0.6659046692607004
+        }
+      }
+    },
+    "CLLMAP_DFCI": {
+      "median_followup_y": null,
+      "max_time_y": 13.927446954140999,
+      "tau_3": {
+        "events_before_tau": 30,
+        "Model4_procedure": {
+          "uno": 0.8110451650119807,
+          "harrell_truncated": 0.8105308588692275
+        },
+        "Model4_locked": {
+          "uno": 0.8182519335634689,
+          "harrell_truncated": 0.817867932671558
+        },
+        "LPL": {
+          "uno": 0.7583165139339256,
+          "harrell_truncated": 0.760897712559344
+        }
+      },
+      "tau_5": {
+        "events_before_tau": 36,
+        "Model4_procedure": {
+          "uno": 0.8186908162559031,
+          "harrell_truncated": 0.8167360848163574
+        },
+        "Model4_locked": {
+          "uno": 0.8175336836981328,
+          "harrell_truncated": 0.8171147292692162
+        },
+        "LPL": {
+          "uno": 0.7828475661299873,
+          "harrell_truncated": 0.7815221507004922
+        }
+      }
+    }
+  },
+  "C_sex_qc": {
+    "n": 335,
+    "recorded_male": 207,
+    "predicted_male": 207,
+    "mismatches": 2,
+    "separation": {
+      "min_Ymean_recorded_male": 0.3740349434302404,
+      "max_Ymean_recorded_female": 7.660364828763893,
+      "max_XIST_recorded_male": 8.845678216287018,
+      "min_XIST_recorded_female": 0.0063425519462546025
+    },
+    "all_patients": {
+      "C": 0.7230315859378242,
+      "n": 333,
+      "HR": [
+        1.7386621447298383,
+        1.3798791359602363,
+        2.1907324886196937
+      ],
+      "p": 2.724296246516934e-06
+    },
+    "without_mismatches": {
+      "C": 0.7242911553110453,
+      "n": 331,
+      "HR": [
+        1.7199347121909032,
+        1.3629035062220691,
+        2.1704951236050345
+      ],
+      "p": 4.920993822311849e-06
+    },
+    "geo_inferred_sex": {
+      "GSE39671": {
+        "n": 130,
+        "inferred_male": 80,
+        "inferred_male_pct": 61.53846153846154
+      },
+      "GSE22762": {
+        "n": 70,
+        "inferred_male": 43,
+        "inferred_male_pct": 61.42857142857143
+      }
+    }
+  },
+  "D_duplicate_profiles": {
+    "GSE39671": {
+      "n_pairs": 8385,
+      "max_r": 0.848224129145415,
+      "p99_9_r": 0.6960697372349564,
+      "pairs_r_gt_0.9": 0
+    },
+    "GSE22762": {
+      "n_pairs": 2415,
+      "max_r": 0.7564650165690211,
+      "p99_9_r": 0.689193382323791,
+      "pairs_r_gt_0.9": 0
+    },
+    "CLLMAP_ICGC": {
+      "n_pairs": 28680,
+      "max_r": 0.8125154915424897,
+      "p99_9_r": 0.6700300531114007,
+      "pairs_r_gt_0.9": 0
+    },
+    "CLLMAP_DFCI": {
+      "n_pairs": 4465,
+      "max_r": 0.7724626405540201,
+      "p99_9_r": 0.6719034840201942,
+      "pairs_r_gt_0.9": 0
+    },
+    "GSE39671_vs_GSE22762": {
+      "n_pairs": 9100,
+      "max_r": 0.7443188717190361,
+      "p99_9_r": 0.5854313751136161,
+      "pairs_r_gt_0.9": 0,
+      "each_patient_best_match_r_median": 0.3798504559440107
+    }
+  },
+  "E_missing_data": {
+    "n": 335,
+    "missing_per_covariate": {
+      "U_CLL": 2,
+      "TP53_any": 2,
+      "ATM_any": 2,
+      "tri12": 2,
+      "del13q": 2,
+      "NOTCH1mut": 2,
+      "SF3B1mut": 2,
+      "BIRC3mut": 2,
+      "EGR2mut": 2,
+      "XPO1mut": 2,
+      "NFKBIEmut": 2,
+      "POT1mut": 2,
+      "MYD88mut": 2,
+      "age": 0,
+      "male": 0
+    },
+    "complete_case_n": 333,
+    "complete_case_events": 176
+  },
+  "F_seed_stability": {
+    "n_seed_sets": 20,
+    "dC_IGHV_cluster": {
+      "mean": 0.015760698128086986,
+      "min": 0.013362802473747437,
+      "max": 0.01685966878346401
+    },
+    "dC_full_cluster": {
+      "mean": 0.004817374341094921,
+      "min": 0.0036110073465321912,
+      "max": 0.005592910803968176
+    }
+  }
+}

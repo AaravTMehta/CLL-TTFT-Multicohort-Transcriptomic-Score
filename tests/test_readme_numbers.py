@@ -135,6 +135,20 @@ def claims():
     for k, lab in (("procedure", "procedure"), ("locked_specification", "locked specification")):
         v = D22[k]
         out.append((f"{lab} {f3(v['pooled_C'])} ({f3(v['ci'][0])}–{f3(v['ci'][1])}), I² {v['I2_percent']:.0f}%", "D22 " + k))
+    # step 23
+    s23 = J("23_technical_qc/technical_qc.json")
+    pc = s23["A_single_genes"]["per_cohort"]
+    out.append((" / ".join(f3(pc[h]["LPL"]) for h in ("GSE39671", "GSE22762", "CLLMAP_ICGC", "CLLMAP_DFCI")), "A23 LPL C"))
+    d23 = s23["A_single_genes"]["model4_minus_best_single"]
+    out.append((f"ΔC {sgn3(d23['pooled_stratified']['diff'])}, {f3(d23['pooled_stratified']['ci'][0])} to {f3(d23['pooled_stratified']['ci'][1])}", "A23 pooled"))
+    out.append((f"{sgn3(d23['CLLMAP_ICGC']['diff'])}, {f3(d23['CLLMAP_ICGC']['ci'][0])} to {f3(d23['CLLMAP_ICGC']['ci'][1])}", "A23 ICGC"))
+    b5 = s23["B_censoring_robust_C"]
+    out.append((f"GSE39671 {f3(b5['GSE39671']['tau_5']['Model4_procedure']['uno'])}, GSE22762 {f3(b5['GSE22762']['tau_5']['Model4_procedure']['uno'])}, ICGC {f3(b5['CLLMAP_ICGC']['tau_5']['Model4_procedure']['uno'])}, DFCI {f3(b5['CLLMAP_DFCI']['tau_5']['Model4_procedure']['uno'])}", "B23 Uno"))
+    c23 = s23["C_sex_qc"]
+    out.append((f"{c23['n'] - c23['mismatches']} of {c23['n']} CLL-map patients", "C23 sex"))
+    out.append((f"({c23['without_mismatches']['HR'][0]:.2f} vs {c23['all_patients']['HR'][0]:.2f} per SD)", "C23 HR"))
+    f23 = s23["F_seed_stability"]["dC_IGHV_cluster"]
+    out.append((f"{f3(f23['min'])} to {f3(f23['max'])}", "F23 seeds"))
     # Table 1 (step 09)
     for r in J("09_cohort_characteristics/cohort_characteristics.json")["ttft_cohorts"]:
         out.append((f"| {r['n']} | {r['events']} | {r['median_ttft_years']:.2f} | {r['median_followup_years']:.2f} |", "T1 " + r["cohort"]))
