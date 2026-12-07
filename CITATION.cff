@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or the models, please cite it as below."
-title: "A multicohort transcriptomic score predicts time to first treatment in chronic lymphocytic leukemia independently of IGHV status and genomic risk"
+title: "Prognostic value of a gene-expression score for time to first treatment in chronic lymphocytic leukemia: an analysis of four public cohorts"
 authors:
   - family-names: Mehta
     given-names: Aarav

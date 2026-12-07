@@ -2,6 +2,8 @@
 
 How the paper is pitched, so that every claim is one the data support and the obvious reviewer objections are
 answered in the paper before they are asked. Numbers come from `results/` (see `MANUSCRIPT_MAP.md`).
+Journal rules: see `JOURNAL_REQUIREMENTS.md` (3,500 words, 150-word unstructured abstract, single-anonymous review).
+Writing method: see `WRITING_PLAYBOOK.md`.
 
 ## 1. The paper in one sentence
 
@@ -13,17 +15,21 @@ This is a **transportability and added-value study**, not "a new clinical predic
 instrument used to answer the question. The negative findings (LPL, random gene sets, expression clusters,
 microarray-to-RNA-seq transfer) are results, not caveats.
 
-## 2. Title
+## 2. Title — FINAL (Dec 6, 2026)
 
-Recommended: **"Transportability and added value of transcriptomic prognosis for time to first treatment in chronic
-lymphocytic leukemia: a four-cohort study"**
+**"Prognostic value of a gene-expression score for time to first treatment in chronic lymphocytic leukemia: an
+analysis of four public cohorts"**
 
-Current title ("A multicohort transcriptomic score predicts time to first treatment in chronic lymphocytic leukemia
-independently of IGHV status and genomic risk") is true (HR 1.73 adjusted) but promises a new predictor and invites
-the novelty, LPL and expression-cluster objections in the first line. If kept, the abstract must still lead with the
-framing below. The repository name does not need to change.
+Chosen to follow the pattern of recent Blood, JCO and L&L titles: "[what was measured] for [outcome] in [disease]:
+[study design]". Sentence case. No abbreviations, no "predicts", no result claim in the title; IGHV/genomic
+independence and the modest added value go in the abstract. L&L states no title-length limit.
 
-## 3. Abstract draft (~210 words; trim to the journal's limit)
+Rejected: "A multicohort transcriptomic score predicts time to first treatment in chronic lymphocytic leukemia
+independently of IGHV status and genomic risk" (uses "predicts", promises a new predictor) and "Transportability
+and added value of transcriptomic prognosis ... : a four-cohort study" (jargon). The repository name does not need
+to change. L&L review is single-anonymous, so the README carries the title.
+
+## 3. Abstract draft (~210 words; MUST be cut to 150 words, one paragraph, written last)
 
 Gene-expression signatures for time to first treatment (TTFT) in chronic lymphocytic leukemia (CLL) are rarely tested
 across cohorts, platforms and established markers. We assembled four public cohorts (535 untreated patients, 280
@@ -41,6 +47,9 @@ training data from the target setting.
 
 ## 4. Results, in this order
 
+Word budget for the whole main text: Introduction ~450, Materials and methods ~1,100, Results ~1,350,
+Discussion ~600 (total ≤ 3,500). Results sections average ~170 words each; displays carry the numbers.
+
 | # | Section | Main display | Key numbers |
 |---|---|---|---|
 | 1 | Cohorts and endpoint definitions | Table 1 (time origin and its source, event, censoring, treatment status at sampling, follow-up) | 535 / 280; GSE22762 origin not stated by source |
@@ -49,11 +58,12 @@ training data from the target setting.
 | 4 | Independence from IGHV and genomics | Text + S-table; both IGHV subgroups together | HR 1.73 (1.39–2.16); M-CLL C 0.674, U-CLL 0.551 (exploratory) |
 | 5 | Added value over the strongest comparators | **Table 2: transported vs nested, side by side**; rows IGHV, IGHV + clusters, IGHV + genomics, IGHV + genomics + clusters; LPL row | transported +0.010 beyond IGHV + clusters; nested +0.046 / +0.025; LPL pooled gain +0.038 (0.011–0.069) |
 | 6 | What the signal is | Fig 3: random 1,000-gene null, LPL per cohort, IGHV-linked program, composition component | null percentiles 39th–99th; 41/50 top genes IGHV-linked |
-| 7 | Limits of transfer | Fig 4 or text: microarray-only → RNA-seq C 0.589; GSE39671 slope 0.32; without GSE22762; reference-dependent scaling 2.76 SD | the "where it fails" result |
+| 7 | Limits of transfer | Fig 4: microarray-only → RNA-seq C 0.589; GSE39671 slope 0.32; without GSE22762; reference-dependent scaling 2.76 SD | the "where it fails" result |
 | 8 | Pre-registered Models 1–2 | Short paragraph in Results (not only supplement) | Model 1 0.686, Model 2 0.715, Model 4 0.645 on the 31 patients (not separable); Model 4 vs Model 1 in held-out cohorts +0.119 (+0.077 to +0.166) |
 
 Everything else (competing risk, Uno's C, cutoff sensitivity, published signatures, methylation, seed stability,
 sex QC, training-only composition filter) goes to the supplement with one sentence each in Results.
+L&L has no figure/table limit, so a fifth figure is allowed if it saves words; the word limit is the real constraint.
 
 ## 5. Answers to the objections reviewers will raise (put them in the Discussion)
 
@@ -76,6 +86,8 @@ sex QC, training-only composition filter) goes to the supplement with one senten
 6. **"Cross-platform claims?"** Only what was shown: held-out performance across a microarray and an RNA-seq
    platform when both are in training; poor transfer from microarray-only training (C 0.59).
 
+With ~600 Discussion words, give each objection 2–3 sentences.
+
 ## 6. Words to use and avoid
 
 | Use | Avoid |
@@ -88,8 +100,9 @@ sex QC, training-only composition filter) goes to the supplement with one senten
 | research model | clinical tool, assay, ready for use |
 | post hoc (Models 3–4), pre-registered (Models 1–2) | validated model |
 
-## 7. Venue fit
+## 7. Venue
 
-*Leukemia & Lymphoma* (Original Article) fits a careful retrospective multicohort analysis. Before submission:
-anonymize the repository (private or an anonymized mirror; double-anonymized review), check the word, figure and
-reference limits, and move everything beyond 2 tables and 4 figures to the supplement.
+Locked order (Dec 6, 2026): 1) *Leukemia & Lymphoma* Original Article (subscription route, no fees),
+2) *European Journal of Haematology*, 3) *Annals of Hematology*, 4) *PLOS ONE* only with approved fee assistance.
+One journal at a time; always the non-open-access route at hybrid journals. L&L review is single-anonymous: no
+repository anonymization needed. Choose online-only colour figures (print colour costs £300 per figure).

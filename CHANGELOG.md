@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-06 (night) — manuscript planning locked
+- Final paper title: "Prognostic value of a gene-expression score for time to first treatment in chronic lymphocytic leukemia: an analysis of four public cohorts" (README, CITATION.cff, docs/FRAMING.md).
+- Target journal and order locked: *Leukemia & Lymphoma* Original Article (subscription route, no fees), then *European Journal of Haematology*, *Annals of Hematology*, *PLOS ONE* (only with fee assistance).
+- New `docs/JOURNAL_REQUIREMENTS.md`: L&L limits (3,500 words, 150-word unstructured abstract, no figure/table/reference limit, single-anonymous review, required statements incl. generative-AI declaration, figure resolution).
+- New `docs/WRITING_PLAYBOOK.md`: writing method, Results headers, process and per-section checklist.
+- `docs/FRAMING.md`: word budget per section; repository anonymization no longer needed (single-anonymous review).
+- No analysis code or results changed.
+
 ## 2026-12-06 — answers to an external referee (major revision, on commit 51353ed)
 - Full rebuild before changes: every committed number reproduced (largest relative difference 1.4e-13).
 - Step 24 (new): fully nested added value of Model 4's recipe in CLL-map; replaces the non-nested step 22 A(2) CV comparison and step 23 F seed stability (both now labelled exploratory). Nested ΔC +0.025 to +0.10 over IGHV, clusters and genomics; microarray-only score adds nothing (C 0.589).

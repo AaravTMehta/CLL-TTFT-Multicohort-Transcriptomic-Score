@@ -15,7 +15,7 @@
 
 # CLL-TTFT
 
-**A multicohort transcriptomic score predicts time to first treatment in chronic lymphocytic leukemia independently of IGHV status and genomic risk.** Manuscript in preparation; preliminary abstract in *American Journal of Hematology* 101(S4), 2026 (LL&M Congress, PO26).
+**Prognostic value of a gene-expression score for time to first treatment in chronic lymphocytic leukemia: an analysis of four public cohorts.** Manuscript in preparation for *Leukemia & Lymphoma*; preliminary abstract in *American Journal of Hematology* 101(S4), 2026 (LL&M Congress, PO26).
 
 [Model card](docs/MODEL_CARD.md) | [Analysis map](docs/ANALYSIS_MAP.md) | [Manuscript map](docs/MANUSCRIPT_MAP.md) | [Reproduce](#reproduce-everything) | [Cite](CITATION.cff)
 
