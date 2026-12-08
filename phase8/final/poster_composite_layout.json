@@ -1,0 +1,711 @@
+{
+ "flows": [
+  {
+   "fid": "hdr",
+   "x": 1.0,
+   "y": 0.8,
+   "w": 28.5,
+   "items": [
+    {
+     "pp": {
+      "text": "Beyond Diagnosis",
+      "serif": true,
+      "size": 132,
+      "color": "#172E3B"
+     },
+     "typ": "#text(font: \"Gelasio\", size: 132pt, fill: deep)[Beyond Diagnosis]",
+     "kind": "raw",
+     "id": "hdr.0.raw"
+    },
+    {
+     "above": 0.72,
+     "pp": {
+      "text": "A Molecular-Clinical Framework for Disease Prognosis,\nEvaluated in Chronic Lymphocytic Leukemia",
+      "serif": true,
+      "size": 50,
+      "color": "#25323A"
+     },
+     "typ": "#block(width: 27.5in)[#set par(leading: 0.32em)\n#text(font: \"Gelasio\", size: 50pt, fill: ink)[A Molecular-Clinical Framework for Disease Prognosis, #linebreak()Evaluated in Chronic Lymphocytic Leukemia]]",
+     "kind": "raw",
+     "id": "hdr.1.raw"
+    },
+    {
+     "above": 0.5,
+     "pp": {
+      "text": "*Aarav Mehta and Aarin Mehta*",
+      "size": 32,
+      "color": "#25323A"
+     },
+     "typ": "#text(size: 32pt, weight: \"bold\")[Aarav Mehta and Aarin Mehta]",
+     "kind": "raw",
+     "id": "hdr.2.raw"
+    },
+    {
+     "above": 0.14,
+     "pp": {
+      "text": "Secondary Division \u00b7 HOSA Chapter [[#00000]] \u00b7 Dulles High School \u00b7 Texas HOSA",
+      "size": 28,
+      "color": "#59666D"
+     },
+     "typ": "#text(size: 28pt, fill: muted)[Secondary Division \u00b7 HOSA Chapter #box(fill: rgb(\"#FDE2D3\"), outset: (y: 4pt), inset: (x: 4pt))[#text(fill: rgb(\"#A33A00\"))[\\#00000]] \u00b7 Dulles High School \u00b7 Texas HOSA]",
+     "kind": "raw",
+     "id": "hdr.3.raw"
+    },
+    {
+     "kind": "end",
+     "id": "hdr.4.end"
+    }
+   ]
+  },
+  {
+   "fid": "q",
+   "x": 31.05,
+   "y": 0.95,
+   "w": 15.95,
+   "items": [
+    {
+     "pp": {
+      "text": "Patients with the same diagnosis can follow markedly different disease trajectories. In chronic lymphocytic leukemia (CLL), many people with inactive disease are monitored for years without treatment, and when their disease will progress is uncertain.",
+      "size": 29,
+      "color": "#25323A"
+     },
+     "typ": "#text(size: 29pt)[Patients with the same diagnosis can follow markedly different disease trajectories. In chronic lymphocytic leukemia (CLL), many people with inactive disease are monitored for years without treatment, and when their disease will progress is uncertain.]",
+     "kind": "raw",
+     "id": "q.0.raw"
+    },
+    {
+     "above": 0.55,
+     "pp": {
+      "text": "Research Question",
+      "serif": true,
+      "size": 46,
+      "color": "#48716F"
+     },
+     "typ": "#text(font: \"Gelasio\", size: 46pt, fill: teal)[Research Question]",
+     "kind": "raw",
+     "id": "q.1.raw"
+    },
+    {
+     "above": 0.3,
+     "pp": {
+      "text": "In previously untreated patients with CLL, does adding gene-expression information to clinical predictors (age and IGHV mutation status) improve prognostic discrimination in an independent, held-out cohort?",
+      "serif": true,
+      "size": 34,
+      "color": "#172E3B"
+     },
+     "typ": "#text(font: \"Gelasio\", size: 34pt, fill: deep)[#set par(leading: 0.38em)\nIn previously untreated patients with CLL, does adding gene-expression information to clinical predictors (age and IGHV mutation status) improve prognostic discrimination in an independent, held-out cohort?]",
+     "kind": "raw",
+     "id": "q.2.raw"
+    },
+    {
+     "kind": "end",
+     "id": "q.3.end"
+    }
+   ]
+  },
+  {
+   "fid": "left",
+   "x": 1.0,
+   "y": 6.85,
+   "w": 12.0,
+   "items": [
+    {
+     "text": "Abstract",
+     "kind": "head",
+     "id": "left.0.head"
+    },
+    {
+     "size": 25,
+     "lead": "bold",
+     "items": [
+      [
+       "Purpose.",
+       "People with CLL who share a diagnosis progress at very different rates. This retrospective study asked whether gene expression improves prognosis in CLL, the test case for a disease-adaptable molecular-clinical framework."
+      ],
+      [
+       "Design.",
+       "Study A re-evaluated a pre-existing 30-gene microarray model for time to treatment (development n = 130; external n = 70) and re-tested its gene-discovery procedure with fully nested cross-validation (2026). Study B refitted 29 genes on public RNA-sequencing data (n = 253) and compared clinical, molecular and combined models for failure-free survival (FFS) in a held-out cohort (n = 98)."
+      ],
+      [
+       "Results.",
+       "The locked Study A model stratified external samples (C-index 0.720; HR 3.95). In Study B the combined model ranked risk best (C-index 0.733 vs 0.706 clinical-only), but the paired gain (+0.027; 95% CI \u22120.028 to +0.087) was inconclusive, and 3-year risk was overestimated (43.0% predicted vs 30.1% observed)."
+      ],
+      [
+       "Conclusions.",
+       "Gene expression carried prognostic information in CLL. Added value beyond age and IGHV, and calibrated absolute risk, need larger independent validation before clinical use."
+      ]
+     ],
+     "kind": "leadparas",
+     "id": "left.1.leadparas"
+    },
+    {
+     "text": "Methods",
+     "above": 0.45,
+     "kind": "head",
+     "id": "left.2.head"
+    },
+    {
+     "size": 25,
+     "lead": "teal",
+     "items": [
+      [
+       "Population and data collection",
+       "Previously collected, de-identified public data from untreated patients with CLL (cohorts in Figure 1); no patients were recruited. Study B used CLL-map RNA-sequencing with age, IGHV status and FFS; NHLBI (n = 10) was descriptive only."
+      ],
+      [
+       "Model development and analysis",
+       "Ridge (L2-penalized) Cox proportional-hazards regression in Python. Gene ranking, scaling and tuning used training data only."
+      ],
+      [
+       "Validation and uncertainty",
+       "Models were locked, then scored once on separate data: Harrell's C-index (5,000 bootstrap resamples) and paired differences; Kaplan\u2013Meier, log-rank tests and hazard ratios at the development-median threshold; censoring-adjusted 3-year AUC, Brier score and calibration."
+      ],
+      [
+       "Data sharing",
+       "Code, aggregate results and documentation are archived in a version-controlled GitHub repository; patient-level data stay in their original public sources and are not redistributed."
+      ],
+      [
+       "Potential errors and biases",
+       "Retrospective cohorts; different platforms, endpoints and sites; possible sample-composition and sex confounding; a two-factor clinical comparator; modest held-out sample sizes."
+      ]
+     ],
+     "kind": "leadparas",
+     "id": "left.3.leadparas"
+    },
+    {
+     "kind": "end",
+     "id": "left.4.end"
+    }
+   ]
+  },
+  {
+   "fid": "fig1",
+   "x": 1.0,
+   "y": 24.95,
+   "w": 12.0,
+   "items": [
+    {
+     "name": "F1_design",
+     "w": 11.6,
+     "cap": "Figure 1. Study design. Two separate investigations with different platforms, endpoints and cohorts; sample counts are not pooled.",
+     "kind": "fig",
+     "id": "fig1.0.fig"
+    },
+    {
+     "kind": "end",
+     "id": "fig1.1.end"
+    }
+   ]
+  },
+  {
+   "fid": "res",
+   "x": 14.0,
+   "y": 6.85,
+   "w": 20.0,
+   "items": [
+    {
+     "text": "Results",
+     "kind": "head",
+     "id": "res.0.head"
+    },
+    {
+     "kind": "end",
+     "id": "res.1.end"
+    }
+   ]
+  },
+  {
+   "fid": "resA_h",
+   "x": 14.0,
+   "y": 8.85,
+   "w": 20.0,
+   "items": [
+    {
+     "text": "Study A \u00b7 Locked 30-gene model, time to treatment",
+     "tag": "Pre-existing model; nested re-test 2026\u201327",
+     "kind": "subhead",
+     "id": "resA_h.0.subhead"
+    },
+    {
+     "kind": "end",
+     "id": "resA_h.1.end"
+    }
+   ]
+  },
+  {
+   "fid": "resA_fig",
+   "x": 14.0,
+   "y": 9.75,
+   "w": 12.4,
+   "items": [
+    {
+     "name": "F2_studyA_KM",
+     "w": 12.4,
+     "cap": "Figure 2. External treatment-time evaluation. The locked model separated 70 external samples into groups with distinct time-to-treatment curves (HR 3.95, P = 0.001). Bands: 95% CI; ticks: censored.",
+     "kind": "fig",
+     "id": "resA_fig.0.fig"
+    },
+    {
+     "kind": "end",
+     "id": "resA_fig.1.end"
+    }
+   ]
+  },
+  {
+   "fid": "resA_txt",
+   "x": 26.95,
+   "y": 9.9,
+   "w": 7.05,
+   "items": [
+    {
+     "size": 26,
+     "items": [
+      "Applied once without refitting, the frozen model ranked external samples by treatment risk better than chance (C-index 0.720; 95% CI 0.620\u20130.814).",
+      "Samples above the development-median score (n = 42) had a higher instantaneous treatment rate than those below it (n = 28): HR 3.95 (95% CI 1.63\u20139.57), log-rank P = 0.001.",
+      "Repeating the full gene-discovery procedure inside nested cross-validation (2026) gave a more conservative internal estimate: 0.672 \u00b1 0.058 across five folds."
+     ],
+     "kind": "paras",
+     "id": "resA_txt.0.paras"
+    },
+    {
+     "kind": "end",
+     "id": "resA_txt.1.end"
+    }
+   ]
+  },
+  {
+   "fid": "resB_h",
+   "x": 14.0,
+   "y": 21.05,
+   "w": 20.0,
+   "items": [
+    {
+     "text": "Study B \u00b7 Clinical-genomic integration, failure-free survival",
+     "tag": "New 2026\u201327 analysis",
+     "kind": "subhead",
+     "id": "resB_h.0.subhead"
+    },
+    {
+     "kind": "end",
+     "id": "resB_h.1.end"
+    }
+   ]
+  },
+  {
+   "fid": "resB_txt",
+   "x": 14.0,
+   "y": 21.95,
+   "w": 7.05,
+   "items": [
+    {
+     "size": 26,
+     "items": [
+      "All three models ranked held-out patients better than chance. Adding 29 genes to age and IGHV gave the highest C-index (0.733 vs 0.706).",
+      "The paired gain, +0.027 (95% CI \u22120.028 to +0.087), includes zero: added value was _not_ demonstrated.",
+      "The combined score still separated FFS: high vs low risk HR 5.00 (95% CI 2.39\u201310.47), P = 2.5 \u00d7 10^{\u22126}."
+     ],
+     "kind": "paras",
+     "id": "resB_txt.0.paras"
+    },
+    {
+     "above": 0.4,
+     "kind": "glossbox",
+     "id": "resB_txt.1.glossbox"
+    },
+    {
+     "kind": "end",
+     "id": "resB_txt.2.end"
+    }
+   ]
+  },
+  {
+   "fid": "resB_fig",
+   "x": 21.6,
+   "y": 21.85,
+   "w": 12.4,
+   "items": [
+    {
+     "name": "F3c_studyB_cindex_delta",
+     "w": 12.4,
+     "cap": "Figure 3. Held-out clinical-genomic comparison (DFCI, n = 98). Left: C-index of each model. Right: paired gain of combined over clinical; its 95% CI includes zero.",
+     "kind": "fig",
+     "id": "resB_fig.0.fig"
+    },
+    {
+     "kind": "end",
+     "id": "resB_fig.1.end"
+    }
+   ]
+  },
+  {
+   "fid": "right",
+   "x": 35.0,
+   "y": 6.85,
+   "w": 12.0,
+   "items": [
+    {
+     "text": "Conclusions",
+     "kind": "head",
+     "id": "right.0.head"
+    },
+    {
+     "size": 25,
+     "items": [
+      "*Answer to the question:* adding gene expression to age and IGHV produced a small, statistically inconclusive improvement in held-out discrimination.",
+      "Gene expression nonetheless carried prognostic signal: a locked 30-gene model stratified treatment risk externally, and the combined RNA-seq score separated failure-free survival.",
+      "Predicted 3-year risks exceeded observed risks, so the model cannot yet estimate an individual patient's risk."
+     ],
+     "kind": "paras",
+     "id": "right.1.paras"
+    },
+    {
+     "above": 0.2,
+     "name": "F4c_calibration_accuracy",
+     "w": 11.6,
+     "cap": "Figure 4. Clinical reliability. Left: mean predicted 3-year risk 43.0% vs 30.1% observed; overestimation could lead to unnecessary worry or visits. Right: 3-year censoring-adjusted AUC.",
+     "kind": "fig",
+     "id": "right.2.fig"
+    },
+    {
+     "above": 0.3,
+     "text": "Community relevance",
+     "kind": "subhead",
+     "id": "right.3.subhead"
+    },
+    {
+     "size": 25,
+     "items": [
+      "Harris and Fort Bend counties average about 710 new leukemia diagnoses each year (all leukemia types, 2019\u20132023; not CLL-specific). Houston-area patients with CLL, many monitored for years before treatment, and their families live with this uncertainty. Better-calibrated estimates could eventually support counseling and follow-up planning. This study used public data, not local patient records."
+     ],
+     "kind": "paras",
+     "id": "right.4.paras"
+    },
+    {
+     "above": 0.3,
+     "text": "Beyond CLL",
+     "kind": "subhead",
+     "id": "right.5.subhead"
+    },
+    {
+     "size": 25,
+     "items": [
+      "The transferable element is the method, not the CLL genes. Follicular lymphoma or localized prostate cancer under active surveillance would each need new data, features, endpoints, validation and calibration. Next in CLL: comparison with full clinical scores (CLL-IPI, IPS-E) and recalibration."
+     ],
+     "kind": "paras",
+     "id": "right.6.paras"
+    },
+    {
+     "above": 0.2,
+     "name": "F5_framework",
+     "w": 11.6,
+     "cap": "Figure 5. Adapting the method, not the gene signature. Only CLL has been tested; each new disease requires its own data and validation.",
+     "kind": "fig",
+     "id": "right.7.fig"
+    },
+    {
+     "kind": "end",
+     "id": "right.8.end"
+    }
+   ]
+  },
+  {
+   "fid": "refs",
+   "x": 1.0,
+   "y": 32.25,
+   "w": 29.6,
+   "items": [
+    {
+     "pp": {
+      "text": "References",
+      "serif": true,
+      "size": 36,
+      "color": "#172E3B"
+     },
+     "typ": "#text(font: \"Gelasio\", size: 36pt, fill: deep)[References]",
+     "kind": "raw",
+     "id": "refs.0.raw"
+    },
+    {
+     "above": 0.12,
+     "pp": {
+      "refs": true,
+      "size": 24
+     },
+     "typ": "#text(size: 24pt)[#set par(hanging-indent: 0.4in, leading: 0.4em)\n#grid(columns: 2, column-gutter: 0.6in, row-gutter: 0.14in, [Chuang, H.-Y., et al. (2012). Subnetwork-based analysis of chronic lymphocytic leukemia identifies pathways that associate with disease progression. _Blood, 120_(13), 2639\u20132649.], [Condoluci, A., et al. (2020). International prognostic score for asymptomatic early-stage chronic lymphocytic leukemia. _Blood, 135_(21), 1859\u20131869.], [Hallek, M., et al. (2018). iwCLL guidelines for diagnosis, indications for treatment, response assessment, and supportive management of CLL. _Blood, 131_(25), 2745\u20132760.], [Herold, T., et al. (2011). An eight-gene expression signature for the prediction of survival and time to treatment in chronic lymphocytic leukemia. _Leukemia, 25_(10), 1639\u20131645.], [Knisbacher, B. A., et al. (2022). Molecular map of chronic lymphocytic leukemia and its impact on outcome. _Nature Genetics, 54_(11), 1664\u20131674.], [National Cancer Institute & Centers for Disease Control and Prevention. (n.d.). _State Cancer Profiles: Incidence rates, leukemia, Texas counties, 2019\u20132023._ Retrieved November 2026.])]",
+     "kind": "raw",
+     "id": "refs.1.raw"
+    },
+    {
+     "kind": "end",
+     "id": "refs.2.end"
+    }
+   ]
+  },
+  {
+   "fid": "ack",
+   "x": 31.2,
+   "y": 32.25,
+   "w": 15.8,
+   "items": [
+    {
+     "pp": {
+      "text": "Acknowledgements",
+      "serif": true,
+      "size": 36,
+      "color": "#172E3B"
+     },
+     "typ": "#text(font: \"Gelasio\", size: 36pt, fill: deep)[Acknowledgements]",
+     "kind": "raw",
+     "id": "ack.0.raw"
+    },
+    {
+     "above": 0.12,
+     "pp": {
+      "text": "We thank the investigators who made the GEO (GSE39671, GSE22762) and CLL-map datasets publicly available, and [[HOSA advisor name]] for guidance. Analyses used open-source Python software. Study A's model was developed by A. Mehta before July 2026 and presented as a 2026 conference abstract. AI tools (Anthropic Claude; OpenAI ChatGPT) assisted with code review, figure preparation and editing; the authors reviewed and take responsibility for all content.",
+      "size": 24,
+      "color": "#25323A"
+     },
+     "typ": "#text(size: 24pt)[#set par(leading: 0.42em)\nWe thank the investigators who made the GEO (GSE39671, GSE22762) and CLL-map datasets publicly available, and #box(fill: rgb(\"#FDE2D3\"), outset: (y: 4pt), inset: (x: 4pt))[#text(fill: rgb(\"#A33A00\"))[HOSA advisor name]] for guidance. Analyses used open-source Python software. Study A's model was developed by A. Mehta before July 2026 and presented as a 2026 conference abstract. AI tools (Anthropic Claude; OpenAI ChatGPT) assisted with code review, figure preparation and editing; the authors reviewed and take responsibility for all content.]",
+     "kind": "raw",
+     "id": "ack.1.raw"
+    },
+    {
+     "kind": "end",
+     "id": "ack.2.end"
+    }
+   ]
+  }
+ ],
+ "positions": [
+  {
+   "id": "hdr.0.raw",
+   "x": 1.0,
+   "y": 0.8
+  },
+  {
+   "id": "hdr.1.raw",
+   "x": 1.0,
+   "y": 2.790263671875
+  },
+  {
+   "id": "hdr.2.raw",
+   "x": 1.0,
+   "y": 4.47480685763889
+  },
+  {
+   "id": "hdr.3.raw",
+   "x": 1.0,
+   "y": 4.920579427083334
+  },
+  {
+   "id": "hdr.4.end",
+   "x": 1.0,
+   "y": 5.188130425347223
+  },
+  {
+   "id": "q.0.raw",
+   "x": 31.05,
+   "y": 0.95
+  },
+  {
+   "id": "q.1.raw",
+   "x": 31.05,
+   "y": 2.71798583984375
+  },
+  {
+   "id": "q.2.raw",
+   "x": 31.05,
+   "y": 3.460653483072917
+  },
+  {
+   "id": "q.3.end",
+   "x": 31.05,
+   "y": 4.801109754774306
+  },
+  {
+   "id": "left.0.head",
+   "x": 1.0,
+   "y": 6.85
+  },
+  {
+   "id": "left.1.leadparas",
+   "x": 1.0,
+   "y": 8.178184678819443
+  },
+  {
+   "id": "left.2.head",
+   "x": 1.0,
+   "y": 15.90727810329861
+  },
+  {
+   "id": "left.3.leadparas",
+   "x": 1.0,
+   "y": 17.235462782118052
+  },
+  {
+   "id": "left.4.end",
+   "x": 1.0,
+   "y": 24.563167317708334
+  },
+  {
+   "id": "fig1.0.fig",
+   "x": 1.0,
+   "y": 24.95
+  },
+  {
+   "id": "fig1.1.end",
+   "x": 1.0,
+   "y": 31.537103050787408
+  },
+  {
+   "id": "res.0.head",
+   "x": 14.0,
+   "y": 6.85
+  },
+  {
+   "id": "res.1.end",
+   "x": 14.0,
+   "y": 8.178184678819443
+  },
+  {
+   "id": "resA_h.0.subhead",
+   "x": 14.0,
+   "y": 8.85
+  },
+  {
+   "id": "resA_h.1.end",
+   "x": 14.0,
+   "y": 9.336661783854167
+  },
+  {
+   "id": "resA_fig.0.fig",
+   "x": 14.0,
+   "y": 9.75
+  },
+  {
+   "id": "resA_fig.1.end",
+   "x": 14.0,
+   "y": 20.193989647485907
+  },
+  {
+   "id": "resA_txt.0.paras",
+   "x": 26.95,
+   "y": 9.9
+  },
+  {
+   "id": "resA_txt.1.end",
+   "x": 26.95,
+   "y": 15.310833875868054
+  },
+  {
+   "id": "resB_h.0.subhead",
+   "x": 14.0,
+   "y": 21.05
+  },
+  {
+   "id": "resB_h.1.end",
+   "x": 14.0,
+   "y": 21.536661783854168
+  },
+  {
+   "id": "resB_txt.0.paras",
+   "x": 14.0,
+   "y": 21.95
+  },
+  {
+   "id": "resB_txt.1.glossbox",
+   "x": 14.280000000000001,
+   "y": 26.73551323784722
+  },
+  {
+   "id": "resB_txt.2.end",
+   "x": 14.0,
+   "y": 31.1829701063368
+  },
+  {
+   "id": "resB_fig.0.fig",
+   "x": 21.6,
+   "y": 21.85
+  },
+  {
+   "id": "resB_fig.1.end",
+   "x": 21.6,
+   "y": 29.93710417525317
+  },
+  {
+   "id": "right.0.head",
+   "x": 35.0,
+   "y": 6.85
+  },
+  {
+   "id": "right.1.paras",
+   "x": 35.0,
+   "y": 8.178184678819443
+  },
+  {
+   "id": "right.2.fig",
+   "x": 35.0,
+   "y": 11.147600640190971
+  },
+  {
+   "id": "right.3.subhead",
+   "x": 35.0,
+   "y": 19.491589284144194
+  },
+  {
+   "id": "right.4.paras",
+   "x": 35.0,
+   "y": 19.97825106799836
+  },
+  {
+   "id": "right.5.subhead",
+   "x": 35.0,
+   "y": 22.54489332060253
+  },
+  {
+   "id": "right.6.paras",
+   "x": 35.0,
+   "y": 23.031555104456697
+  },
+  {
+   "id": "right.7.fig",
+   "x": 35.0,
+   "y": 24.68709438397058
+  },
+  {
+   "id": "right.8.end",
+   "x": 35.0,
+   "y": 30.874197851305365
+  },
+  {
+   "id": "refs.0.raw",
+   "x": 1.0,
+   "y": 32.25
+  },
+  {
+   "id": "refs.1.raw",
+   "x": 1.0,
+   "y": 32.716435546875005
+  },
+  {
+   "id": "refs.2.end",
+   "x": 1.0,
+   "y": 34.772412109375004
+  },
+  {
+   "id": "ack.0.raw",
+   "x": 31.2,
+   "y": 32.25
+  },
+  {
+   "id": "ack.1.raw",
+   "x": 31.2,
+   "y": 32.716435546875005
+  },
+  {
+   "id": "ack.2.end",
+   "x": 31.2,
+   "y": 34.423082682291664
+  }
+ ]
+}
