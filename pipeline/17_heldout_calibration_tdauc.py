@@ -83,7 +83,7 @@ for ax, h in zip(axs, COHORTS):
         kmf.plot_survival_function(ax=ax, ci_show=False, color=col, legend=False)
         kmfs.append(kmf)
     add_at_risk_counts(*kmfs, ax=ax, rows_to_show=["At risk"], fontsize=6)
-    ax.set_title(f"{LABEL[h]}  log-rank p = {res['km_logrank_p']:.1e}", fontsize=8); ax.set_xlabel("Years from sample"); ax.set_xlim(0, 12)
+    ax.set_title(f"{LABEL[h].split(' (')[0]} (n {len(T)}; {int((np.asarray(T) > 0).sum())} with follow-up)  log-rank p = {res['km_logrank_p']:.1e}", fontsize=7); ax.set_xlabel("Years from sample"); ax.set_xlim(0, 12)
     out[h] = res
     print(f"{h:12s} slope {b:.2f} ({res['calibration_slope']['bootstrap_ci'][0]:.2f}-{res['calibration_slope']['bootstrap_ci'][1]:.2f}); "
           + "  ".join(f"AUC{k} {v['auc']:.3f}" if v["auc"] is not None else f"AUC{k} n/a" for k, v in res["td_auc"].items()) + f"; KM p {res['km_logrank_p']:.1e}")
