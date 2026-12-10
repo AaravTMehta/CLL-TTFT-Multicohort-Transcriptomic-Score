@@ -17,6 +17,7 @@ import pandas as pd
 from scipy import stats
 from lifelines import CoxPHFitter, KaplanMeierFitter
 from lifelines.statistics import multivariate_logrank_test
+from lifelines.plotting import add_at_risk_counts
 from sksurv.metrics import cumulative_dynamic_auc
 from sksurv.util import Surv
 from cllttft.paths import RESULTS, step_dir, write_json
@@ -43,7 +44,8 @@ def slope(t, e, s):
 
 
 out = {}
-fig, axs = plt.subplots(1, 4, figsize=(15, 3.9), sharey=True)
+fig, axs = plt.subplots(2, 2, figsize=(7.2, 7.4), sharey=True)
+axs = axs.ravel()
 for ax, h in zip(axs, COHORTS):
     risk = pd.read_csv(RESULTS / ("11_multicohort_loco" + A.sfx) / f"heldout_risk_{h}.csv", index_col=0).risk
     y = surv[h].loc[risk.index]
@@ -74,15 +76,19 @@ for ax, h in zip(axs, COHORTS):
                                      "ci": [float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))]}
     tert = pd.qcut(s, 3, labels=["Low", "Intermediate", "High"])
     res["km_logrank_p"] = float(multivariate_logrank_test(T, tert, E).p_value)
+    kmfs = []
     for lab, col in (("Low", "#2b6cb0"), ("Intermediate", "#718096"), ("High", "#c53030")):
         m = np.asarray(tert == lab)
-        KaplanMeierFitter().fit(T[m], E[m], label=f"{lab} tertile").plot_survival_function(ax=ax, ci_show=False, color=col, legend=False)
-    ax.set_title(f"{LABEL[h]}  log-rank p = {res['km_logrank_p']:.1e}", fontsize=9); ax.set_xlabel("Years from sample"); ax.set_xlim(0, 12)
+        kmf = KaplanMeierFitter().fit(T[m], E[m], label=f"{lab} tertile")
+        kmf.plot_survival_function(ax=ax, ci_show=False, color=col, legend=False)
+        kmfs.append(kmf)
+    add_at_risk_counts(*kmfs, ax=ax, rows_to_show=["At risk"], fontsize=6)
+    ax.set_title(f"{LABEL[h]}  log-rank p = {res['km_logrank_p']:.1e}", fontsize=8); ax.set_xlabel("Years from sample"); ax.set_xlim(0, 12)
     out[h] = res
     print(f"{h:12s} slope {b:.2f} ({res['calibration_slope']['bootstrap_ci'][0]:.2f}-{res['calibration_slope']['bootstrap_ci'][1]:.2f}); "
           + "  ".join(f"AUC{k} {v['auc']:.3f}" if v["auc"] is not None else f"AUC{k} n/a" for k, v in res["td_auc"].items()) + f"; KM p {res['km_logrank_p']:.1e}")
-axs[0].set_ylabel("Treatment-free probability")
+axs[0].set_ylabel("Treatment-free probability"); axs[2].set_ylabel("Treatment-free probability")
 h_, l_ = axs[0].get_legend_handles_labels()
 fig.legend(h_, l_, loc="upper center", ncol=3, frameon=False, fontsize=9)
-fig.tight_layout(rect=(0, 0, 1, 0.92)); save(fig, OUT / "km_heldout_by_cohort.png")
+fig.tight_layout(rect=(0, 0, 1, 0.94)); fig.savefig(OUT / "km_heldout_by_cohort.png", dpi=300, bbox_inches="tight", metadata={"Software": None}); plt.close(fig)
 write_json("17_heldout_calibration_tdauc" + A.sfx, "heldout_calibration_tdauc.json", out)

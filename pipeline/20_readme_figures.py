@@ -30,7 +30,7 @@ rows = [("GSE22762", "GSE22762  microarray, PBMC  (n 70)"), ("CLLMAP_ICGC", "CLL
 AQUA = "#00b894"
 lk = load("19_model4_checks/model4_checks.json")["E_locked_specification"]["per_cohort"]
 NAVY = "#123a6b"
-series = [(lk, NAVY, 0.3, "Model 4, locked specification refit without the cohort"),
+series = [(lk, NAVY, 0.3, "Model 4, locked specification (configuration chosen using all cohorts; optimistic)"),
           (m4, BLUE, 0.1, "Model 4 procedure, nested (configuration chosen without the cohort)"),
           (m3, AQUA, -0.1, "Model 3 procedure (all genes), nested"),
           (m1, ORANGE, -0.3, "Model 1, locked 30-gene signature")]
@@ -53,7 +53,7 @@ ax.set_xlabel("Harrell's C in the held-out cohort (95% CI)")
 for _, col, _, lab in series:
     ax.plot([], [], "o", color=col, label=lab)
 ax.legend(loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=1, frameon=False, fontsize=7.5)
-fig.tight_layout(); save(fig, OUT / "fig1_heldout_discrimination.png", dpi=220)
+fig.tight_layout(); save(fig, OUT / "fig1_heldout_discrimination.png", dpi=300)
 
 # ---------- Fig 2
 b = load("10_clinical_genomic_benchmark/clinical_genomic_benchmark.json")["models"]
@@ -72,7 +72,7 @@ for i, (lab, m, s) in enumerate(items):
 ax.set_yticks(range(len(items))); ax.set_yticklabels([i[0] for i in items][::-1])
 ax.set_xlim(0.6, 0.85); ax.xaxis.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True); ax.tick_params(axis="y", length=0)
 ax.set_xlabel("Harrell's C in CLL-map (n 335), 10 × 5-fold CV, mean ± SD")
-fig.tight_layout(); save(fig, OUT / "fig2_cllmap_benchmark.png", dpi=220)
+fig.tight_layout(); save(fig, OUT / "fig2_cllmap_benchmark.png", dpi=300)
 print("written:", sorted(p.name for p in OUT.glob("fig*.png")))
 
 
