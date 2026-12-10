@@ -8,7 +8,7 @@ Three CLL-map patients (two in ICGC, one in DFCI) had no recorded follow-up time
 
 ## Figure 1. Held-out discrimination of the Model 4 procedure in four cohorts
 
-Held-out C-index for each cohort, with the cohort estimate shown first and the pooled estimate second. Three evaluations are shown and labelled separately. (1) Nested procedure, where the score is chosen and fitted without the held-out cohort: GSE39671 0.642, GSE22762 0.768, CLL-map ICGC 0.713, CLL-map DFCI 0.792. (2) Locked specification refit, in which the configuration was chosen using all four cohorts and is therefore optimistic. (3) Final locked weights applied to the 31 patients in the U133A/B test set (C 0.645; 95% CI 0.488 to 0.802). Model 4 was developed post hoc after all training outcomes were known; the OSF registrations cover Models 1 and 2 only. Pooled C = 0.73 (random-effects).
+Held-out C-index for each cohort, with the cohort estimate shown first and the pooled estimate second. Three evaluations are shown and labelled separately. (1) Nested procedure, where the score is chosen and fitted without the held-out cohort: GSE39671 0.642, GSE22762 0.768, CLL-map ICGC 0.713, CLL-map DFCI 0.792. (2) Locked specification refit, in which the configuration was chosen using all four cohorts and is therefore optimistic. (3) Final locked weights applied to the 31 patients in the U133A/B test set (C 0.645; 95% CI 0.488 to 0.802). Model 4 was developed post hoc after all training outcomes were known; the OSF registrations cover Models 1 and 2 only. Pooled nested C = 0.73 (random-effects, 95% CI 0.67 to 0.79; I² = 76%, tau² = 0.003, Q p = 0.006; 95% prediction interval 0.46 to 0.99; reviewer_checks_2.json, D_random_effects).
 
 ## Figure 2. CLL-map benchmark
 
