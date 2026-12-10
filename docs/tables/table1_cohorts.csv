@@ -1,0 +1,6 @@
+Cohort,Platform,Sample,Time origin,Patients,"Events, n (%)","Median time to treatment, years (95% CI)","Median follow-up, years","Age, median (IQR)","Male, %","IGHV unmutated, %",Role in study
+GSE39671,Affymetrix U133 Plus 2.0,"blood leukemia cells, >90% CD5+CD19+",sample collection,130,67 (51.5),"4.91 [2.87, 7.17]",4.88,not available,not available,not available,development (Models 1-2); training/held-out (Models 3-4)
+GSE22762 (GPL570),Affymetrix U133 Plus 2.0,PBMC,assumed sample collection (NOT stated),70,35 (50.0),"2.25 [1.33, 5.45]",3.14,not available,not available,not available,external (Model 1); training/held-out (Models 3-4)
+GSE22762 (U133A+B),Affymetrix U133A + U133B,PBMC,assumed sample collection (NOT stated),31,21 (67.7),"1.56 [0.63, 4.16]",2.95,not available,not available,not available,external (WP2a); untouched for Models 3-4
+CLL-map ICGC,RNA-seq (TPM),CLL cells (CLL-map),sample collection,240,131 (54.6),"3.74 [2.38, 7.23]",7.19,67.5,64.6,36.1,external (Models 1-2); training/held-out (Models 3-4)
+CLL-map DFCI,RNA-seq (TPM),CLL cells (CLL-map),sample collection,95,47 (49.5),"10.74 [4.73, 12.37]",9.88,60.0,54.7,31.6,external (Models 1-2); training/held-out (Models 3-4)

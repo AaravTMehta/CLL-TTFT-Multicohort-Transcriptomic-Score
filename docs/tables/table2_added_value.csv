@@ -1,0 +1,11 @@
+model,key,C_mean_10x5CV,delta_C,delta_C_95CI,comparison
+IGHV alone,I,0.678,,,comparator
+IGHV + expression clusters (published CLL-map),I_EC,0.734,,,comparator
+IGHV + genomics + age + sex,G,0.723,,,comparator
+IGHV + genomics + age + sex + expression clusters,G_EC,0.751,,,comparator
+Expression score alone (nested),X,0.785,,,nested; trained partly on CLL-map patients
+IGHV + score (nested),I_X,0.779,0.101,0.078 to 0.124,vs IGHV
+IGHV + clusters + score (nested),I_EC_X,0.78,0.046,0.030 to 0.062,vs IGHV + clusters
+Genomics + age + sex + score (nested),G_X,0.773,0.05,0.033 to 0.069,vs genomics + age + sex
+Genomics + age + sex + clusters + score (nested),G_EC_X,0.777,0.025,0.014 to 0.037,vs genomics + clusters
+IGHV + clusters + transported score (no CLL-map outcomes),I_EC_XA,0.73,-0.004,-0.008 to -0.001,vs IGHV + clusters
