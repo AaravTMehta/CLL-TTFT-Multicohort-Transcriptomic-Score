@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 (evening) — manuscript Figure 2 redrawn (step 28)
+- Fixed: in step 17's Kaplan-Meier panels the numbers-at-risk table was added before the x-axis range was changed, so the counts sat at the old tick positions and did not line up with the time axis.
+- New `pipeline/28_figure2_km.py` (in `make figures`): same held-out risks and tertile rule; axis 0-12 years with ticks every 2 years set first; at-risk counts at those ticks; log-rank P in journal notation in each panel title. Output `docs/figures/fig2_km_heldout_by_cohort.png`; `results/28_figure2_km/figure2_km.json` holds the P values (identical to step 17) and the numbers at risk.
+- Step 17 code: axis range now set before the at-risk table. No number changed.
+
 ## 2026-12-13 — GSE22762 treatment status at sampling (step 27)
 - Prof. Tobias Herold (LMU Munich; GSE22762 senior author) confirmed on Dec 7 that GSE22762 time to treatment and overall survival run from sample collection, and that for patients treated before sampling the endpoint is time to next treatment. On Dec 12 he sent a patient-level table of treatment status at sampling (not public; not in this repository; `make private` with `CLL_PRIVATE`).
 - Step 27 (new, post hoc): fixed scores only, nothing refitted. GPL570: 57 untreated / 7 pretreated / 6 unknown; U133A/B: 20 / 11 / 0. Restricting to untreated patients does not lower discrimination (pooled within-platform C, Model 4 clean score: all 0.763, untreated 0.788, strict untreated 0.775); subset values sit within the range of random subsets of the same size. Pretreated GPL570 patients have higher scores (Mann-Whitney p 0.004).

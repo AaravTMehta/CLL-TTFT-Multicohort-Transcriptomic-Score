@@ -65,6 +65,7 @@ private:
 # README / docs figures, drawn from results/ only
 figures:
 	$(PY) pipeline/20_readme_figures.py
+	$(PY) pipeline/28_figure2_km.py
 
 # optimize runs first: step 06 (WP3) also scores Model 4's held-out CLL-map risks written by step 11
 all: optimize core figures
