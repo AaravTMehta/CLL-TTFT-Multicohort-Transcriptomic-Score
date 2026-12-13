@@ -1,0 +1,553 @@
+{
+  "source": "Herold, personal communication Dec 12, 2026 (table not public)",
+  "seed": 20261213,
+  "bootstraps": 5000,
+  "GPL570": {
+    "counts": {
+      "naive": {
+        "n": 57,
+        "events": 25,
+        "median_time_years_events": 0.6625598904859685
+      },
+      "pretreated": {
+        "n": 7,
+        "events": 6,
+        "median_time_years_events": 0.19164955509924708
+      },
+      "unknown": {
+        "n": 6,
+        "events": 4,
+        "median_time_years_events": 0.1601642710472279
+      },
+      "naive_with_line_ge2": 9,
+      "free_text_line": 1,
+      "free_text_line_status": [
+        "naive"
+      ]
+    },
+    "results": {
+      "all": {
+        "n": 70,
+        "events": 35,
+        "model1": {
+          "C": 0.7197909862834748,
+          "ci": [
+            0.6189521212765634,
+            0.813309336314684
+          ]
+        },
+        "model2": {
+          "C": 0.7563683866753755,
+          "ci": [
+            0.6668721028234302,
+            0.8396201298701297
+          ]
+        },
+        "model4": {
+          "C": 0.8020901371652515,
+          "ci": [
+            0.749996195982958,
+            0.8568238137029046
+          ]
+        }
+      },
+      "naive": {
+        "n": 57,
+        "events": 25,
+        "model1": {
+          "C": 0.7352941176470589,
+          "ci": [
+            0.6106527740143611,
+            0.847675838186936
+          ],
+          "random_same_size_C_median": 0.7179866408418776,
+          "random_same_size_C_95range": [
+            0.6789156644788489,
+            0.772020725388601
+          ],
+          "percentile_vs_random": 75.44
+        },
+        "model2": {
+          "C": 0.7705882352941177,
+          "ci": [
+            0.6660215262443485,
+            0.8693786127167628
+          ],
+          "random_same_size_C_median": 0.7554574335312583,
+          "random_same_size_C_95range": [
+            0.7188779258687013,
+            0.8014717844838586
+          ],
+          "percentile_vs_random": 74.83999999999999
+        },
+        "model4": {
+          "C": 0.82,
+          "ci": [
+            0.7542669340463458,
+            0.8829793784718583
+          ],
+          "random_same_size_C_median": 0.8021025293898244,
+          "random_same_size_C_95range": [
+            0.7767322217805113,
+            0.8287745556041772
+          ],
+          "percentile_vs_random": 91.06
+        }
+      },
+      "naive_strict": {
+        "n": 47,
+        "events": 15,
+        "model1": {
+          "C": 0.6801075268817204,
+          "ci": [
+            0.5100295412418907,
+            0.8512706493637309
+          ],
+          "random_same_size_C_median": 0.7190542420027817,
+          "random_same_size_C_95range": [
+            0.6556852960745176,
+            0.7934979861266502
+          ],
+          "percentile_vs_random": 12.2
+        },
+        "model2": {
+          "C": 0.7365591397849462,
+          "ci": [
+            0.6003859175734176,
+            0.877068087976779
+          ],
+          "random_same_size_C_median": 0.7570236326492711,
+          "random_same_size_C_95range": [
+            0.6967358956832641,
+            0.8201227784080166
+          ],
+          "percentile_vs_random": 26.200000000000003
+        },
+        "model4": {
+          "C": 0.8091397849462365,
+          "ci": [
+            0.6749984491315137,
+            0.9169894203110525
+          ],
+          "random_same_size_C_median": 0.8032236763766657,
+          "random_same_size_C_95range": [
+            0.7641375901032536,
+            0.8408378398129203
+          ],
+          "percentile_vs_random": 61.8
+        }
+      },
+      "no_known_prior": {
+        "n": 63,
+        "events": 29,
+        "model1": {
+          "C": 0.715929203539823,
+          "ci": [
+            0.6063945698924732,
+            0.8277236006080922
+          ],
+          "random_same_size_C_median": 0.7182622939144678,
+          "random_same_size_C_95range": [
+            0.6929525090094265,
+            0.7591440888137462
+          ],
+          "percentile_vs_random": 44.24
+        },
+        "model2": {
+          "C": 0.7522123893805309,
+          "ci": [
+            0.6568436293684864,
+            0.8525591827910496
+          ],
+          "random_same_size_C_median": 0.7553233471594821,
+          "random_same_size_C_95range": [
+            0.7313906774316612,
+            0.7886980514226023
+          ],
+          "percentile_vs_random": 41.04
+        },
+        "model4": {
+          "C": 0.8079646017699115,
+          "ci": [
+            0.7431683257568928,
+            0.8695254593634997
+          ],
+          "random_same_size_C_median": 0.8021539110574104,
+          "random_same_size_C_95range": [
+            0.7843279923909862,
+            0.8206367243867243
+          ],
+          "percentile_vs_random": 72.54
+        }
+      },
+      "score_by_status": {
+        "model1": {
+          "median_naive": 0.04893741306292581,
+          "median_pretreated": 0.4914044508883518,
+          "mannwhitney_p": 0.0026712407393270263
+        },
+        "model2": {
+          "median_naive": -0.007048301142769416,
+          "median_pretreated": 0.12274996253220967,
+          "mannwhitney_p": 0.0009426605544756954
+        },
+        "model4": {
+          "median_naive": -0.308624366,
+          "median_pretreated": 1.592452696,
+          "mannwhitney_p": 0.004437485750532401
+        }
+      }
+    },
+    "scores": "Model 1/2 locked (development scaling, external); Model 4 = held-out LOCO score (trained without GSE22762)"
+  },
+  "U133AB": {
+    "counts": {
+      "naive": {
+        "n": 20,
+        "events": 14,
+        "median_time_years_events": 1.4168377823408624
+      },
+      "pretreated": {
+        "n": 11,
+        "events": 7,
+        "median_time_years_events": 0.019164955509924708
+      },
+      "unknown": {
+        "n": 0,
+        "events": 0,
+        "median_time_years_events": null
+      },
+      "naive_with_line_ge2": 6,
+      "free_text_line": 0,
+      "free_text_line_status": []
+    },
+    "results": {
+      "all": {
+        "n": 31,
+        "events": 21,
+        "model1": {
+          "C": 0.686046511627907,
+          "ci": [
+            0.5233269230769231,
+            0.8293515358361775
+          ]
+        },
+        "model2": {
+          "C": 0.7151162790697675,
+          "ci": [
+            0.5532388663967612,
+            0.8666796874999998
+          ]
+        },
+        "model4": {
+          "C": 0.6453488372093024,
+          "ci": [
+            0.478687774890044,
+            0.809842389453714
+          ]
+        },
+        "model4_no_gse22762": {
+          "C": 0.5901162790697675,
+          "ci": [
+            0.42243674367436745,
+            0.7487194409983213
+          ]
+        }
+      },
+      "naive": {
+        "n": 20,
+        "events": 14,
+        "model1": {
+          "C": 0.7266187050359713,
+          "ci": [
+            0.5644905273937533,
+            0.8817228739002932
+          ],
+          "random_same_size_C_median": 0.6830985915492958,
+          "random_same_size_C_95range": [
+            0.5733292682926829,
+            0.8
+          ],
+          "percentile_vs_random": 74.14
+        },
+        "model2": {
+          "C": 0.7841726618705036,
+          "ci": [
+            0.6056338028169014,
+            0.9405940594059405
+          ],
+          "random_same_size_C_median": 0.7133333333333334,
+          "random_same_size_C_95range": [
+            0.6043127997601918,
+            0.8437601461038959
+          ],
+          "percentile_vs_random": 84.7
+        },
+        "model4": {
+          "C": 0.7266187050359713,
+          "ci": [
+            0.5483870967741935,
+            0.8863676660219213
+          ],
+          "random_same_size_C_median": 0.6456692913385826,
+          "random_same_size_C_95range": [
+            0.5238095238095238,
+            0.7769984012789766
+          ],
+          "percentile_vs_random": 89.48
+        },
+        "model4_no_gse22762": {
+          "C": 0.5899280575539568,
+          "ci": [
+            0.4029823902072372,
+            0.7801504929942915
+          ],
+          "random_same_size_C_median": 0.5909090909090909,
+          "random_same_size_C_95range": [
+            0.45774647887323944,
+            0.7111111111111111
+          ],
+          "percentile_vs_random": 49.38
+        }
+      },
+      "naive_strict": {
+        "n": 14,
+        "events": 8,
+        "model1": {
+          "C": 0.6,
+          "ci": [
+            0.2571245421245421,
+            0.875
+          ],
+          "random_same_size_C_median": 0.6901408450704225,
+          "random_same_size_C_95range": [
+            0.5,
+            0.8474668386145908
+          ],
+          "percentile_vs_random": 16.86
+        },
+        "model2": {
+          "C": 0.7,
+          "ci": [
+            0.375,
+            0.9642857142857143
+          ],
+          "random_same_size_C_median": 0.7164179104477612,
+          "random_same_size_C_95range": [
+            0.5277777777777778,
+            0.8906321022727272
+          ],
+          "percentile_vs_random": 43.16
+        },
+        "model4": {
+          "C": 0.64,
+          "ci": [
+            0.2857142857142857,
+            0.92593954248366
+          ],
+          "random_same_size_C_median": 0.6428571428571429,
+          "random_same_size_C_95range": [
+            0.45761501210653754,
+            0.8367622724765579
+          ],
+          "percentile_vs_random": 48.559999999999995
+        },
+        "model4_no_gse22762": {
+          "C": 0.52,
+          "ci": [
+            0.18181818181818182,
+            0.8181818181818182
+          ],
+          "random_same_size_C_median": 0.5909090909090909,
+          "random_same_size_C_95range": [
+            0.4,
+            0.7666780821917807
+          ],
+          "percentile_vs_random": 23.080000000000002
+        }
+      },
+      "no_known_prior": {
+        "n": 20,
+        "events": 14,
+        "model1": {
+          "C": 0.7266187050359713,
+          "ci": [
+            0.5662593771311663,
+            0.8712998222899211
+          ],
+          "random_same_size_C_median": 0.6835443037974683,
+          "random_same_size_C_95range": [
+            0.5755395683453237,
+            0.8030400155400154
+          ],
+          "percentile_vs_random": 74.36
+        },
+        "model2": {
+          "C": 0.7841726618705036,
+          "ci": [
+            0.6038901647133355,
+            0.9347826086956522
+          ],
+          "random_same_size_C_median": 0.7133333333333334,
+          "random_same_size_C_95range": [
+            0.5984235833225765,
+            0.8455284552845529
+          ],
+          "percentile_vs_random": 84.6
+        },
+        "model4": {
+          "C": 0.7266187050359713,
+          "ci": [
+            0.5326028307788552,
+            0.8797138091708142
+          ],
+          "random_same_size_C_median": 0.6434108527131783,
+          "random_same_size_C_95range": [
+            0.5263072453861928,
+            0.7716535433070866
+          ],
+          "percentile_vs_random": 90.3
+        },
+        "model4_no_gse22762": {
+          "C": 0.5899280575539568,
+          "ci": [
+            0.3905118778280543,
+            0.7795469458363156
+          ],
+          "random_same_size_C_median": 0.5903196117804552,
+          "random_same_size_C_95range": [
+            0.464,
+            0.7066870748299316
+          ],
+          "percentile_vs_random": 49.76
+        }
+      },
+      "score_by_status": {
+        "model1": {
+          "median_naive": -0.05492733621306843,
+          "median_pretreated": 0.07791153866858685,
+          "mannwhitney_p": 0.6646483103020157
+        },
+        "model2": {
+          "median_naive": -0.011471432693765962,
+          "median_pretreated": -0.03396858080405025,
+          "mannwhitney_p": 0.7884222892526951
+        },
+        "model4": {
+          "median_naive": 0.18769716256258923,
+          "median_pretreated": 0.06309058226585454,
+          "mannwhitney_p": 0.9177920550751937
+        },
+        "model4_no_gse22762": {
+          "median_naive": 0.009202221371762825,
+          "median_pretreated": 0.4946846656516507,
+          "mannwhitney_p": 0.11194384636462373
+        }
+      }
+    },
+    "scores": "locked weights, within-cohort z-scoring (step 08); model4_no_gse22762 = step 25 F refit"
+  },
+  "pooled_both_platforms": {
+    "all": {
+      "n": 101,
+      "events": 56,
+      "model1": {
+        "C": 0.7134471718249733,
+        "ci": [
+          0.6296261032523275,
+          0.7961046378928628
+        ]
+      },
+      "model2": {
+        "C": 0.7486659551760939,
+        "ci": [
+          0.6717380998918202,
+          0.8209256940342587
+        ]
+      },
+      "model4_clean": {
+        "C": 0.7630736392742796,
+        "ci": [
+          0.7102500710582219,
+          0.8140800009256688
+        ]
+      }
+    },
+    "naive": {
+      "n": 77,
+      "events": 39,
+      "model1": {
+        "C": 0.7340748230535895,
+        "ci": [
+          0.626005784663617,
+          0.8346812850107146
+        ]
+      },
+      "model2": {
+        "C": 0.7724974721941354,
+        "ci": [
+          0.6773750704478828,
+          0.8635851287440882
+        ]
+      },
+      "model4_clean": {
+        "C": 0.7876643073811931,
+        "ci": [
+          0.7261311969382298,
+          0.8474926986375793
+        ]
+      }
+    },
+    "naive_strict": {
+      "n": 61,
+      "events": 23,
+      "model1": {
+        "C": 0.6706161137440758,
+        "ci": [
+          0.5165856065206221,
+          0.818683745252833
+        ]
+      },
+      "model2": {
+        "C": 0.7322274881516587,
+        "ci": [
+          0.6111111111111112,
+          0.8554702529819159
+        ]
+      },
+      "model4_clean": {
+        "C": 0.7748815165876777,
+        "ci": [
+          0.6540994456762749,
+          0.875
+        ]
+      }
+    },
+    "no_known_prior": {
+      "n": 83,
+      "events": 43,
+      "model1": {
+        "C": 0.7171000788022065,
+        "ci": [
+          0.6158044989094673,
+          0.8139196235215724
+        ]
+      },
+      "model2": {
+        "C": 0.7557131599684791,
+        "ci": [
+          0.6669400153723416,
+          0.8423665216246284
+        ]
+      },
+      "model4_clean": {
+        "C": 0.7840819542947203,
+        "ci": [
+          0.7253848076296564,
+          0.8416679769392034
+        ]
+      }
+    }
+  },
+  "pooled_note": "C over pairs within platform; bootstrap resamples within platform. model4_clean = held-out LOCO (GPL570) + refit without GSE22762 (U133A/B)."
+}

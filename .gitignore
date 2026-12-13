@@ -246,3 +246,7 @@ data/raw/
 data/cache/
 *.parquet
 *.pkl
+
+# non-public inputs
+data/private/
+*herold*.xlsx

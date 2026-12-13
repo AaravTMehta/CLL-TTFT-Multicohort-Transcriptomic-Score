@@ -42,3 +42,7 @@ Also required (all from GEO; hashes in the manifest):
 ## Caches
 
 `data/cache/` holds a derived CLL-map expression matrix to speed up reruns. It is git-ignored and safe to delete (`make clean-cache`).
+
+## Not public (step 27 only)
+
+`herold_gse22762_treatment_status.xlsx`: treatment status at sample collection for GSE22762 patients, provided by Prof. Tobias Herold on Dec 12, 2026 (SHA-256 `de64746f…`). Not redistributable; it is never stored in this repository. Put it in a folder outside the repository, set `CLL_PRIVATE` to that folder, and run `make private`.

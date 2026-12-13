@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 — GSE22762 treatment status at sampling (step 27)
+- Prof. Tobias Herold (LMU Munich; GSE22762 senior author) confirmed on Dec 7 that GSE22762 time to treatment and overall survival run from sample collection, and that for patients treated before sampling the endpoint is time to next treatment. On Dec 12 he sent a patient-level table of treatment status at sampling (not public; not in this repository; `make private` with `CLL_PRIVATE`).
+- Step 27 (new, post hoc): fixed scores only, nothing refitted. GPL570: 57 untreated / 7 pretreated / 6 unknown; U133A/B: 20 / 11 / 0. Restricting to untreated patients does not lower discrimination (pooled within-platform C, Model 4 clean score: all 0.763, untreated 0.788, strict untreated 0.775); subset values sit within the range of random subsets of the same size. Pretreated GPL570 patients have higher scores (Mann-Whitney p 0.004).
+- 15 patients marked untreated have line of therapy >= 2 (meaning of that column awaiting confirmation); the strict definition excludes them and one free-text entry.
+- Aggregate results only: `results/27_gse22762_treatment_status/gse22762_treatment_status.json`. No earlier result changed.
+
 ## 2026-12-06 (night) — manuscript planning locked
 - Final paper title: "Prognostic value of a gene-expression score for time to first treatment in chronic lymphocytic leukemia: an analysis of four public cohorts" (README, CITATION.cff, docs/FRAMING.md).
 - Target journal and order locked: *Leukemia & Lymphoma* Original Article (subscription route, no fees), then *European Journal of Haematology*, *Annals of Hematology*, *PLOS ONE* (only with fee assistance).

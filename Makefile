@@ -58,6 +58,10 @@ optimize: verify
 	$(PY) pipeline/25_gse22762_time_origin.py
 	$(PY) pipeline/26_gse123075_independent_test.py
 
+# needs a non-public file (GSE22762 treatment status from T. Herold, Dec 12, 2026); set CLL_PRIVATE to its folder
+private:
+	$(PY) pipeline/27_gse22762_treatment_status.py
+
 # README / docs figures, drawn from results/ only
 figures:
 	$(PY) pipeline/20_readme_figures.py

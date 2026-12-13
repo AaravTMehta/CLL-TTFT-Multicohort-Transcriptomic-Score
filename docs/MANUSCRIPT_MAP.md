@@ -19,6 +19,7 @@ Every number in the manuscript must come from one of the files below. Run `make 
 | Table 2 / text | Random 1,000-gene null | `results/19_model4_checks/model4_checks.json` (`F_random_gene_null`) | 19 | post hoc |
 | S-Table | Separate 200-gene score vs IGHV + genomics (label as a separate 200-gene score, not Model 4) | `results/16_bootstrap_added_value_composition_free/bootstrap_added_value.json` (`cv_differences`: X-G, GX-G, X-I, GX-X) | 16 | post hoc |
 | Text / S-Table | GSE22762 time-origin checks; headline results without GSE22762; U133A/B test with a specification trained without GSE22762 | `results/25_gse22762_time_origin/gse22762_time_origin.json` | 25 | post hoc |
+| Text / S-Table | GSE22762 untreated-at-sampling sensitivity (Herold treatment-status table): n, events, C per subset, size-matched random-subset null, pooled within-platform C | `results/27_gse22762_treatment_status/gse22762_treatment_status.json` | 27 | post hoc |
 | Text | Attempted independent test (GSE123075): plan and failed annotation gate | `prereg/ADDENDUM4_GSE123075_PLAN.md`, `results/26_gse123075_independent_test/feasibility.json` | 26 | planned before outcome access; not registered |
 | Table 2 | Multivariable Cox HR (IGHV, TP53, ATM, tri12, del13q, NOTCH1, SF3B1, age, sex) | `results/13_robustness_composition_free/robustness.json` (`cox_multivariable`) | 13 | post hoc |
 | Table 3 | Head-to-head with published signatures | `results/18_published_signatures/published_signatures.json` (`per_cohort`, `cllmap_adjusted`) | 18 | post hoc |
