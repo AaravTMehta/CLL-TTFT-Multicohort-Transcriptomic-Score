@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 (night) — pre-coauthor review checks (step 29); manuscript draft tag
+- Step 29 (new): the 2 CLL-map patients without IGHV status are the same 2 without genomic data; the score's HR with IGHV + 12 lesions + age + sex is 1.74 (1.38-2.19) in 333 patients and 1.65 (1.28-2.11) in the 291 with methylation data, so the drop to 1.39 / 1.20 comes from the added markers, not the smaller sample; IGHV-subgroup C with bootstrap CIs (mutated 0.674, 0.61-0.73; unmutated 0.551, 0.48-0.62) and per-SD HRs from the interaction model (mutated 2.19, 1.68-2.86; unmutated 1.53, 1.17-2.01; interaction P 0.063).
+- Correction: earlier manuscript drafts gave the subgroup hazard ratios the wrong way round (1.53 mutated, 2.19 unmutated). The values above are correct and now come from a committed result file.
+- Tag `manuscript-draft-2026-12-13` marks the code and results behind the draft sent for coauthor review.
+
 ## 2026-12-13 (evening) — manuscript Figure 2 redrawn (step 28)
 - Fixed: in step 17's Kaplan-Meier panels the numbers-at-risk table was added before the x-axis range was changed, so the counts sat at the old tick positions and did not line up with the time axis.
 - New `pipeline/28_figure2_km.py` (in `make figures`): same held-out risks and tertile rule; axis 0-12 years with ticks every 2 years set first; at-risk counts at those ticks; log-rank P in journal notation in each panel title. Output `docs/figures/fig2_km_heldout_by_cohort.png`; `results/28_figure2_km/figure2_km.json` holds the P values (identical to step 17) and the numbers at risk.

@@ -1,0 +1,64 @@
+{
+  "A_missing": {
+    "n": 335,
+    "missing_IGHV": 2,
+    "missing_genomics": 2,
+    "same_patients": true,
+    "either": 2,
+    "missing_epitype_or_epiCMIT": 42
+  },
+  "B_attenuation": {
+    "IGHV_12lesions_age_sex_all": {
+      "n": 333,
+      "events": 176,
+      "HR": [
+        1.7386621447298385,
+        1.3798791359602363,
+        2.190732488619694
+      ],
+      "p": 2.7242962465169116e-06
+    },
+    "IGHV_12lesions_age_sex_same_291_as_epigenetic_model": {
+      "n": 291,
+      "events": 156,
+      "HR": [
+        1.6470182772983744,
+        1.2830195197839709,
+        2.1142852185223586
+      ],
+      "p": 9.012819604866024e-05
+    }
+  },
+  "C_ighv_subgroups": {
+    "mutated": {
+      "n": 217,
+      "events": 79,
+      "C": 0.6742753920683143,
+      "ci": [
+        0.6116558117269686,
+        0.7337227884417115
+      ],
+      "HR_interaction_model": [
+        2.190585521045051,
+        1.6766258460536163,
+        2.862096475672941
+      ]
+    },
+    "unmutated": {
+      "n": 116,
+      "events": 97,
+      "C": 0.5512260665099094,
+      "ci": [
+        0.48101796950265524,
+        0.6187607463832628
+      ],
+      "HR_interaction_model": [
+        1.5298122535268674,
+        1.165014228504019,
+        2.00883858220868
+      ]
+    },
+    "interaction_p": 0.06285767779486229,
+    "tertile_rule": "Figure 3 tertiles: cut points within each CLL-map cohort over all patients (step 13), not within IGHV subgroup"
+  }
+}
