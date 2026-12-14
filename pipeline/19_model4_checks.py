@@ -1,4 +1,4 @@
-"""Step 19 — Reviewer checks on the main model (Model 4). Post hoc (Dec 4, 2026).
+"""Step 19 — Sensitivity and robustness checks on the main model (Model 4). Post hoc (Dec 4, 2026).
 
 A  Composition cut-off sensitivity. Step 15 drops genes whose average within-cohort |r| with a platelet, myeloid,
    erythroid or T/NK score is >= 0.4 (plus the marker genes). The whole nested leave-one-cohort-out procedure is

@@ -37,9 +37,9 @@ DEF = {
     "GSE39671": {"time_origin": "sample date", "time_origin_source": "GEO field 'sampling time to first treatment (years)'; GEO summary: 'from the time of sample collection'",
                  "event": "first treatment (GEO 'treatment event')", "censoring": "last follow-up without treatment (GEO)",
                  "untreated_at_sampling": "yes: 'had not received prior therapy for CLL' (GEO overall design)"},
-    "GSE22762": {"time_origin": "assumed sample date (NOT stated)", "time_origin_source": "GEO gives 'time to treatment (days)' and 'overall survival (days)' without an origin; source methods (Herold 2011) not accessible; internal checks consistent with sampling (step 25)",
-                 "event": "treatment (GEO 'treatment status'); first vs next treatment not stated", "censoring": "last follow-up without treatment (GEO)",
-                 "untreated_at_sampling": "not stated in GEO; Herold's array cohort was 83% treatment-naive and 17% pretreated (Haematologica 2021, doi 10.3324/haematol.2020.251561); 37 of 107 GPL570 patients have no time to treatment"},
+    "GSE22762": {"time_origin": "sample date", "time_origin_source": "confirmed by the original study investigators (T. Herold, Dec 2026); GEO gives 'time to treatment (days)' without an origin",
+                 "event": "treatment after sampling (GEO 'treatment status'): first treatment for untreated patients, next treatment for patients treated before sampling", "censoring": "last follow-up without treatment (GEO)",
+                 "untreated_at_sampling": "mostly; treated before sampling: 7 of 70 GPL570 (unknown for 6) and 11 of 31 U133A/B patients (investigator records, step 27); 37 of 107 GPL570 patients have no time to treatment in GEO"},
     "CLL-map": {"time_origin": "sample date", "time_origin_source": "CLL-map treatment start days are recorded relative to the sample (start_days_from_samp)",
                 "event": "first treatment starting > 0 days after the sample", "censoring": "last follow-up (os_days) without treatment; deaths without treatment censored (competing-risk check in step 22)",
                 "untreated_at_sampling": "yes: treatment_status_at_samp = Untreated and no treatment on or before the sample day"}}

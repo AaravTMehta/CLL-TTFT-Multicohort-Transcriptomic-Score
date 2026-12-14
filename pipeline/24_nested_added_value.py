@@ -3,7 +3,7 @@
 Why: step 22 A(2) fitted the clinical Cox layer by cross-validation on expression scores that were generated
 BEFORE those splits (held-out leave-one-cohort-out scores). An ICGC patient's score came from a model trained with
 DFCI outcomes and vice versa, so outcomes of patients in a test fold could have shaped the scores of training-fold
-patients (external referee, Dec 5, 2026). Step 22 A(2) and step 23 F are therefore exploratory. This step replaces
+patients. Step 22 A(2) and step 23 F are therefore exploratory. This step replaces
 them with a design in which no test-fold outcome reaches any part of the model.
 
 Design (same folds and conventions as step 12, which already nests the separate 200-gene score):

@@ -1,4 +1,4 @@
-"""Step 23 — Technical QC and sensitivity checks a statistical reviewer would ask for (post hoc, Dec 5, 2026).
+"""Step 23 — Technical QC and sensitivity checks (post hoc, Dec 5, 2026).
 
 No model is refitted on expression; Model 4 held-out scores come from step 11 (procedure, composition-filtered) and
 step 19 E (locked specification). Directions of single genes are fixed from the literature before looking.

@@ -1,4 +1,4 @@
-"""Step 22 — Second round of reviewer checks on Model 4 (post hoc, Dec 5, 2026).
+"""Step 22 — Model 4 beyond published molecular markers, competing risk and pooling (post hoc, Dec 5, 2026).
 
 Uses the held-out Model 4 scores already written by step 11 (procedure, composition-filtered) and step 19 E (locked
 specification). Nothing is refitted on expression; only small clinical Cox models are fitted.
@@ -9,7 +9,7 @@ A  Beyond the published CLL-map expression clusters (Knisbacher 2022; 8 clusters
    (2) Discrimination: IGHV + cluster vs IGHV + cluster + score, each a ridge Cox (penalty 0.1, as step 10) fitted
        by 10 x 5-fold CV stratified by cohort x event; pooled cohort-stratified out-of-fold C; 95% CI of the
        difference by resampling patients within cohort (2,000 draws, as step 16).
-       EXPLORATORY (external referee, Dec 5, 2026): the held-out scores were generated before these splits, and an
+       EXPLORATORY: the held-out scores were generated before these splits, and an
        ICGC patient's score came from a model trained with DFCI outcomes (and vice versa), so test-fold outcomes can
        inform training-fold scores. The fully nested replacement is step 24.
    (3) Mean score by cluster.
@@ -246,4 +246,4 @@ g570, g96, g97 = (ged(f"GSE22762-{p}_series_matrix.txt.gz") for p in ("GPL570", 
 out["E_gse22762_patient_overlap"] = {"GPL570_patients": len(g570), "GPL96_patients": len(g96), "GPL97_patients": len(g97),
                                      "GPL570_and_GPL96_or_97": len(g570 & (g96 | g97)), "GPL96_equals_GPL97": g96 == g97}
 print("E", out["E_gse22762_patient_overlap"])
-write_json("22_reviewer_checks_2", "reviewer_checks_2.json", out)
+write_json("22_marker_adjustment", "marker_adjustment.json", out)

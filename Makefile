@@ -50,10 +50,10 @@ optimize: verify
 	$(PY) pipeline/17_heldout_calibration_tdauc.py --variant composition_free
 	$(PY) pipeline/18_published_signatures.py
 	$(PY) pipeline/19_model4_checks.py
-	$(PY) pipeline/21_reviewer_checks.py
-	$(PY) pipeline/22_reviewer_checks_2.py
+	$(PY) pipeline/21_model4_sensitivity.py
+	$(PY) pipeline/22_marker_adjustment.py
 	$(PY) pipeline/23_technical_qc.py
-	# answers to the external referee (Dec 6, 2026)
+	# fully nested added value, GSE22762 checks, attempted independent test (Dec 6, 2026)
 	$(PY) pipeline/24_nested_added_value.py
 	$(PY) pipeline/25_gse22762_time_origin.py
 	$(PY) pipeline/26_gse123075_independent_test.py

@@ -105,7 +105,7 @@ def claims():
     g = s19["D_gene_biology"]["top50_ighv_associated"]
     out.append((f"{g['n_q_lt_0.05']} of the {g['n_tested']} highest-weight genes", "IGHV genes"))
     # step 21
-    s21 = J("21_reviewer_checks/reviewer_checks.json")
+    s21 = J("21_model4_sensitivity/model4_sensitivity.json")
     A = s21["A_training_only_composition_filter"]
     for h in ("GSE39671", "GSE22762", "CLLMAP_ICGC", "CLLMAP_DFCI"):
         out.append((f"| {A[h]['n_genes_dropped']} | {f3(A[h]['procedure']['C'])} | {f3(A[h]['procedure']['C_global_filter_step11'])} | "
@@ -117,7 +117,7 @@ def claims():
     out.append((f"C {f3(c21['C_partial_IPI_stratified'])} for the partial CLL-IPI vs {f3(c21['C_score_stratified'])}", "C21 C"))
     out.append((f"HR {c21['HR_score_adj_partial_IPI'][0]:.2f} per SD ({c21['HR_score_adj_partial_IPI'][1]:.2f}–{c21['HR_score_adj_partial_IPI'][2]:.2f})", "C21 HR"))
     # step 22
-    s22 = J("22_reviewer_checks_2/reviewer_checks_2.json")
+    s22 = J("22_marker_adjustment/marker_adjustment.json")
     h = lambda v: f"{v[0]:.2f} ({v[1]:.2f}–{v[2]:.2f})"
     A22 = s22["A_expression_clusters"]
     for sc, k in (("score_z", "IGHV_plus_cluster"), ("lock_z", "IGHV_plus_cluster"), ("score_z", "IGHV_genomics_age_sex_plus_cluster"), ("lock_z", "IGHV_genomics_age_sex_plus_cluster")):

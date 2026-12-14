@@ -1,9 +1,10 @@
 """Step 25 — GSE22762 time origin: internal checks and a stress test of the headline results without it (post hoc,
-Dec 6, 2026; external referee point 3).
+Dec 6, 2026).
 
 GEO gives GSE22762's outcome as "time to treatment (days)" and "overall survival (days)" without stating the time
-origin; the pipeline treats it as time from sampling, like the other cohorts. The source letter (Herold et al.,
-Leukemia 2011;25:1639-45, doi 10.1038/leu.2011.125) and its Supplementary Methods could not be read for this check.
+origin; the pipeline treats it as time from sampling, like the other cohorts. The original study investigators later
+confirmed sample collection as the origin (Dec 2026; treatment status at sampling: step 27). These checks were run
+before that confirmation and are kept as an independent consistency check.
 
 A  Internal consistency of the GEO clock (all 151 GSE22762 arrays; no model involved):
    (1) time to treatment never exceeds overall survival (expected if both share one origin);
@@ -128,7 +129,7 @@ out["D_pooled_three_cohorts"] = {
     "nested_with_gse22762_in_training": {**dl({h: (r11[h]["C"], r11[h]["ci"]) for h in THREE}), "stratified_pooled_C": strat_pooled(old_n)},
     "locked_spec_no_gse22762": {**dl({h: (C_[h]["C"], C_[h]["ci"]) for h in THREE}), "stratified_pooled_C": strat_pooled(RISK_L)},
     "locked_spec_with_gse22762_in_training": {**dl({h: (r19[h]["C"], r19[h]["ci"]) for h in THREE}), "stratified_pooled_C": strat_pooled(old_l)},
-    "four_cohort_reference_step22": json.loads((RESULTS / "22_reviewer_checks_2" / "reviewer_checks_2.json").read_text())["D_random_effects"]}
+    "four_cohort_reference_step22": json.loads((RESULTS / "22_marker_adjustment" / "marker_adjustment.json").read_text())["D_random_effects"]}
 print("D", {k: (round(v["pooled_C"], 3), round(v["stratified_pooled_C"], 3)) for k, v in out["D_pooled_three_cohorts"].items() if "pooled_C" in v})
 
 # ================= E: CLL-map adjusted HRs for scores trained without GSE22762

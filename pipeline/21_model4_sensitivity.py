@@ -1,4 +1,4 @@
-"""Step 21 — Further reviewer checks on Model 4 (post hoc, Dec 4, 2026).
+"""Step 21 — Model 4 sensitivity: training-only filter, single-patient scoring, partial CLL-IPI (post hoc, Dec 4, 2026).
 
 A  Training-only composition filter. Step 15 chooses the composition-linked genes from the expression of all four
    cohorts (no outcomes), so the held-out cohort's expression helps decide which genes are removed (transductive
@@ -35,7 +35,7 @@ require("gse39671_X_gene_aligned.tsv.gz", "gse22762_X_gene_aligned.tsv.gz", "gse
         "gse22762_survival_aligned.csv", "participants.kpqxtc.tsv", "treatments.byli0k.tsv", "icomut_data.20220413.tsv",
         "cllmap_rnaseq_tpms_full.tsv.gz")
 SEED, R_CUT = 20261204, 0.4
-OUT = step_dir("21_reviewer_checks")
+OUT = step_dir("21_model4_sensitivity")
 S15 = RESULTS / "15_cell_composition"
 NONTUMOUR = ["platelet", "myeloid", "erythroid", "T_NK"]
 out = {}
@@ -132,4 +132,4 @@ out["C_partial_CLL_IPI"] = {
     "p_score_adj": float(sm["p"]), "LR_score_given_partial_IPI": {"chi2": float(lr), "df": 1, "p": float(chi2.sf(lr, 1))},
     "risk_groups_n": {k: int(v) for k, v in pd.cut(d.pIPI, [-1, 1, 3, 6, 10], labels=["low", "intermediate", "high", "very_high"]).value_counts().sort_index().items()}}
 print("C partial CLL-IPI:", {k: v for k, v in out["C_partial_CLL_IPI"].items() if k.startswith(("C_", "HR", "p_"))})
-write_json("21_reviewer_checks", "reviewer_checks.json", out)
+write_json("21_model4_sensitivity", "model4_sensitivity.json", out)
