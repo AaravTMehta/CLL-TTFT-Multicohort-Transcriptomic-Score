@@ -36,7 +36,7 @@
       "logrank_p": 0.016612383649672255
     },
     "model3": {
-      "status": "post hoc, untouched",
+      "status": "post hoc, not used in training",
       "genes_measured": 200,
       "genes_in_model": 200,
       "C": 0.6744186046511628,
@@ -52,7 +52,7 @@
       "logrank_p": 0.08659444452400045
     },
     "model4_main": {
-      "status": "post hoc, untouched",
+      "status": "post hoc, not used in training",
       "genes_measured": 1000,
       "genes_in_model": 1000,
       "C": 0.6453488372093024,

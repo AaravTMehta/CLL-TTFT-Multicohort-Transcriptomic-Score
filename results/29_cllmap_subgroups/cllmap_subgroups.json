@@ -60,5 +60,18 @@
     },
     "interaction_p": 0.06285767779486229,
     "tertile_rule": "Figure 3 tertiles: cut points within each CLL-map cohort over all patients (step 13), not within IGHV subgroup"
+  },
+  "D_reml_pooled_C": {
+    "pooled_C": 0.7285615034545316,
+    "ci": [
+      0.6651925286972047,
+      0.7919304782118586
+    ],
+    "tau2": 0.0032229548004220794,
+    "prediction_interval_95": [
+      0.4474610819268074,
+      1.0096619249822558
+    ],
+    "k": 4
   }
 }

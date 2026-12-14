@@ -61,7 +61,7 @@
         4.16
       ],
       "median_followup_years": 2.95,
-      "role": "external (WP2a); untouched for Models 3-4"
+      "role": "external (WP2a); separate same-study test set, not used to train Models 3-4"
     },
     {
       "cohort": "CLL-map ICGC",

@@ -1,11 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this code or the models, please cite it as below."
-title: "Prognostic value of a gene-expression score for time to first treatment in chronic lymphocytic leukemia: an analysis of four public cohorts"
+message: "If you use this code or the locked models, please cite them as below."
+title: "Prognostic value of a gene-expression score for time to treatment in chronic lymphocytic leukemia: an analysis of four public cohorts (code, results and locked models)"
 authors:
   - family-names: Mehta
     given-names: Aarav
-version: 1.0.0
-date-released: 2026-12-04
+    orcid: "https://orcid.org/0009-0006-8893-4669"
+version: 1.1.0
+date-released: 2026-12-13
 license: MIT
 repository-code: "https://github.com/AaravTMehta/CLL-TTFT-Multicohort-Transcriptomic-Score"
-keywords: [chronic lymphocytic leukemia, time to first treatment, gene expression, survival analysis, prognostic model, IGHV]
+keywords: [chronic lymphocytic leukemia, time to treatment, gene expression, survival analysis, prognostic model, IGHV, multicohort validation]

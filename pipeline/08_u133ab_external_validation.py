@@ -12,7 +12,7 @@ Scoring: locked weights, genes z-scored within this cohort, unmeasured genes = 0
 seed 20261202; median-split HR (Cox) and log-rank test.
 
 POST HOC addition: Models 3 and 4 were developed on Dec 4 WITHOUT these 31 patients (their training used only the
-70 GPL570 GSE22762 patients), so this is an untouched external test for them, from the same study and centre.
+70 GPL570 GSE22762 patients), so this is a separate test set for them, from the same study and centre.
 """
 import warnings
 import numpy as np
@@ -46,7 +46,7 @@ E = S["treatment status (censoring day)"].astype(int).values
 assert len(T) == 31 and E.sum() == 21, (len(T), E.sum())
 
 MODELS = {"model1": (model1(), "registered"), "model2": (model2(), "registered"),
-          "model3": (model3(), "post hoc, untouched"), "model4_main": (model4(), "post hoc, untouched")}
+          "model3": (model3(), "post hoc, not used in training"), "model4_main": (model4(), "post hoc, not used in training")}
 rng = np.random.default_rng(SEED)
 idx = [rng.integers(0, len(T), len(T)) for _ in range(B)]
 risk, out = {}, {"n": int(len(T)), "events": int(E.sum()), "n_genes_joined": int(X.shape[1]), "models": {}}

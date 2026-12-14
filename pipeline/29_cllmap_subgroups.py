@@ -1,4 +1,4 @@
-"""Step 29 — Checks requested in the pre-coauthor review (post hoc, Dec 13, 2026). No model is refitted.
+"""Step 29 — CLL-map missing data, hazard-ratio attenuation and IGHV subgroups (post hoc, Dec 13, 2026). No refitting.
 
 A  Missing data in CLL-map: which patients lack IGHV status and which lack genomic data (are they the same?).
 B  Attenuation vs sample size: the score's hazard ratio adjusted for IGHV + 12 genomic lesions + age + sex,
@@ -7,6 +7,8 @@ B  Attenuation vs sample size: the score's hazard ratio adjusted for IGHV + 12 g
 C  IGHV subgroups: Harrell's C of the held-out score within IGHV-mutated and -unmutated patients with 95% CIs
    (2,000 bootstrap resamples within cohort), and the per-SD hazard ratio in each subgroup from the interaction
    model (score × IGHV, cohort strata) with 95% CIs.
+D  Pooled held-out C by restricted maximum likelihood (REML), as a sensitivity analysis to step 22 D
+   (DerSimonian-Laird): same inputs (step 11 nested C, SE = 95% CI width / 3.92), same t(k-2) prediction interval.
 Score: held-out Model 4 procedure score (step 11, composition-filtered), z-scored within each CLL-map cohort, as in
 steps 13 and 22.
 """
@@ -72,5 +74,25 @@ for lab, w in (("mutated", np.array([1, 0, 0])), ("unmutated", np.array([1, 0, 1
 sub["interaction_p"] = float(f.summary.loc["score_x_U", "p"])
 sub["tertile_rule"] = "Figure 3 tertiles: cut points within each CLL-map cohort over all patients (step 13), not within IGHV subgroup"
 out["C_ighv_subgroups"] = sub
-write_json("29_prereview_checks", "prereview_checks.json", out)
+
+# D  REML pooling of the nested held-out C (sensitivity to the DerSimonian-Laird estimate in step 22 D)
+import json as _json
+from scipy.optimize import minimize_scalar
+from scipy.stats import t as tdist
+r11 = _json.loads((RESULTS / "11_multicohort_loco_composition_free" / "multicohort_loco.json").read_text())["nested_loco"]
+H = ("GSE39671", "GSE22762", "CLLMAP_ICGC", "CLLMAP_DFCI")
+y = np.array([r11[h]["C"] for h in H]); se = np.array([(r11[h]["ci"][1] - r11[h]["ci"][0]) / 3.92 for h in H])
+
+
+def reml_nll(t2):
+    w = 1 / (se ** 2 + t2); mu = (w * y).sum() / w.sum()
+    return 0.5 * (np.log(se ** 2 + t2).sum() + np.log(w.sum()) + (w * (y - mu) ** 2).sum())
+
+
+tau2 = float(minimize_scalar(reml_nll, bounds=(0, 1), method="bounded", options={"xatol": 1e-12}).x)
+w = 1 / (se ** 2 + tau2); mu = float((w * y).sum() / w.sum()); se_mu = float(np.sqrt(1 / w.sum()))
+tq = tdist.ppf(0.975, len(H) - 2); half = tq * np.sqrt(tau2 + se_mu ** 2)
+out["D_reml_pooled_C"] = {"pooled_C": mu, "ci": [mu - 1.96 * se_mu, mu + 1.96 * se_mu], "tau2": tau2,
+                          "prediction_interval_95": [float(mu - half), float(mu + half)], "k": len(H)}
+write_json("29_cllmap_subgroups", "cllmap_subgroups.json", out)
 import json; print(json.dumps(out, indent=1))

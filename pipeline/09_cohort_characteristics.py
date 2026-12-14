@@ -64,7 +64,7 @@ _, S = read_series_matrix("GSE22762-GPL96_series_matrix.txt.gz")
 S = S[S["time to treatment (days)"].ne("NA")]
 add("GSE22762 (U133A+B)", "Affymetrix U133A + U133B", "PBMC", "Munich (Herold et al.)",
     S["time to treatment (days)"].astype(float) / 365.25, S["treatment status (censoring day)"].astype(int),
-    {"role": "external (WP2a); untouched for Models 3-4"})
+    {"role": "external (WP2a); separate same-study test set, not used to train Models 3-4"})
 c = cllmap.cohort()
 for k in ("ICGC", "DFCI"):
     d = c[c.cohort == k]
