@@ -8,15 +8,15 @@ Aarav Mehta *et al.* | Manuscript in preparation
 
 [![Tests](https://github.com/AaravTMehta/CLL-TTFT-Multicohort-Transcriptomic-Score/actions/workflows/tests.yml/badge.svg)](https://github.com/AaravTMehta/CLL-TTFT-Multicohort-Transcriptomic-Score/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-<p align="center"><img src="docs/assets/cll-microscopy.svg" width="340" alt="Real CLL peripheral blood microscopy" /></p>
-
 ## Overview
+
+<table><tr><td width="62%" valign="middle">
 
 This repository develops and evaluates a penalized Cox gene-expression score for time to treatment in chronic lymphocytic leukemia (CLL). Four public cohorts spanning microarray and RNA sequencing are used for nested leave-one-cohort-out evaluation. The score captures prognostic information that largely overlaps established markers, and a transported score does not improve discrimination beyond IGHV status and published CLL-map expression clusters.
 
 The final model was developed post hoc and is intended for research, not clinical use. See the [scientific results and limitations](docs/RESULTS.md) for detailed estimates and the distinction between nested evaluation and locked-model testing.
 
-<sub>Cover: Ed Uthman, Wikimedia Commons, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). [Credits](docs/assets/photos/ATTRIBUTION.md).</sub>
+</td><td width="38%" valign="middle" align="center"><img src="docs/assets/cll-microscopy.gif" width="320" alt="Looping zoom of real CLL blood smear" /><br/><sub>CLL peripheral blood · Ed Uthman<br/><a href="docs/assets/photos/ATTRIBUTION.md">Image credits · CC BY-SA 2.0</a></sub></td></tr></table>
 
 ```mermaid
 flowchart LR
