@@ -2,13 +2,13 @@
 
 ## Prognostic value of a gene-expression score for time to treatment in chronic lymphocytic leukemia: an analysis of four public cohorts
 
-<a href="docs/assets/photos/ATTRIBUTION.md"><img src="docs/assets/cll-microscopy.svg" width="300" align="right" alt="Real CLL peripheral blood photomicrograph by Ed Uthman; slowly panning with decorative shading" /></a>
-
 Aarav Mehta *et al.* | Manuscript in preparation
 
 [Scientific results](docs/RESULTS.md) · [Model weights](#model-weights) · [Data](data/README.md) · [Reproduction](#reproduction) · [Citation](CITATION.cff)
 
 [![Tests](https://github.com/AaravTMehta/CLL-TTFT-Multicohort-Transcriptomic-Score/actions/workflows/tests.yml/badge.svg)](https://github.com/AaravTMehta/CLL-TTFT-Multicohort-Transcriptomic-Score/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+<p align="center"><img src="docs/assets/cll-microscopy.svg" width="340" alt="Real CLL peripheral blood microscopy" /></p>
 
 ## Overview
 
@@ -16,7 +16,7 @@ This repository develops and evaluates a penalized Cox gene-expression score for
 
 The final model was developed post hoc and is intended for research, not clinical use. See the [scientific results and limitations](docs/RESULTS.md) for detailed estimates and the distinction between nested evaluation and locked-model testing.
 
-<sub>Cover: real CLL blood film by Ed Uthman, Wikimedia Commons, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/); cropped, shaded and gently animated for display. [Credits](docs/assets/photos/ATTRIBUTION.md).</sub>
+<sub>Cover: Ed Uthman, Wikimedia Commons, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). [Credits](docs/assets/photos/ATTRIBUTION.md).</sub>
 
 ```mermaid
 flowchart LR
