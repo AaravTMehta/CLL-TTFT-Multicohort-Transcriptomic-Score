@@ -21,3 +21,5 @@ Aarav Mehta.
 ## Static README cover
 
 `docs/assets/cll-microscopy.svg` uses the Ed Uthman photograph embedded in the historical banner, cropped to a square with decorative gradient shading, border and typography. No cells are generated or retouched. This display adaptation is licensed CC BY-SA 2.0; source and author are listed above. It is decorative, not an analytical figure.
+
+The cover also applies a slow looping pan and zoom to the photograph, with reduced-motion support. The motion is a presentation effect, not live microscopy or cell movement.
