@@ -2,6 +2,8 @@
 
 ## Prognostic value of a gene-expression score for time to treatment in chronic lymphocytic leukemia: an analysis of four public cohorts
 
+<a href="docs/assets/photos/ATTRIBUTION.md"><img src="docs/assets/cll-microscopy.svg" width="300" align="right" alt="Real CLL peripheral blood photomicrograph by Ed Uthman; cropped with decorative shading" /></a>
+
 Aarav Mehta *et al.* | Manuscript in preparation
 
 [Scientific results](docs/RESULTS.md) · [Model weights](#model-weights) · [Data](data/README.md) · [Reproduction](#reproduction) · [Citation](CITATION.cff)
@@ -13,6 +15,8 @@ Aarav Mehta *et al.* | Manuscript in preparation
 This repository develops and evaluates a penalized Cox gene-expression score for time to treatment in chronic lymphocytic leukemia (CLL). Four public cohorts spanning microarray and RNA sequencing are used for nested leave-one-cohort-out evaluation. The score captures prognostic information that largely overlaps established markers, and a transported score does not improve discrimination beyond IGHV status and published CLL-map expression clusters.
 
 The final model was developed post hoc and is intended for research, not clinical use. See the [scientific results and limitations](docs/RESULTS.md) for detailed estimates and the distinction between nested evaluation and locked-model testing.
+
+<sub>Cover: real CLL blood film by Ed Uthman, Wikimedia Commons, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/); cropped and shaded for display. [Credits](docs/assets/photos/ATTRIBUTION.md).</sub>
 
 ```mermaid
 flowchart LR

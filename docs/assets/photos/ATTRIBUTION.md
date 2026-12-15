@@ -17,3 +17,7 @@ and a credit line. As an adaptation of share-alike works, the banner is licensed
 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) (permitted for the CC BY-SA 2.0 photo as a later
 version of the same license). Credit: photos by Mary Ann Thompson and Ed Uthman via Wikimedia Commons; adaptation by
 Aarav Mehta.
+
+## Static README cover
+
+`docs/assets/cll-microscopy.svg` uses the Ed Uthman photograph embedded in the historical banner, cropped to a square with decorative gradient shading, border and typography. No cells are generated or retouched. This display adaptation is licensed CC BY-SA 2.0; source and author are listed above. It is decorative, not an analytical figure.
