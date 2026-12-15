@@ -1,11 +1,11 @@
-"""Every number quoted in README.md must match the committed results (no patient data needed).
+"""Every number quoted in docs/RESULTS.md must match the committed results (no patient data needed).
 Each entry: (README text that must appear, value computed from results/ formatted the same way)."""
 import json
 from pathlib import Path
 import pytest
 from cllttft.paths import RESULTS, REPO
 
-README = (REPO / "README.md").read_text()
+README = (REPO / "docs/RESULTS.md").read_text()
 J = lambda p: json.loads((RESULTS / p).read_text())
 f3 = lambda x: f"{x:.3f}"
 f2 = lambda x: f"{x:.2f}"
